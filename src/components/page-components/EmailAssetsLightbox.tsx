@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import './EmailAssetsLightbox.css';
 import { activateProps } from '../../hooks/useLightbox';
+import { useFadePresence } from '../../hooks/useFadePresence';
 
 interface EmailAsset {
   folderName: string;
@@ -16,9 +17,11 @@ interface EmailAssetsLightboxProps {
 
 const EmailAssetsLightbox: React.FC<EmailAssetsLightboxProps> = ({
   isOpen,
-  selectedFolder,
+  selectedFolder: openFolder,
   onClose
 }) => {
+  // Keeps the overlay and its last folder on screen while it fades out.
+  const { mounted, closing, held: selectedFolder } = useFadePresence(isOpen, openFolder);
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
 
   useEffect(() => {
@@ -43,7 +46,7 @@ const EmailAssetsLightbox: React.FC<EmailAssetsLightboxProps> = ({
     }
   }, [isOpen, selectedFolder, onClose]);
 
-  if (!isOpen || !selectedFolder || !selectedFolder.allImages || selectedFolder.allImages.length === 0) return null;
+  if (!mounted || !selectedFolder || !selectedFolder.allImages || selectedFolder.allImages.length === 0) return null;
 
   const currentImage = selectedFolder.allImages[currentImageIndex];
   if (!currentImage) return null;
@@ -58,7 +61,10 @@ const EmailAssetsLightbox: React.FC<EmailAssetsLightboxProps> = ({
   };
 
   return (
-    <div className="email-lightbox-overlay" onClick={handleOverlayClick}>
+    <div
+      className={`email-lightbox-overlay${closing ? ' is-closing' : ''}`}
+      onClick={handleOverlayClick}
+    >
       <div className="email-lightbox-content" onClick={(e) => e.stopPropagation()}>
         {/* Close button */}
         <button className="email-lightbox-close" onClick={onClose} aria-label="Close lightbox">

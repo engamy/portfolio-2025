@@ -1,0 +1,90 @@
+/* Section ticks, shared by the case studies and the Creative Lab. */
+
+.ticks {
+  position: fixed;
+  left: 1.6vw;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 15;
+  /* A page sets --ticks-color to its own theme; Via's green otherwise. */
+  color: var(--ticks-color, var(--green));
+  transition: color 0.3s ease;
+}
+
+.ticks--light {
+  color: var(--cream);
+}
+
+.ticks--light .tick-label {
+  background-color: rgba(16, 16, 16, 0.88);
+}
+
+.ticks ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.ticks a {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 0.32rem 0;
+  color: inherit;
+  text-decoration: none;
+}
+
+.tick {
+  display: block;
+  width: 1.8rem;
+  height: 2px;
+  background-color: currentColor;
+  opacity: 0.3;
+  transition: opacity 0.25s ease;
+}
+
+.ticks a.is-active .tick,
+.ticks a:hover .tick,
+.ticks a:focus-visible .tick {
+  opacity: 1;
+}
+
+/* The label shows beside its tick on hover or keyboard focus only. It sits
+   on a solid pill so it stays readable over photos, white screenshots and
+   dark bands alike: cream behind the dark label, ink behind the light one. */
+.tick-label {
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  background-color: var(--cream);
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateX(-0.3rem);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  pointer-events: none;
+}
+
+.ticks a:hover .tick-label,
+.ticks a:focus-visible .tick-label {
+  opacity: 1;
+  transform: none;
+}
+
+.ticks a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+@media (max-width: 1152px) {
+  .ticks { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ticks,
+  .tick,
+  .tick-label {
+    transition: none;
+  }
+}

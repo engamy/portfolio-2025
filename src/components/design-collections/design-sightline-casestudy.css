@@ -1,5 +1,12 @@
-/* Sightline case study. Structure follows the Kahsay case study; colors are
-   the Sightline design system tokens. */
+/* Sightline case study.
+
+   Layout follows the Via case study: a solid colour hero band with an
+   oversized title, a narrow reading column for prose, and a wider frame for
+   screens and boards, so text and media sit at different widths. Colours
+   are the Sightline design system tokens.
+
+   Widths at desktop: the frame is 70vw, the reading column 42vw, both
+   centred. */
 
 .sl-casestudy {
   --sl-primary-700: #021d39;
@@ -8,6 +15,7 @@
   --sl-primary-400: #0069d5;
   --sl-primary-300: #358fec;
   --sl-primary-200: #bbdeff;
+  --sl-primary-100: #deeffe;
   --sl-primary-50: #f3f9ff;
   --sl-accent-400: #cb4700;
   --sl-accent-300: #e75a0e;
@@ -17,187 +25,369 @@
   --sl-muted: #86827d;
   --sl-ivory: #f7f6f2;
   --sl-line: rgba(5, 74, 145, 0.25);
+  --sl-panel: #e7e3d9;
+  --sl-text: rgba(17, 13, 7, 0.82);
   --sl-figtree: "Figtree", system-ui, sans-serif;
+
+  --ticks-color: var(--sl-primary-500);
+
+  --sl-frame: 70vw;
+  --sl-col: 42vw;
+  background-color: var(--cream);
+}
+
+/* ---------- Reading progress ---------- */
+
+.sl-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  z-index: 30;
+  pointer-events: none;
+}
+
+.sl-progress-fill {
+  height: 100%;
+  background-color: var(--sl-primary-400);
+  transform: scaleX(0);
+  transform-origin: left center;
+  will-change: transform;
 }
 
 /* ---------- Hero ---------- */
 
-/* Title and Quick Summary on a mesh-style gradient of the Sightline blues,
-   with a coral wash at the top right and the bottom left kept deep so the
-   title holds its contrast. The noise layer adds grain. */
 .sl-hero {
-  position: relative;
   display: flex;
-  /* .design-section-header makes every hero a full-height, centred column;
-     this one sizes to its content. */
-  flex-direction: row;
-  align-items: flex-end;
-  height: auto;
-  min-height: 0;
-  padding: 0 !important;
-  box-sizing: border-box;
-  overflow: hidden;
+  flex-direction: column;
   background-color: var(--sl-primary-700);
-  background-image:
-    /* Primary 700 anchoring the title, bottom left */
-    radial-gradient(70% 90% at 0% 100%, rgba(2, 29, 57, 0.95) 0%, rgba(2, 29, 57, 0) 70%),
-    /* Accent 300 at the top right */
-    radial-gradient(55% 85% at 100% 0%, rgba(231, 90, 14, 0.55) 0%, rgba(231, 90, 14, 0) 70%),
-    /* Primary 300 low on the right */
-    radial-gradient(50% 75% at 85% 100%, rgba(53, 143, 236, 0.45) 0%, rgba(53, 143, 236, 0) 70%),
-    /* Primary 400 at the top left */
-    radial-gradient(55% 80% at 25% 0%, rgba(0, 105, 213, 0.7) 0%, rgba(0, 105, 213, 0) 70%),
-    /* Full-coverage base so no gap falls to black */
-    radial-gradient(140% 160% at 45% 40%, var(--sl-primary-500) 0%, var(--sl-primary-600) 100%);
-}
-
-.sl-hero::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  opacity: 0.4;
-  mix-blend-mode: overlay;
-  pointer-events: none;
-  z-index: 1;
-}
-
-.sl-hero-overlay {
-  position: relative;
-  z-index: 2;
-  width: 100%;
-  display: flex;
-  /* Top padding clears the fixed navbar. */
-  padding: 8.5rem 10vw 4.5vw 10vw;
-  box-sizing: border-box;
-}
-
-.sl-hero-text {
-  display: flex;
-  align-items: flex-end;
-  gap: 3.5vw;
-  max-width: 86vw;
-}
-
-.sl-hero-main {
-  flex: 1 1 45%;
-  min-width: 0;
-}
-
-.sl-hero-aside {
-  flex: 1 1 55%;
-  min-width: 0;
-}
-
-.sl-title {
-  font-size: 3.6vw !important;
-  line-height: 1.05 !important;
-  margin: 0 !important;
-  color: var(--sl-ivory) !important;
-  font-style: italic;
-}
-
-
-/* App icon above the hero title. */
-.sl-hero-logo {
-  display: block;
-  width: 4.5rem;
-  height: 4.5rem;
-  margin-bottom: 1.2rem;
-}
-
-.sl-snapshot-title {
-  margin: 0 0 1.2vw 0;
   color: var(--sl-ivory);
-  font-size: 1.6vw;
-  font-style: italic;
+  padding: 7vw 0 0;
 }
 
-.sl-cards {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 1.2vw;
-}
-
-.sl-card {
-  border: 1px solid var(--sl-ivory);
-  border-radius: 12px;
-  padding: 1.2vw 1.4vw;
-  background-color: rgba(2, 29, 57, 0.45);
-}
-
-.sl-card h3 {
+.sl-hero-head {
   display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: 0.5em;
-  margin: 0 0 0.5vw 0;
-  font-size: 1.15vw;
+  text-align: center;
+  padding: 0 6vw;
+}
+
+/* The app icon and the descriptor sit above the name, which is the large
+   type. */
+.sl-hero-logo {
+  order: -2;
+  display: block;
+  width: 4rem;
+  height: 4rem;
+  margin-bottom: 1.4vw;
+}
+
+.sl-hero-sub {
+  order: -1;
+  margin: 0 0 1.4vw;
+  font-family: var(--font-display);
+  font-size: 1.35vw;
   font-style: italic;
-  color: var(--sl-ivory);
+  opacity: 0.8;
 }
 
-.sl-card p {
+.sl-hero-title {
   margin: 0;
-  font-size: 0.95vw;
-  line-height: 1.45;
-  color: var(--sl-ivory);
+  font-family: var(--font-display);
+  font-size: 11vw;
+  font-style: italic;
+  font-weight: 700;
+  line-height: 0.92;
+  letter-spacing: -0.035em;
+  color: var(--sl-primary-100);
 }
 
-.sl-card-icon {
-  flex: 0 0 auto;
-  width: 1.05em;
-  height: 1.05em;
+/* Four phones, pulled up so they overlap the bottom of the title. */
+.sl-hero-phones {
+  position: relative;
+  z-index: 1;
+  width: min(var(--sl-frame), 62rem);
+  margin: -2.6vw auto 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2.5vw;
+  align-items: start;
+}
+
+.sl-hero .sl-phone-hint {
+  color: var(--sl-ivory);
+  opacity: 0.7;
+}
+
+.sl-hero-band {
+  width: var(--sl-frame);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2.1fr);
+  gap: 4vw;
+  padding: 3.6vw 0 4vw;
+}
+
+.sl-meta {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1.3vw;
+}
+
+.sl-meta dt {
+  font-family: var(--font-display);
+  font-size: var(--text-small);
+  opacity: 0.65;
+  margin-bottom: 0.2vw;
+}
+
+.sl-meta dd {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: var(--text-meta);
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.sl-hero-outcome {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.sl-outcome {
+  margin: 0 0 1.4vw;
+  font-family: var(--font-display);
+  font-size: 2.1vw;
+  font-style: italic;
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--sl-primary-100);
+}
+
+.sl-impact {
+  margin: 0 0 2.2vw;
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  line-height: 1.65;
+  opacity: 0.8;
+}
+
+.sl-skip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6em;
+  padding: 0.85vw 1.6vw;
+  border-radius: 999px;
+  background-color: var(--sl-ivory);
+  color: var(--sl-primary-700);
+  font-family: var(--font-display);
+  font-size: var(--text-meta);
+  font-weight: 600;
+  text-decoration: none;
+  transition: opacity 0.2s ease;
+}
+
+.sl-skip:hover {
+  opacity: 0.85;
+}
+
+.sl-skip:focus-visible {
+  outline: 2px solid var(--sl-ivory);
+  outline-offset: 3px;
 }
 
 /* ---------- Content ---------- */
 
 .sl-content {
-  display: flex;
-  flex-direction: column;
-  gap: 6vw;
-  padding: 5vw 10vw;
+  padding: 7vw 0 6vw;
   background-color: var(--cream);
   color: var(--sl-ink);
-  font-family: var(--font-display);
-  line-height: 1.4;
 }
 
 .sl-section {
-  display: flow-root;
+  margin-bottom: 8vw;
+  scroll-margin-top: 4rem;
 }
 
-.sl-content h2 {
-  font-size: 2.8vw;
-  font-style: italic;
-  margin: 0 0 1.5vw 0;
-  color: var(--sl-primary-700);
-}
-
-.sl-prose p {
-  font-size: var(--text-body);
-  line-height: 1.55;
-  margin: 0 0 1.2vw 0;
-  color: var(--sl-ink);
-}
-
-.sl-prose p:last-child {
+.sl-section:last-child {
   margin-bottom: 0;
 }
 
-.sl-prose--columns {
-  column-count: 2;
-  column-gap: 4vw;
+.sl-col {
+  width: var(--sl-col);
+  margin: 0 auto;
 }
 
-.sl-after {
-  margin-top: 3vw;
+.sl-content h2 {
+  margin: 0 0 1.8vw;
+  font-family: var(--font-display);
+  font-size: 2.4vw;
+  font-style: italic;
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--sl-primary-500);
 }
+
+.sl-col p,
+.sl-split-text p {
+  margin: 0 0 1.4vw;
+  text-wrap: pretty;
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  line-height: 1.8;
+  color: var(--sl-text);
+}
+
+.sl-col p:last-child,
+.sl-split-text p:last-child {
+  margin-bottom: 0;
+}
+
+/* Wider frame for screens, boards and diagrams. */
+.sl-frame {
+  width: var(--sl-frame);
+  margin: 3.6vw auto;
+  box-sizing: border-box;
+}
+
+/* The flow chart and the six final screens need the extra room. */
+@media (min-width: 1153px) {
+  .sl-frame--wide {
+    width: 84vw;
+  }
+}
+
+/* Who led the work, set apart from the prose above it. */
+.sl-col .sl-credit {
+  padding-top: 1.2vw;
+  border-top: 1px solid rgba(17, 13, 7, 0.12);
+  font-size: var(--text-meta);
+  font-style: italic;
+  color: var(--sl-muted);
+}
+
+.sl-content h3.sl-subhead {
+  margin: 0 0 1.2vw;
+  font-family: var(--font-display);
+  font-size: 1.6vw;
+  font-style: italic;
+  font-weight: 600;
+  color: var(--sl-primary-500);
+}
+
+/* Audience board and the naming note side by side. */
+.sl-workshop-pair {
+  display: grid;
+  grid-template-columns: 1.7fr 1fr;
+  gap: 2vw;
+  align-items: start;
+}
+
+/* Report log rounds, stacked under the mid-fi boards. */
+.sl-iterations {
+  display: grid;
+  gap: 2vw;
+}
+
+/* Affinity clusters in two columns, one per flow, general feedback below. */
+.sl-affinity {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2.4vw 2vw;
+  align-items: start;
+}
+
+.sl-affinity-col {
+  display: grid;
+  gap: 2vw;
+}
+
+.sl-affinity-wide {
+  grid-column: 1 / -1;
+  width: 60%;
+  margin: 0 auto;
+}
+
+.sl-content h3.sl-affinity-head {
+  margin: 0;
+  font-size: 1.3rem;
+  font-style: italic;
+  color: var(--sl-primary-700);
+}
+
+/* Keeps a phrase in a pull quote together on wider screens. */
+@media (min-width: 769px) {
+  .sl-nowrap { white-space: nowrap; }
+}
+
+.sl-brandbook {
+  color: var(--sl-primary-700);
+}
+
+/* ---------- Pull quote ---------- */
+
+.sl-pull {
+  text-wrap: balance;
+  width: var(--sl-frame);
+  margin: 5.5vw auto;
+  padding: 4vw 8vw;
+  box-sizing: border-box;
+  border-radius: var(--radius);
+  background-color: var(--sl-panel);
+  text-align: center;
+  font-family: var(--font-display);
+  font-size: 2.5vw;
+  font-style: italic;
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  color: var(--sl-primary-500);
+}
+
+/* ---------- Prose beside a figure ---------- */
 
 .sl-split {
+  width: var(--sl-frame);
+  margin: 0 auto 3.6vw;
   display: grid;
-  grid-template-columns: 1.2fr 1fr;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
   gap: 4vw;
   align-items: start;
+}
+
+/* The text stays in view while the taller figure scrolls past. */
+.sl-split-text {
+  position: sticky;
+  top: 20vh;
+}
+
+/* ---------- Figures ---------- */
+
+.sl-figure {
+  margin: 0;
+  cursor: zoom-in;
+}
+
+.sl-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+  border: 1px solid rgba(17, 13, 7, 0.1);
+}
+
+.sl-figure figcaption,
+.sl-caption {
+  margin: 0.9rem 0 0;
+  text-align: center;
+  font-family: var(--font-body);
+  font-size: var(--text-caption);
+  font-style: italic;
+  color: var(--sl-muted);
 }
 
 /* ---------- Competitive analysis ---------- */
@@ -207,7 +397,6 @@
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 1.2rem;
-  margin: 2.5vw 0 0;
   padding: 0;
   list-style: none;
 }
@@ -216,10 +405,9 @@
   display: flex;
   align-items: flex-start;
   gap: 1rem;
-  padding: 1.2rem 1.3rem;
-  border-radius: 14px;
-  background: #ffffff;
-  border: 1px solid rgba(17, 13, 7, 0.08);
+  padding: 1.3rem 1.4rem;
+  border-radius: var(--radius);
+  background-color: var(--sl-panel);
 }
 
 .sl-app-icon {
@@ -244,51 +432,32 @@
 .sl-app-tag {
   padding: 0.1rem 0.5rem;
   border-radius: 999px;
-  background: var(--sl-primary-50);
+  background-color: var(--sl-primary-100);
   color: var(--sl-primary-500);
   font-size: 0.72rem;
   font-weight: 600;
+  letter-spacing: normal;
 }
 
 .sl-app-note {
   margin: 0;
   font-size: 0.95rem;
-  line-height: 1.5;
-  color: var(--sl-ink);
+  line-height: 1.55;
+  color: var(--sl-text);
 }
 
-/* ---------- Figures ---------- */
-
-.sl-figure {
-  margin: 0;
-  cursor: pointer;
-  transition: transform 0.25s ease;
+/* My three competitor audits in one row. */
+.sl-audits {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5vw;
+  align-items: start;
 }
 
-.sl-figure:hover {
-  transform: scale(1.01);
-}
+/* ---------- Phones ---------- */
 
-.sl-figure img {
-  display: block;
-  width: 100%;
-  height: auto;
-  border-radius: 10px;
-  border: 1px solid rgba(17, 13, 7, 0.1);
-}
-
-.sl-figure figcaption,
-.sl-caption {
-  margin: 0.8rem 0 0;
-  text-align: center;
-  font-size: var(--text-meta);
-  font-style: italic;
-  color: var(--sl-muted);
-}
-
-/* iPhone frame for app screens. The bezel and corner radii are set in cqw so
-   they scale with the step's width. */
-/* The step is the size container, so the frame's cqw units track its width. */
+/* iPhone frame for app screens. The step is the size container, so the
+   bezel and corner radii, set in cqw, scale with its width. */
 .sl-step {
   container-type: inline-size;
 }
@@ -297,14 +466,14 @@
   margin: 0;
   padding: 3.6cqw;
   border-radius: 15cqw;
-  background: #1c1f1d;
-  cursor: pointer;
+  background-color: #1c1f1d;
+  cursor: zoom-in;
 }
 
 .sl-phone-screen {
   overflow: hidden;
   border-radius: 11.4cqw;
-  background: #ffffff;
+  background-color: var(--sl-ivory);
 }
 
 .sl-phone-screen img {
@@ -326,15 +495,6 @@
   display: none;
 }
 
-/* Under a step caption in the final flow. */
-.sl-step-hint {
-  margin-top: -0.15rem;
-  font-size: 0.78rem;
-  font-weight: 400;
-  font-style: italic;
-  color: var(--sl-muted);
-}
-
 /* Sits under the phone, so it reads as a note on the screen above it. */
 .sl-phone-hint {
   margin: 0.7rem 0 0;
@@ -344,42 +504,14 @@
   color: var(--sl-muted);
 }
 
-.sl-grid-two {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 2vw;
-  align-items: start;
-}
+/* ---------- Design system ---------- */
 
-/* ---------- Design system: color tokens ---------- */
-
-/* Design system intro: the copy in one column, the logo beside it. */
-.sl-intro {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  gap: 5vw;
-  align-items: center;
-}
-
-.sl-logo {
-  margin: 0;
-  text-align: center;
-}
-
-.sl-logo-mark {
-  display: block;
-  width: 8rem;
-  height: 8rem;
-  margin: 0 auto;
-}
-
-/* Color tokens and the type hierarchy side by side on desktop. */
+/* Colour tokens on the left; the logo and type hierarchy beside them. */
 .sl-system {
   display: grid;
   grid-template-columns: 1.35fr 1fr;
   gap: 4vw;
   align-items: start;
-  margin-top: 3vw;
 }
 
 .sl-tokens {
@@ -403,11 +535,10 @@
 .sl-scale-head span {
   font-family: var(--font-body);
   font-size: 0.9rem;
-  letter-spacing: 0.02em;
   color: var(--sl-muted);
 }
 
-/* One row per scale, darkest to lightest, like the Figma color page. */
+/* One row per scale, darkest to lightest, like the Figma colour page. */
 .sl-swatches {
   display: grid;
   grid-template-columns: repeat(8, 1fr);
@@ -423,9 +554,9 @@
   justify-content: space-between;
   min-height: 4.75rem;
   padding: 0.5rem 0.55rem;
-  border-radius: 12px;
+  border-radius: 10px;
   box-sizing: border-box;
-  color: #ffffff;
+  color: var(--sl-ivory);
   font-family: var(--sl-figtree);
 }
 
@@ -446,7 +577,30 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* ---------- Design system: type hierarchy ---------- */
+.sl-system-side {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.sl-logo {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+}
+
+.sl-logo-mark {
+  display: block;
+  flex: 0 0 auto;
+  width: 5rem;
+  height: 5rem;
+}
+
+.sl-logo .sl-caption {
+  margin: 0;
+  text-align: left;
+}
 
 .sl-content .sl-typescale-title {
   margin: 0 0 0.4rem;
@@ -460,6 +614,11 @@
   gap: 1.5vw;
   align-items: baseline;
   padding: 0.9rem 0;
+  border-top: 1px solid rgba(17, 13, 7, 0.08);
+}
+
+.sl-type-row:first-of-type {
+  border-top: 0;
 }
 
 .sl-type-role {
@@ -490,69 +649,15 @@
 .sl-type-w500 { font-weight: 500; }
 .sl-type-w700 { font-weight: 700; }
 
-/* ---------- A/B testing ---------- */
-
-.sl-ab {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 2vw;
-  margin-top: 2.5vw;
-}
-
-.sl-ab-option {
-  padding: 1.5rem 1.7rem;
-  border: 1px solid var(--sl-line);
-  border-radius: 14px;
-}
-
-/* The flow we kept gets the accent fill. */
-.sl-ab-option--chosen {
-  border-color: var(--sl-accent-300);
-  background: var(--sl-accent-50);
-}
-
-.sl-ab-option .sl-figure {
-  margin-top: 1rem;
-}
-
-.sl-ab-label {
-  display: block;
-  margin-bottom: 0.3rem;
-  font-size: 0.85rem;
-  font-weight: 600;
-  color: var(--sl-muted);
-}
-
-.sl-content .sl-ab-option h3,
-.sl-content .sl-feature h3 {
-  margin: 0 0 0.5rem;
-  font-size: 1.3rem;
-  color: var(--sl-primary-700);
-}
-
-.sl-ab-option p,
-.sl-feature p {
-  margin: 0;
-  font-size: var(--text-body);
-  line-height: 1.55;
-  color: var(--sl-ink);
-}
-
-/* ---------- User flows ---------- */
+/* ---------- User flow chart ---------- */
 
 /* Boxes and arrows, laid out like the original flow diagram: the empty form on
    the left, and one row per path leading out of it. Each path stays on one
    line; below laptop width the chart turns vertical. */
-.sl-flows {
-  display: grid;
-  gap: 2.5vw;
-}
-
 .sl-flow {
-  padding: 1.8rem;
-  border-radius: 16px;
-  background: #ffffff;
-  border: 1px solid rgba(17, 13, 7, 0.08);
+  padding: 1.4rem;
+  border-radius: var(--radius);
+  background-color: var(--sl-panel);
 }
 
 .sl-content .sl-flow-title {
@@ -598,7 +703,7 @@
   padding: 0.5rem 0.45rem;
   border: 1.5px solid var(--sl-primary-300);
   border-radius: 8px;
-  background: var(--sl-primary-50);
+  background-color: var(--sl-primary-50);
   font-family: var(--sl-figtree);
   font-size: 0.72rem;
   font-weight: 600;
@@ -621,8 +726,8 @@
 /* Screens the app shows, as opposed to states of the form. */
 .sl-box--system {
   border-color: var(--sl-primary-500);
-  background: var(--sl-primary-500);
-  color: #ffffff;
+  background-color: var(--sl-primary-500);
+  color: var(--sl-ivory);
 }
 
 /* A static arrow: a line with a head, its action written above it. */
@@ -631,7 +736,7 @@
   display: flex;
   justify-content: center;
   flex: 0 0 auto;
-  width: 3.6rem;
+  width: 3.2rem;
   padding: 0 0.1rem 0.9rem;
   box-sizing: border-box;
 }
@@ -643,7 +748,7 @@
   right: 0.45rem;
   bottom: 0.4rem;
   height: 1.5px;
-  background: var(--sl-muted);
+  background-color: var(--sl-muted);
 }
 
 .sl-arrow::after {
@@ -664,10 +769,10 @@
   color: var(--sl-ink-soft);
 }
 
-/* The row only Flow 2 has. */
+/* The row that only applies to an active disaster. */
 .sl-chart-row--added .sl-box {
   border-color: var(--sl-accent-300);
-  background: var(--sl-accent-50);
+  background-color: var(--sl-accent-50);
   color: var(--sl-accent-400);
 }
 
@@ -675,33 +780,16 @@
   margin-left: 0.8rem;
   padding: 0.15rem 0.55rem;
   border-radius: 999px;
-  background: var(--sl-accent-300);
-  color: #ffffff;
+  background-color: var(--sl-accent-300);
+  color: var(--sl-ivory);
   font-size: 0.72rem;
   font-weight: 600;
 }
 
-/* Four app screens in phones under the overview. */
-.sl-hero-phones {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 2.5vw;
-  max-width: 62rem;
-  margin-left: auto;
-  margin-right: auto;
-  align-items: start;
-}
+/* ---------- Mid-fi boards ---------- */
 
-/* My three competitor audits in one row. */
-.sl-audits {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 1.5vw;
-  align-items: start;
-}
-
-/* Mid-fi boards: a two-by-two wall, each cropped to the same shape so the
-   volume reads at a glance. The full board opens in the lightbox. */
+/* A two-by-two wall, each cropped to the same shape so the volume reads at a
+   glance. The full board opens in the lightbox. */
 .sl-boards {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -714,53 +802,124 @@
   object-position: top center;
 }
 
+/* ---------- A/B testing ---------- */
+
+.sl-ab {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2vw;
+}
+
+.sl-ab-option {
+  padding: 1.6rem 1.8rem;
+  border-radius: var(--radius);
+  background-color: var(--sl-panel);
+}
+
+/* The flow we kept carries the Sightline primary. */
+.sl-ab-option--chosen {
+  background-color: var(--sl-primary-100);
+}
+
+.sl-ab-option .sl-figure {
+  margin-top: 1rem;
+}
+
+.sl-ab-label {
+  display: block;
+  margin-bottom: 0.3rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--sl-muted);
+}
+
+.sl-ab-option--chosen .sl-ab-label {
+  color: var(--sl-primary-500);
+}
+
+.sl-content .sl-ab-option h3,
+.sl-content .sl-feature h3 {
+  margin: 0 0 0.5rem;
+  font-size: 1.3rem;
+  font-style: italic;
+  color: var(--sl-primary-700);
+}
+
 /* Feedback quotes from the affinity map. */
 .sl-quotes {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 2vw;
-  margin-top: 2.5vw;
 }
 
 .sl-quote {
+  display: flex;
+  flex-direction: column;
   margin: 0;
-  padding: 1.3rem 1.5rem;
-  border-radius: 14px;
-  background: var(--sl-primary-50);
+  padding: 1.5rem 1.6rem;
+  border-radius: var(--radius);
+  background-color: var(--sl-panel);
 }
 
 .sl-quote p {
-  margin: 0 0 0.8rem;
-  font-size: 1rem;
+  margin: 0 0 0.9rem;
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-style: italic;
   line-height: 1.5;
   color: var(--sl-ink);
 }
 
 .sl-quote cite {
+  margin-top: auto;
   font-style: normal;
   font-size: 0.85rem;
   color: var(--sl-muted);
 }
 
-/* ---------- Review and confirmation ---------- */
+.sl-grid-two {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2vw;
+  align-items: start;
+}
 
+/* ---------- Final flow ---------- */
+
+/* Four features on the ink panel, two by two. */
 .sl-features {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 2vw 4vw;
-  margin-top: 2.5vw;
+  gap: 1.6vw;
+}
+
+.sl-feature {
+  padding: 2vw 2.2vw;
+  border-radius: var(--radius);
+  background-color: var(--sl-primary-700);
+  color: var(--sl-ivory);
+}
+
+.sl-content .sl-feature h3 {
+  color: var(--sl-primary-100);
+}
+
+.sl-feature p {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: var(--text-meta);
+  line-height: 1.65;
+  color: rgba(247, 246, 242, 0.82);
 }
 
 /* All six screens in one row on desktop. */
 .sl-steps {
   display: grid;
   grid-template-columns: repeat(6, 1fr);
-  gap: 1.2vw;
+  gap: 3.5vw 1.2vw;
   align-items: start;
-  margin-top: 3.5vw;
   padding: 0;
   list-style: none;
-  row-gap: 3.5vw;
 }
 
 /* Labels share one height so every screen starts on the same line, even
@@ -787,63 +946,41 @@
   width: 1.6rem;
   height: 1.6rem;
   border-radius: 50%;
-  background: var(--sl-primary-700);
+  background-color: var(--sl-primary-700);
   color: var(--sl-ivory);
   font-size: 0.8rem;
 }
 
-/* ---------- Tablet / small laptop ---------- */
+/* Under a step caption in the final flow. */
+.sl-step-hint {
+  margin-top: -0.15rem;
+  font-size: 0.78rem;
+  font-weight: 400;
+  font-style: italic;
+  color: var(--sl-muted);
+}
 
-@media (min-width: 769px) and (max-width: 1152px) {
-  .sl-hero-overlay {
-    padding: 16vh 8vw 8vw 8vw;
+/* ---------- Narrow laptops and tablets ---------- */
+
+@media (max-width: 1152px) {
+  .sl-casestudy {
+    --sl-frame: 84vw;
+    --sl-col: 64vw;
   }
 
-  .sl-hero-text {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 4vw;
-    max-width: 100%;
-  }
+  .sl-hero-sub { font-size: 2vw; }
+  .sl-outcome { font-size: 2.7vw; }
+  .sl-skip { padding: 1.2vw 2.2vw; }
+  .sl-content h2 { font-size: 3.4vw; }
+  .sl-content h3.sl-subhead { font-size: 2.4vw; }
+  .sl-pull { font-size: 3.2vw; }
 
-  .sl-hero-main,
-  .sl-hero-aside {
-    flex: 0 0 auto;
-  }
-
-  .sl-title {
-    font-size: 5.2vw !important;
-  }
-
-  .sl-snapshot-title {
-    font-size: 2.6vw;
-    margin-bottom: 2vw;
-  }
-
-  .sl-cards {
-    gap: 2vw;
-  }
-
-  .sl-card {
-    padding: 2.2vw 2.4vw;
-  }
-
-  .sl-card h3 {
-    font-size: 2vw;
-    margin-bottom: 1vw;
-  }
-
-  .sl-card p {
-    font-size: 1.65vw;
-  }
-
-  .sl-split {
-    grid-template-columns: 1fr;
-  }
-
+  .sl-split,
   .sl-system {
     grid-template-columns: 1fr;
   }
+
+  .sl-split-text { position: static; }
 
   .sl-swatches {
     grid-template-columns: repeat(4, 1fr);
@@ -853,133 +990,14 @@
     grid-template-columns: 1fr;
   }
 
+  .sl-features > .sl-feature { padding: 2.6vw 3vw; }
+
   .sl-steps {
     grid-template-columns: repeat(3, 1fr);
     gap: 4vw;
   }
-}
 
-/* ---------- Mobile ---------- */
-
-@media (max-width: 768px) {
-  .sl-hero-overlay {
-    padding: 18vh 5vw 12vw 5vw;
-  }
-
-  .sl-hero-text {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 6vw;
-    max-width: 100%;
-  }
-
-  .sl-hero-main,
-  .sl-hero-aside {
-    flex: 0 0 auto;
-  }
-
-  .sl-title {
-    font-size: 9vw !important;
-    line-height: 1.1 !important;
-  }
-
-  .sl-snapshot-title {
-    font-size: 6vw;
-    margin-bottom: 4vw;
-  }
-
-  .sl-cards {
-    grid-template-columns: 1fr;
-    gap: 4vw;
-  }
-
-  .sl-card {
-    padding: 5vw;
-  }
-
-  .sl-card h3 {
-    font-size: 4.6vw;
-    margin-bottom: 2vw;
-  }
-
-  .sl-card p {
-    font-size: 3.8vw;
-  }
-
-  .sl-content {
-    padding: 8vw 5vw;
-    gap: 12vw;
-  }
-
-  .sl-content h2 {
-    font-size: 7vw;
-    margin-bottom: 4vw;
-  }
-
-  .sl-prose--columns {
-    column-count: 1;
-  }
-
-  .sl-prose p {
-    margin-bottom: 4vw;
-  }
-
-  .sl-after {
-    margin-top: 6vw;
-  }
-
-  .sl-hero-phones {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 5vw;
-  }
-
-  .sl-intro {
-    grid-template-columns: 1fr;
-  }
-
-  .sl-split,
-  .sl-system,
-  .sl-boards,
-  .sl-flows,
-  .sl-audits,
-  .sl-ab,
-  .sl-features,
-  .sl-quotes,
-  .sl-grid-two {
-    grid-template-columns: 1fr;
-    gap: 5vw;
-  }
-
-  .sl-swatches {
-    grid-template-columns: repeat(4, 1fr);
-  }
-
-  .sl-scale-head {
-    flex-direction: column;
-    gap: 0.2rem;
-  }
-
-  .sl-type-row {
-    grid-template-columns: 1fr;
-    gap: 0.4rem;
-  }
-
-  .sl-apps {
-    grid-template-columns: 1fr;
-  }
-
-  .sl-steps {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 5vw;
-    margin-top: 7vw;
-  }
-
-
-}
-
-/* ---------- User flows below laptop width: vertical ---------- */
-
-@media (max-width: 1152px) {
+  /* The flow chart turns vertical. */
   .sl-flow {
     padding: 1.2rem;
   }
@@ -1037,5 +1055,127 @@
 
   .sl-chart-tag {
     margin: 0.6rem 0 0;
+  }
+}
+
+/* ---------- Phones ---------- */
+
+@media (max-width: 768px) {
+  .sl-casestudy {
+    --sl-frame: 90vw;
+    --sl-col: 90vw;
+  }
+
+  .sl-hero {
+    padding-top: 18vw;
+  }
+
+  .sl-hero-logo {
+    width: 3rem;
+    height: 3rem;
+    margin-bottom: 3vw;
+  }
+
+  .sl-hero-sub {
+    font-size: 4vw;
+    margin-bottom: 3vw;
+  }
+
+  .sl-hero-title {
+    font-size: 19vw;
+  }
+
+  .sl-hero-phones {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 5vw;
+    margin-top: -3vw;
+  }
+
+  .sl-hero-band {
+    grid-template-columns: 1fr;
+    gap: 8vw;
+    padding: 10vw 0;
+  }
+
+  .sl-meta { gap: 4vw; }
+  .sl-meta dt { margin-bottom: 1vw; }
+
+  .sl-outcome {
+    font-size: 5.6vw;
+    margin-bottom: 4vw;
+  }
+
+  .sl-impact { margin-bottom: 6vw; }
+
+  .sl-skip { padding: 3vw 5.5vw; }
+
+  .sl-content {
+    padding: 14vw 0 12vw;
+  }
+
+  .sl-section { margin-bottom: 16vw; }
+
+  .sl-content h2 {
+    font-size: 7vw;
+    margin-bottom: 5vw;
+  }
+
+  .sl-col p,
+  .sl-split-text p {
+    margin-bottom: 4vw;
+  }
+
+  .sl-frame { margin: 8vw auto; }
+
+  .sl-split {
+    gap: 6vw;
+    margin-bottom: 8vw;
+  }
+
+  .sl-pull {
+    margin: 12vw auto;
+    padding: 9vw 7vw;
+    font-size: 6vw;
+  }
+
+  .sl-content h3.sl-subhead {
+    font-size: 5.4vw;
+    margin-bottom: 4vw;
+  }
+
+  .sl-col .sl-credit { padding-top: 4vw; }
+
+  .sl-iterations { gap: 6vw; }
+
+  .sl-affinity { grid-template-columns: 1fr; gap: 8vw; }
+  .sl-affinity-col { gap: 6vw; }
+  .sl-affinity-wide { width: 100%; }
+
+  .sl-workshop-pair,
+  .sl-apps,
+  .sl-audits,
+  .sl-boards,
+  .sl-ab,
+  .sl-features,
+  .sl-grid-two {
+    grid-template-columns: 1fr;
+    gap: 5vw;
+  }
+
+  .sl-features > .sl-feature { padding: 6vw 5.5vw; }
+
+  .sl-scale-head {
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+
+  .sl-type-row {
+    grid-template-columns: 1fr;
+    gap: 0.4rem;
+  }
+
+  .sl-steps {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 5vw;
   }
 }

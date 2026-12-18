@@ -28,6 +28,10 @@
   --radius: 12px;
   --nav-bg: var(--ink);
   --nav-fg: var(--cream);
+  /* Height of the sticky site header (.site in navbar-style.css): the
+     2.5rem minimum of its row, padding included, plus the 1px bottom border.
+     Anything else sticky sits below this. */
+  --nav-h: calc(2.5rem + 1px);
 
   /* DM Sans for all display type (headings, nav, buttons, tags, labels);
      Urbanist for running body copy only. */
@@ -46,6 +50,12 @@
 }
 
 /* The scale steps up on small screens, where 1vw is only a few pixels. */
+/* At 760px and below the header shows the 2.6rem menu button instead of
+   the links, which makes its row 3rem tall. */
+@media (max-width: 760px) {
+  :root { --nav-h: calc(3rem + 1px); }
+}
+
 @media (max-width: 768px) {
   :root {
     --text-body: 3.8vw;

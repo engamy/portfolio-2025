@@ -10,13 +10,16 @@ interface Image {
   alt: string;
   width: number;
   height: number;
+  title?: string;
 }
 
 interface MasonryGridProps {
   images: Image[];
+  /** Print each image's title under it. Images without one show nothing. */
+  showTitles?: boolean;
 }
 
-const MasonryGrid: React.FC<MasonryGridProps> = ({ images }) => {
+const MasonryGrid: React.FC<MasonryGridProps> = ({ images, showTitles = false }) => {
   const [columns, setColumns] = useState(3);
   const lightbox = useLightbox(images);
 
@@ -48,7 +51,7 @@ const MasonryGrid: React.FC<MasonryGridProps> = ({ images }) => {
           <div key={columnIndex} className="masonry-column">
             {column.map((image) => {
               const index = images.indexOf(image);
-              return (
+              const item = (
                 <div
                   key={image.id}
                   className="masonry-item"
@@ -60,6 +63,13 @@ const MasonryGrid: React.FC<MasonryGridProps> = ({ images }) => {
                     loading="lazy"
                   />
                 </div>
+              );
+              if (!showTitles || !image.title) return item;
+              return (
+                <figure key={image.id} className="masonry-piece">
+                  {item}
+                  <figcaption className="masonry-title">{image.title}</figcaption>
+                </figure>
               );
             })}
           </div>

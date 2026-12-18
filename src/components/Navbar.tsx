@@ -3,23 +3,28 @@ import { Link, useLocation } from 'react-router-dom';
 import './navbar-style.css';
 import SectionLink from './page-components/SectionLink';
 import SocialLinks from './page-components/SocialLinks';
-import { SECTION_IDS } from '../utils/sectionScroll';
+import { SectionId } from '../utils/sectionScroll';
 
 interface NavbarProps {
   darkMode?: boolean;
 }
 
-const SECTION_LABELS: Record<string, string> = {
-  home: 'Home',
-  featured: 'Featured',
-  work: 'Projects',
-  'creative-lab': 'Creative Lab'
-};
+/** Landing sections with a nav link. /#featured still scrolls when linked
+ * to directly, but has no entry of its own. */
+const NAV_SECTIONS: { id: SectionId; label: string }[] = [
+  { id: 'home', label: 'Home' }
+];
+
+/** Routed pages that sit after the landing sections in the nav. */
+const PAGE_LINKS = [
+  { to: '/projects', label: 'Selected Work' },
+  { to: '/creative-lab', label: 'Creative Lab' },
+  { to: '/about', label: 'About' }
+];
 
 const Navbar: React.FC<NavbarProps> = ({ darkMode = false }) => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const location = useLocation();
-  const isAbout = location.pathname === '/about';
 
   // The reference reads --nav-bg/--nav-fg off the document element so the
   // safe-area strip above the bar can match it. DarkModeContext decides which
@@ -66,22 +71,24 @@ const Navbar: React.FC<NavbarProps> = ({ darkMode = false }) => {
 
   const navItems = (
     <>
-      {SECTION_IDS.map(id => (
+      {NAV_SECTIONS.map(({ id, label }) => (
         <li key={id}>
           <SectionLink id={id} onNavigate={closeMenu}>
-            {SECTION_LABELS[id]}
+            {label}
           </SectionLink>
         </li>
       ))}
-      <li>
-        <Link
-          to="/about"
-          aria-current={isAbout ? 'page' : undefined}
-          onClick={closeMenu}
-        >
-          About
-        </Link>
-      </li>
+      {PAGE_LINKS.map(link => (
+        <li key={link.to}>
+          <Link
+            to={link.to}
+            aria-current={location.pathname === link.to ? 'page' : undefined}
+            onClick={closeMenu}
+          >
+            {link.label}
+          </Link>
+        </li>
+      ))}
     </>
   );
 

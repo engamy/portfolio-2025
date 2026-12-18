@@ -1,5 +1,12 @@
-/** The landing page sections the header and footer link to, in page order. */
-export const SECTION_IDS = ['home', 'featured', 'work', 'creative-lab'] as const;
+/** The landing page sections the header links to, in page order. Projects and
+ * Creative Lab used to be sections here too; they are pages of their own now. */
+export const SECTION_IDS = ['home', 'featured'] as const;
+
+/** Old landing hashes and the pages that replaced them, for links already out there. */
+export const MOVED_SECTIONS: Record<string, string> = {
+  work: '/projects',
+  'creative-lab': '/creative-lab'
+};
 
 export type SectionId = (typeof SECTION_IDS)[number];
 
@@ -11,10 +18,6 @@ export const sectionPath = (id: SectionId) => (id === 'home' ? '/' : `/#${id}`);
 
 /**
  * Scroll a landing section to just under the sticky header.
- *
- * Ported from the reference, including the `featured` nudge: that section's
- * diagonal top edge tucks under the bar, so without the extra offset the
- * heading lands too high.
  *
  * No-ops when the section is not on the page, which is what happens on every
  * route other than the landing page.
@@ -36,7 +39,6 @@ export const scrollToSection = (id: SectionId, smooth: boolean) => {
   const header = document.querySelector('.site');
   const headerBottom = header ? header.getBoundingClientRect().bottom : 0;
   let top = el.getBoundingClientRect().top + window.scrollY - headerBottom;
-  if (id === 'featured') top += window.innerWidth * 0.06;
 
   window.scrollTo({ top: Math.max(0, top), behavior });
 };

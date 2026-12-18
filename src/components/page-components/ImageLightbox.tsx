@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import './ImageLightbox.css';
 import { LightboxImage } from '../../hooks/useLightbox';
+import { useFadePresence } from '../../hooks/useFadePresence';
 
 interface ImageLightboxProps {
   isOpen: boolean;
@@ -18,6 +19,9 @@ const ImageLightbox: React.FC<ImageLightboxProps> = ({
   onNext,
   onPrevious
 }) => {
+  // Keeps the overlay and its last image on screen while it fades out.
+  const { mounted, closing, held: shownImage } = useFadePresence(isOpen, currentImage);
+
   // Stored with the src it was measured from, so a new image never borrows
   // the previous one's sizing for a frame before its own load event.
   const [measured, setMeasured] = useState<{
@@ -25,7 +29,7 @@ const ImageLightbox: React.FC<ImageLightboxProps> = ({
     orientation: 'landscape' | 'portrait' | 'square' | null;
   } | null>(null);
   const orientation =
-    measured && measured.src === currentImage?.src ? measured.orientation : null;
+    measured && measured.src === shownImage?.src ? measured.orientation : null;
   const touchStart = useRef<{ x: number; y: number } | null>(null);
 
   // Esc closes, arrows step through the gallery when it has more than one image.
@@ -87,11 +91,11 @@ const ImageLightbox: React.FC<ImageLightboxProps> = ({
     else onPrevious?.();
   };
 
-  if (!isOpen || !currentImage) return null;
+  if (!mounted || !shownImage) return null;
 
   return (
     <div
-      className="lightbox-overlay"
+      className={`lightbox-overlay${closing ? ' is-closing' : ''}`}
       onClick={onClose}
       onTouchStart={onTouchStart}
       onTouchEnd={onTouchEnd}
@@ -128,8 +132,8 @@ const ImageLightbox: React.FC<ImageLightboxProps> = ({
 
         <div className="lightbox-image-container">
           <img
-            src={currentImage.src}
-            alt={currentImage.alt}
+            src={shownImage.src}
+            alt={shownImage.alt}
             className={`lightbox-image ${orientation ? `is-${orientation}` : 'is-pending'}`}
             onLoad={handleImageLoad}
           />

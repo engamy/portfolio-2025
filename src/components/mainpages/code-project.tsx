@@ -22,7 +22,7 @@ export default function CodeProject({ project }: CodeProjectProps) {
   return (
     <main className="code-container code-project-page">
       <div className="project-container">
-        <Link className="back" to="/#work">Back to projects</Link>
+        <Link className="back" to="/projects">Back to projects</Link>
         <ProjectCard {...project} />
       </div>
     </main>

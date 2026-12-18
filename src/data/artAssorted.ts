@@ -14,6 +14,8 @@ export interface ArtImage {
   alt: string;
   width: number;
   height: number;
+  /** Shown under the image when the grid is asked to show titles. */
+  title?: string;
 }
 
 interface ArtImageFile extends Omit<ArtImage, 'src'> {

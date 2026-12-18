@@ -19,7 +19,7 @@ export default function ProjectPlaceholder({ project }: ProjectPlaceholderProps)
   return (
     <main>
       <section className="page wrap">
-        <Link className="back" to="/#work">Back to projects</Link>
+        <Link className="back" to="/projects">Back to projects</Link>
         <h1>{project.title}</h1>
         <p className="ctx">{project.ctx}</p>
         <ul className="tags">

@@ -1,23 +1,28 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useRef } from 'react';
 import '../mainpages/design-style.css';
 import './design-sightline-casestudy.css';
 import { useDarkMode } from '../../contexts/DarkModeContext';
 import { usePageMode } from '../../hooks/usePageMode';
 import { getAssetPath } from '../../utils/assetUtils';
-import CaseStudyHero from '../page-components/CaseStudyHero';
 import ImageLightbox from '../page-components/ImageLightbox';
 import { useSingleImageLightbox } from '../../hooks/useLightbox';
-import { Icon } from '../page-components/IconSprite';
+import SectionTicks, { scrollToId } from '../page-components/SectionTicks';
+import Flipbook from '../page-components/Flipbook';
 
 const SIGHTLINE = '/pictures/portfolio-content_spring2026/02_DESIGN/04_SIGHTLINE';
 
-const summary = [
-  { icon: 'i-person', label: 'Client', value: 'NASA-funded citizen science initiative' },
-  { icon: 'i-target', label: 'Role', value: 'UX designer, with product design and UX research work' },
-  { icon: 'i-modules', label: 'My focus', value: 'The disaster reporting flow' },
-  { icon: 'i-person', label: 'Team', value: 'A project lead, a design lead, two designers and a team of developers' },
-  { icon: 'i-pen', label: 'Tools', value: 'Figma' },
-  { icon: 'i-columns', label: 'Timeline', value: 'Fall 2026' },
+/* Drives the section ticks on the left edge. The ids match the <section>s. */
+const SECTIONS = [
+  { id: 'overview', label: 'Overview' },
+  { id: 'brand-workshop', label: 'Brand workshop' },
+  { id: 'competitive-analysis', label: 'Competitive analysis' },
+  { id: 'design-system', label: 'Design system' },
+  { id: 'brand-book', label: 'Brand book' },
+  { id: 'user-research', label: 'User research' },
+  { id: 'iteration', label: 'Lo-fis and mid-fis' },
+  { id: 'ab-testing', label: 'A/B testing' },
+  { id: 'final-flow', label: 'Final reporting flow' },
+  { id: 'takeaways', label: 'Takeaways' }
 ];
 
 // The six apps the design team audited. `mine` marks the three I audited.
@@ -232,9 +237,29 @@ const flowSteps = [
   { file: 'final-2-evidence-types.jpg', label: 'Pick the evidence types', alt: 'List of flooding evidence types, each with a short description and an icon', scroll: true },
   { file: 'final-3-evidence-search.jpg', label: 'Search or add a type', alt: 'Evidence search for Impass, showing Impassable Roadway and an option to add Impass as a new evidence type', scroll: false },
   { file: 'final-4-evidence-report.jpg', label: 'Add photos and details', alt: 'Impassable Roadway details: six photos, edited location and time, a description and a severity slider', scroll: true },
-  { file: 'final-5-confirmation.jpg', label: 'Review the report log', alt: 'Flooding report log with Impassable Roadway expanded, noting one optional field missing, and Sinkhole collapsed', scroll: true },
+  { file: 'final-5-report-log-v3.jpg', label: 'Review the report log', alt: 'Flooding report log with Impassable Roadway expanded to show five photos and four more, its location, time, description and Level 4: High severity, an Edit button, and Sinkhole collapsed below', scroll: true },
   { file: 'final-6-success.jpg', label: 'Report submitted', alt: 'Report Submitted confirmation screen', scroll: false },
 ];
+
+// The brand book, page by page in print order: front cover, pages 2 to 31,
+// back cover. Rendered from the team's Figma export at 1100 x 1700.
+const BRAND_BOOK_TITLES = [
+  'Front cover', 'Brand overview', 'Table of contents', 'Logo', 'Logo construction',
+  'Color', 'Color palette', 'Typography', 'Figtree type specimen', 'Components',
+  'Component foundations', 'Inputs', 'Selection controls', 'Icons', 'Icon set',
+  'Product vision', 'Product sitemap', 'Disaster map sitemap', 'Disaster map, annotated',
+  'Map overlay, annotated', 'Map timeframe, annotated', 'Alerts sitemap', 'Alerts, annotated',
+  'Disaster report sitemap', 'Disaster report, annotated', 'Community feed sitemap',
+  'Community feed, annotated', 'Profile sitemap', 'Profile, annotated', 'Landing sitemap',
+  'Onboarding, annotated', 'Back cover'
+];
+
+const brandBookPages = BRAND_BOOK_TITLES.map((title, i) => ({
+  src: getAssetPath(
+    `/pictures/portfolio-content_spring2026/02_DESIGN/04_SIGHTLINE/brandbook/page-${String(i + 1).padStart(2, '0')}.jpg`
+  ),
+  alt: `Sightline brand book, page ${i + 1}: ${title}`
+}));
 
 // Figtree is only used by the design system section, so it loads from here.
 const FIGTREE_HREF =
@@ -242,8 +267,9 @@ const FIGTREE_HREF =
 
 export default function DesignSightlineCasestudy() {
   usePageMode({ initial: true });
-  const { setDarkMode } = useDarkMode();
+  const { darkMode, setDarkMode } = useDarkMode();
   const lightbox = useSingleImageLightbox();
+  const progressRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (document.querySelector(`link[href="${FIGTREE_HREF}"]`)) return;
@@ -253,16 +279,28 @@ export default function DesignSightlineCasestudy() {
     document.head.appendChild(link);
   }, []);
 
-  // Dark navbar over the hero, light once the content reaches the top.
+  // One scroll listener for the navbar mode and the reading-progress line:
+  // dark navbar over the hero, light once the content reaches the top. The
+  // line is written straight to the DOM so scrolling never re-renders.
   useEffect(() => {
     const handleScroll = () => {
       const content = document.querySelector('.sl-content');
-      if (!content) return;
-      setDarkMode(content.getBoundingClientRect().top > 0);
+      if (content) setDarkMode(content.getBoundingClientRect().top > 0);
+
+      const doc = document.documentElement;
+      const max = doc.scrollHeight - window.innerHeight;
+      const ratio = max > 0 ? Math.min(window.scrollY / max, 1) : 0;
+      if (progressRef.current) {
+        progressRef.current.style.transform = `scaleX(${ratio})`;
+      }
     };
-    window.addEventListener('scroll', handleScroll);
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    window.addEventListener('resize', handleScroll);
     handleScroll();
-    return () => window.removeEventListener('scroll', handleScroll);
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+      window.removeEventListener('resize', handleScroll);
+    };
   }, [setDarkMode]);
 
   // Clickable figure that opens its image in the lightbox.
@@ -283,66 +321,107 @@ export default function DesignSightlineCasestudy() {
   // each step's caption instead and passes false.
   const phone = (file: string, alt: string, scroll = false, hint = true) => (
     <>
-    <figure
-      className="sl-phone"
-      {...lightbox.trigger(getAssetPath(`${SIGHTLINE}/${file}`), alt)}
-    >
-      <div className={`sl-phone-screen${scroll ? ' sl-phone-screen--scroll' : ''}`}>
-        {/* width/height reserve a phone-shaped space until the image loads. */}
-        <img
-          src={getAssetPath(`${SIGHTLINE}/${file}`)}
-          alt={alt}
-          width={393}
-          height={852}
-          loading="lazy"
-          decoding="async"
-        />
-      </div>
-    </figure>
-    {scroll && hint && <p className="sl-phone-hint">Scroll to see the full screen</p>}
+      <figure
+        className="sl-phone"
+        {...lightbox.trigger(getAssetPath(`${SIGHTLINE}/${file}`), alt)}
+      >
+        <div className={`sl-phone-screen${scroll ? ' sl-phone-screen--scroll' : ''}`}>
+          {/* width/height reserve a phone-shaped space until the image loads. */}
+          <img
+            src={getAssetPath(`${SIGHTLINE}/${file}`)}
+            alt={alt}
+            width={393}
+            height={852}
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+      </figure>
+      {scroll && hint && <p className="sl-phone-hint">Scroll to see the full screen</p>}
     </>
   );
 
   return (
     <main className="design-container sl-casestudy">
-      <CaseStudyHero
-        variant="sl"
-        title={
-          <>
-            {/* Decorative: the title already names the app. */}
-            <img
-              className="sl-hero-logo"
-              src={getAssetPath(`${SIGHTLINE}/sightline-logo.png`)}
-              alt=""
-              width={192}
-              height={192}
-            />
-            Sightline: Designing a Citizen Science App for Disaster Reporting
-          </>
-        }
-      >
-        <div className="sl-snapshot">
-          <h2 className="sl-snapshot-title">Quick Summary</h2>
-          <div className="sl-cards">
-            {summary.map(item => (
-              <div key={item.label} className="sl-card">
-                <h3>
-                  <Icon id={item.icon} className="sl-card-icon" />
-                  {item.label}
-                </h3>
-                <p>{item.value}</p>
-              </div>
-            ))}
+      <div className="sl-progress" aria-hidden="true">
+        <div ref={progressRef} className="sl-progress-fill" />
+      </div>
+
+      <SectionTicks sections={SECTIONS} light={darkMode} />
+
+      {/* ---------- Hero ---------- */}
+      <header className="sl-hero">
+        <div className="sl-hero-head">
+          <h1 className="sl-hero-title">Sightline</h1>
+          <p className="sl-hero-sub">
+            Designing a citizen science app for disaster reporting
+          </p>
+          {/* Decorative: the title already names the app. */}
+          <img
+            className="sl-hero-logo"
+            src={getAssetPath(`${SIGHTLINE}/sightline-logo.png`)}
+            alt=""
+            width={192}
+            height={192}
+          />
+        </div>
+
+        {/* The four overview screens, pulled up over the bottom of the title. */}
+        <div className="sl-hero-phones">
+          {heroScreens.map(screen => (
+            <div key={screen.file} className="sl-step">
+              {phone(screen.file, screen.alt, screen.scroll)}
+            </div>
+          ))}
+        </div>
+
+        <div className="sl-hero-band">
+          <dl className="sl-meta">
+            <div>
+              <dt>Timeline</dt>
+              <dd>Fall 2026</dd>
+            </div>
+            <div>
+              <dt>Role</dt>
+              <dd>UX Designer, with product design and UX research work</dd>
+            </div>
+            <div>
+              <dt>Client</dt>
+              <dd>NASA-funded citizen science initiative</dd>
+            </div>
+            <div>
+              <dt>Tools</dt>
+              <dd>Figma</dd>
+            </div>
+            <div>
+              <dt>Team</dt>
+              <dd>A project lead, a design lead, two designers and a team of developers</dd>
+            </div>
+          </dl>
+
+          <div className="sl-hero-outcome">
+            <p className="sl-outcome">
+              Designed the flow residents use to report flooding to a NASA-funded
+              research team.
+            </p>
+            <p className="sl-impact">
+              I owned the disaster reporting flow from the first lo-fi to the
+              version we tested with users, and ran the A/B test that decided
+              whether a report starts with evidence or with photos.
+            </p>
+            <a href="#final-flow" className="sl-skip" onClick={scrollToId('final-flow')}>
+              Skip to the final flow <span aria-hidden="true">→</span>
+            </a>
           </div>
         </div>
-      </CaseStudyHero>
+      </header>
 
       <div className="sl-content">
 
-        {/* Overview */}
-        <section className="sl-section">
-          <h2>Overview</h2>
-          <div className="sl-prose sl-prose--columns">
+        {/* ---------- Overview ---------- */}
+        <section id="overview" className="sl-section">
+          <div className="sl-col">
+            <h2>Overview</h2>
             <p>
               Sightline is a mobile app for reporting natural hazards, built for a
               NASA-funded citizen science initiative. Researchers on the project map
@@ -365,26 +444,76 @@ export default function DesignSightlineCasestudy() {
               include, and UX research, from competitor audits to the A/B test.
             </p>
           </div>
-          <div className="sl-hero-phones sl-after">
-            {heroScreens.map(screen => (
-              <div key={screen.file} className="sl-step">
-                {phone(screen.file, screen.alt, screen.scroll)}
-              </div>
-            ))}
+
+          <p className="sl-pull" aria-hidden="true">
+            Flood data rarely reaches residents while it could still help them.
+          </p>
+        </section>
+
+        {/* ---------- Brand workshop ---------- */}
+        <section id="brand-workshop" className="sl-section">
+          <div className="sl-col">
+            <h2>Finding the Brand as a Team</h2>
+            <p>
+              Before anyone designed a screen, the whole team, developers included,
+              met for a brand workshop. We voted on adjectives and personality traits,
+              pinned references to a moodboard and an anti-moodboard, and got a read on
+              how each of us pictured the app looking and feeling.
+            </p>
+            <p>
+              A second workshop turned to the people we were designing for and to the
+              industry around us: what value the app could add to someone's life, and
+              what makes a disaster app trustworthy. Those boards gave Sightline its
+              positioning, a tone of voice that is clear, transparent and
+              alert-focused, and eventually its name.
+            </p>
+            <p className="sl-credit">
+              The brand work was led by designers Jayden Ngo and Cindy Lin. I took part
+              in the workshops and contributed pages to the brand book.
+            </p>
+          </div>
+
+          <div className="sl-frame">
+            {figure(
+              'workshop-moodboard.jpg',
+              'FigJam moodboard of app screens, maps, weather visuals and type references, beside an anti-moodboard of styles to avoid',
+              'Workshop 1: the moodboard and anti-moodboard'
+            )}
+          </div>
+
+          <div className="sl-frame">
+            {figure(
+              'workshop-positioning.jpg',
+              'Three brand statements above boards on trust, language and identity. One reads: Sightline establishes trust with its users by relying on our communities for real-time, on-the-ground natural disaster updates.',
+              'Workshop 2: positioning, tone of voice and what makes us trustworthy'
+            )}
+          </div>
+
+          <div className="sl-frame sl-workshop-pair">
+            {figure(
+              'workshop-audience.jpg',
+              'Boards asking who we are designing for and how Sightline could improve their quality of life, with a value triangle from each designer',
+              'Who we are designing for, and the value we could add'
+            )}
+            {figure(
+              'workshop-naming.jpg',
+              'Sticky note of name and logo ideas: eye motif, web, climateweb, damweb, webeye, sightline, birdseye',
+              'Where the name and the eye motif came from'
+            )}
           </div>
         </section>
 
-        {/* Competitive Analysis */}
-        <section className="sl-section">
-          <h2>Competitive Analysis</h2>
-          <div className="sl-prose">
+        {/* ---------- Competitive Analysis ---------- */}
+        <section id="competitive-analysis" className="sl-section">
+          <div className="sl-col">
+            <h2>Competitive Analysis</h2>
             <p>
               We audited six apps that cover emergency alerts, crowd-sourced hazard
               maps and public safety interfaces, looking at information hierarchy,
               language and visual design. I audited FEMA, Watch Duty and MyShake.
             </p>
           </div>
-          <ul className="sl-apps">
+          <ul className="sl-frame sl-apps">
             {competitors.map(c => (
               <li key={c.name} className="sl-app">
                 <img
@@ -405,7 +534,7 @@ export default function DesignSightlineCasestudy() {
               </li>
             ))}
           </ul>
-          <div className="sl-audits sl-after">
+          <div className="sl-frame sl-audits">
             {figure(
               'fema-audit.jpg',
               'Audit board for the FEMA app: annotated screens with notes on hierarchy, language and visual design',
@@ -424,41 +553,26 @@ export default function DesignSightlineCasestudy() {
           </div>
         </section>
 
-        {/* Design System */}
-        <section className="sl-section">
-          <h2>Design System</h2>
-          <div className="sl-intro">
-            <div className="sl-prose">
-              <p>
-                Our team built the Sightline design system together, aiming for an
-                interface that reads as trustworthy and stays legible under stress.
-                Figtree is the typeface throughout, set in a four-level mobile hierarchy
-                from 24px headings down to 12px supporting text.
-              </p>
-              <p>
-                The primary blues carry structure and institutional trust, with Primary
-                500 as the main action color. The orange accent is reserved for
-                time-sensitive hazards and alerts, such as the emergency banner at the top
-                of every report. High-contrast neutrals handle body copy, and a green
-                success scale confirms completed actions.
-              </p>
-            </div>
-            <figure className="sl-logo">
-              <img
-                className="sl-logo-mark"
-                src={getAssetPath(`${SIGHTLINE}/sightline-logo.png`)}
-                alt="Sightline app icon: a blue eye shape on a white rounded square"
-                width={192}
-                height={192}
-                loading="lazy"
-              />
-              <figcaption className="sl-caption">
-                Sightline logo developed by the design team
-              </figcaption>
-            </figure>
+        {/* ---------- Design System ---------- */}
+        <section id="design-system" className="sl-section">
+          <div className="sl-col">
+            <h2>Design System</h2>
+            <p>
+              Our team built the Sightline design system together, aiming for an
+              interface that reads as trustworthy and stays legible under stress.
+              Figtree is the typeface throughout, set in a four-level mobile hierarchy
+              from 24px headings down to 12px supporting text.
+            </p>
+            <p>
+              The primary blues carry structure and institutional trust, with Primary
+              500 as the main action color. The orange accent is reserved for
+              time-sensitive hazards and alerts, such as the emergency banner at the top
+              of every report. High-contrast neutrals handle body copy, and a green
+              success scale confirms completed actions.
+            </p>
           </div>
 
-          <div className="sl-system">
+          <div className="sl-frame sl-system">
             <div className="sl-tokens">
               {tokenScales.map(scale => (
                 <div key={scale.name} className="sl-scale">
@@ -482,29 +596,61 @@ export default function DesignSightlineCasestudy() {
               ))}
             </div>
 
-            <div className="sl-typescale">
-              <h3 className="sl-typescale-title">Figtree type hierarchy</h3>
-              {typeScale.map(level => (
-                <div key={level.role} className="sl-type-row">
-                  <span className="sl-type-role">
-                    {level.role}
-                    <span>{level.size}px</span>
-                  </span>
-                  <span className="sl-type-samples" style={{ fontSize: `${level.size}px` }}>
-                    <span className="sl-type-w400">{level.sample}</span>
-                    <span className="sl-type-w500">{level.sample}</span>
-                    <span className="sl-type-w700">{level.sample}</span>
-                  </span>
-                </div>
-              ))}
+            <div className="sl-system-side">
+              <figure className="sl-logo">
+                <img
+                  className="sl-logo-mark"
+                  src={getAssetPath(`${SIGHTLINE}/sightline-logo.png`)}
+                  alt="Sightline app icon: a blue eye shape on a white rounded square"
+                  width={192}
+                  height={192}
+                  loading="lazy"
+                />
+                <figcaption className="sl-caption">
+                  Sightline logo developed by the design team
+                </figcaption>
+              </figure>
+
+              <div className="sl-typescale">
+                <h3 className="sl-typescale-title">Figtree type hierarchy</h3>
+                {typeScale.map(level => (
+                  <div key={level.role} className="sl-type-row">
+                    <span className="sl-type-role">
+                      {level.role}
+                      <span>{level.size}px</span>
+                    </span>
+                    <span className="sl-type-samples" style={{ fontSize: `${level.size}px` }}>
+                      <span className="sl-type-w400">{level.sample}</span>
+                      <span className="sl-type-w500">{level.sample}</span>
+                      <span className="sl-type-w700">{level.sample}</span>
+                    </span>
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
         </section>
 
-        {/* User Research */}
-        <section className="sl-section">
-          <h2>User Research</h2>
-          <div className="sl-prose sl-prose--columns">
+        {/* ---------- Brand book ---------- */}
+        <section id="brand-book" className="sl-section">
+          <div className="sl-col">
+            <h2>The Brand Book</h2>
+            <p>
+              Everything the team decided came together in a 32-page brand book: the
+              logo and its construction, color, type, components and icons, followed
+              by the product sitemap and an annotated walkthrough of every screen.
+              Click or swipe to turn the pages.
+            </p>
+          </div>
+          <div className="sl-frame sl-brandbook">
+            <Flipbook pages={brandBookPages} label="Sightline brand book" ratio={1100 / 1700} />
+          </div>
+        </section>
+
+        {/* ---------- User Research ---------- */}
+        <section id="user-research" className="sl-section">
+          <div className="sl-col">
+            <h2>User Research</h2>
             <p>
               Our primary user is a resident who comes across a hazard, such as rising
               floodwater, a power outage or a damaged building, and wants to report it
@@ -521,7 +667,7 @@ export default function DesignSightlineCasestudy() {
               together afterward.
             </p>
           </div>
-          <div className="sl-flows sl-after">
+          <div className="sl-frame sl-frame--wide sl-flows">
             {userFlows.map(flow => (
               <div key={flow.title} className="sl-flow">
                 <h3 className="sl-flow-title">{flow.title}</h3>
@@ -553,18 +699,19 @@ export default function DesignSightlineCasestudy() {
                 </div>
               </div>
             ))}
+            <p className="sl-caption">
+              The reporting flow. Blue boxes are screens the app shows; the rest are
+              states of the report form.
+            </p>
           </div>
-          <p className="sl-caption">
-            The reporting flow. Blue boxes are screens the app shows; the rest are
-            states of the report form.
-          </p>
         </section>
 
-        {/* Lo-fis and mid-fis */}
-        <section className="sl-section">
-          <h2>Lo-fis and Mid-fis</h2>
+        {/* ---------- Lo-fis and mid-fis ---------- */}
+        <section id="iteration" className="sl-section">
+          {/* The short text stays in view while the lo-fi scrolls past. */}
           <div className="sl-split">
-            <div className="sl-prose">
+            <div className="sl-split-text">
+              <h2>Lo-fis and Mid-fis</h2>
               <p>
                 I started the reporting flow with a five-screen lo-fi:
                 pick a disaster type from a dropdown, check off what you're reporting,
@@ -588,30 +735,46 @@ export default function DesignSightlineCasestudy() {
             )}
           </div>
 
-          <div className="sl-boards sl-after">
-            {figure('midfi-09-28-v2.jpg', 'Mid-fi board from September 28 with two versions of the reporting flow', 'September 28')}
-            {figure('midfi-10-05.jpg', 'Mid-fi board from October 5 to 8 mapping active and post-disaster branches of the flow', 'October 5 to 8')}
-            {figure('iteration-10-9.jpg', 'Mid-fi board from October 9 covering adding and deleting an evidence type and editing location and time', 'October 9')}
-            {figure('midfi-10-14-v2.jpg', 'Mid-fi board from October 14 with the disaster type grid and urgency levels', 'October 14')}
+          <div className="sl-frame">
+            <div className="sl-boards">
+              {figure('midfi-09-28-v2.jpg', 'Mid-fi board from September 28 with two versions of the reporting flow', 'September 28')}
+              {figure('midfi-10-05.jpg', 'Mid-fi board from October 5 to 8 mapping active and post-disaster branches of the flow', 'October 5 to 8')}
+              {figure('iteration-10-9.jpg', 'Mid-fi board from October 9 covering adding and deleting an evidence type and editing location and time', 'October 9')}
+              {figure('midfi-10-14-v2.jpg', 'Mid-fi board from October 14 with the disaster type grid and urgency levels', 'October 14')}
+            </div>
+            <p className="sl-caption">Mid-fi boards from four rounds of iteration</p>
           </div>
-          <p className="sl-caption">Mid-fi boards from four rounds of iteration</p>
+
+          <div className="sl-frame sl-iterations">
+            {figure(
+              'confirm-iter-1-options.jpg',
+              'Two options for the report log: collapsible sections with photo grids, and cards with a photo carousel, leading to the Report Submitted screen',
+              'Report log, round 1: two layouts'
+            )}
+            {figure(
+              'confirm-iter-2-missing.jpg',
+              'Report log variations for no fields missing, severity missing, description missing, and both missing, with orange warnings on the missing fields',
+              'Report log, round 2: warnings for missing optional fields'
+            )}
+          </div>
         </section>
 
-        {/* A/B Testing */}
-        <section className="sl-section">
-          <h2>A/B Testing the Evidence Flow</h2>
-          <div className="sl-prose">
+        {/* ---------- A/B Testing ---------- */}
+        <section id="ab-testing" className="sl-section">
+          <div className="sl-col">
+            <h2>A/B Testing the Evidence Flow</h2>
             <p>
               Through the mid-fis and into the hi-fis, we didn't know whether users
-              would find it more natural to start with the evidence or with their
-              photos. Reports can hold several pieces of evidence, so the order shaped
+              would find it more natural to start the disaster reporting flow with
+              the evidence types or with their photos. Reports can hold several pieces of evidence, so the order shaped
               the whole flow. We tested two versions with users. In mine, users choose what
               kind of evidence they are reporting and then add photos and details for
               each one. In the alternative, users attach all their photos first and then
               tag each photo with an evidence type.
             </p>
           </div>
-          <div className="sl-ab">
+
+          <div className="sl-frame sl-ab">
             <div className="sl-ab-option sl-ab-option--chosen">
               <span className="sl-ab-label">Kept</span>
               <h3>Evidence first</h3>
@@ -624,19 +787,31 @@ export default function DesignSightlineCasestudy() {
             </div>
           </div>
 
-          <div className="sl-prose sl-after">
+          <div className="sl-col">
             <p>
-              We grouped the feedback on an affinity map. Fifteen notes favored evidence
-              first and eight favored photos first. Testers said picking the problem
-              first felt more intuitive, and that handling each piece of evidence on its
-              own gave them more room to describe it. The case for photos first was
-              real too: it matches how people take pictures in the moment, and a fixed
-              list of categories felt restrictive to some. We kept evidence first, with
-              an Other option so nobody is forced into a category that doesn't fit.
+              I planned the study with our project lead and design lead. Twenty-one
+              participants tried both flows as clickable prototypes, in random order to
+              reduce recency bias, and then answered a survey or talked us through it in
+              a moderated interview.
+            </p>
+            <p>
+              62% preferred evidence first, and 48% found it easier to complete against
+              29% for photos first, even though it asks for a description and severity
+              for each piece of evidence. Testers said naming the problem first matched
+              what they were seeing, while the photo tags confused them. The case for
+              photos first was real too: it matches how people take pictures in the
+              moment, and a fixed list of categories felt restrictive to some. We kept
+              evidence first, with a way to add your own evidence type so nobody is
+              forced into a category that doesn't fit.
             </p>
           </div>
 
-          <div className="sl-quotes">
+          <p className="sl-pull" aria-hidden="true">
+            62% of 21 testers preferred{' '}
+            <span className="sl-nowrap">starting with the evidence.</span>
+          </p>
+
+          <div className="sl-frame sl-quotes">
             {quotes.map(q => (
               <blockquote key={q.text} className="sl-quote">
                 <p>&ldquo;{q.text}&rdquo;</p>
@@ -645,26 +820,70 @@ export default function DesignSightlineCasestudy() {
             ))}
           </div>
 
-          <div className="sl-grid-two sl-after">
-            {figure('synthesis-evidence-first-v2.jpg', 'Affinity map notes from testers who preferred the evidence-first flow')}
-            {figure('synthesis-photos-first-v2.jpg', 'Affinity map notes from testers who preferred the photos-first flow')}
+          {/* The affinity map, cluster by cluster: each flow in its own column,
+              why testers preferred it above what tripped them up. */}
+          <div className="sl-frame sl-affinity">
+            <div className="sl-affinity-col">
+              <h3 className="sl-affinity-head">Evidence first</h3>
+              {figure(
+                'affinity-1-evidence-intuitive.jpg',
+                'Affinity cluster, intuitive to pick problem first: notes saying it made sense to name the problem before adding photos',
+                'Picking the problem first felt intuitive'
+              )}
+              {figure(
+                'affinity-2-evidence-detail.jpg',
+                'Affinity clusters: more freedom to describe each piece of evidence, dislike of tagging photos, and notes on a quicker process',
+                'More room to describe each piece of evidence'
+              )}
+              {figure(
+                'affinity-4-evidence-friction.jpg',
+                'Affinity clusters of friction in the evidence-first flow: feature wishes, unclear whether the same evidence type can be reported twice, and a missed evidence header',
+                'Friction: a missed header and a limiting dropdown'
+              )}
+            </div>
+            <div className="sl-affinity-col">
+              <h3 className="sl-affinity-head">Photos first</h3>
+              {figure(
+                'affinity-3-photos-why.jpg',
+                'Affinity clusters: photos first matches the real-life flow, clearer structure, and picking a category first feels restrictive',
+                'Matches how people take photos'
+              )}
+              {figure(
+                'affinity-5-photos-friction.jpg',
+                'Affinity clusters of friction in the photos-first flow: lost an opposing intuition for the flow, outlines and photo selection, and confusion attaching photos to evidence tags',
+                'Friction: attaching photos to evidence tags'
+              )}
+              {figure(
+                'affinity-6-photos-wording.jpg',
+                'Affinity cluster on misleading wording in the photos-first flow',
+                'Friction: misleading wording'
+              )}
+            </div>
+            <div className="sl-affinity-wide">
+              {figure(
+                'affinity-7-general.jpg',
+                'General feedback clusters: wants the slider to slide, the 911 pop-up, a missing back button, and a quicker way to upload photos',
+                'General feedback on both flows'
+              )}
+            </div>
           </div>
-          <p className="sl-caption">
-            Affinity map: notes favoring evidence first (left) and photos first (right)
-          </p>
         </section>
 
-        {/* Review and confirmation */}
-        <section className="sl-section">
-          <h2>The Final Reporting Flow</h2>
-          <div className="sl-prose">
+        {/* ---------- The final reporting flow ---------- */}
+        <section id="final-flow" className="sl-section">
+          <div className="sl-col">
+            <h2>The Final Reporting Flow</h2>
             <p>
-              The final flow keeps evidence first and makes each step easier to get
-              through, with more filled in automatically, clearer language for
-              severity and a report log to check everything before submitting.
+              Testing also showed where evidence first fell short. The dropdown felt
+              limiting, some testers missed that each evidence type was its own report,
+              and the severity slider couldn't be dragged. The final flow keeps evidence
+              first and answers each of those, with more filled in automatically,
+              clearer language for severity and a report log to check everything before
+              submitting.
             </p>
           </div>
-          <div className="sl-features">
+
+          <div className="sl-frame sl-features">
             {reviewFeatures.map(feature => (
               <div key={feature.name} className="sl-feature">
                 <h3>{feature.name}</h3>
@@ -672,7 +891,8 @@ export default function DesignSightlineCasestudy() {
               </div>
             ))}
           </div>
-          <ol className="sl-steps">
+
+          <ol className="sl-frame sl-frame--wide sl-steps">
             {flowSteps.map((step, i) => (
               <li key={step.file} className="sl-step">
                 <span className="sl-step-label">
@@ -684,22 +904,29 @@ export default function DesignSightlineCasestudy() {
               </li>
             ))}
           </ol>
+
         </section>
 
-        {/* Impact */}
-        <section className="sl-section">
-          <h2>Impact and Takeaways</h2>
-          <div className="sl-prose sl-prose--columns">
+        {/* ---------- Impact ---------- */}
+        <section id="takeaways" className="sl-section">
+          <p className="sl-pull" aria-hidden="true">
+            Our users report from the middle of the hazard. The flow has to make
+            sense on the first try, in the words they already use.
+          </p>
+
+          <div className="sl-col">
+            <h2>Impact and Takeaways</h2>
             <p>
               Sightline shows how a clear interface hierarchy can turn community
               observations into structured data that researchers can use to track
               hazards.
             </p>
             <p>
-              I learned to design for someone with no training who is reporting under
-              stress. A label that makes sense to a researcher can stop a resident
-              standing in floodwater, so every step had to read clearly the first
-              time.
+              I learned to design for someone with no training who is reporting from
+              the middle of a hazard. Terms that read clearly to a researcher, like
+              evidence type or severity level, can stall a resident trying to describe
+              what is in front of them, so every step had to use words they already
+              know and make sense on the first try.
             </p>
             <p>
               I also learned to test assumptions before committing to them. Our team
@@ -715,7 +942,6 @@ export default function DesignSightlineCasestudy() {
             </p>
           </div>
         </section>
-
       </div>
 
       <ImageLightbox

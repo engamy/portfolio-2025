@@ -10,6 +10,23 @@
   align-items: center;
   z-index: 10000;
   backdrop-filter: blur(5px);
+  /* Duration must match LIGHTBOX_FADE_MS in hooks/useFadePresence.ts. */
+  animation: email-lightbox-fade-in 220ms ease-out both;
+}
+
+.email-lightbox-overlay.is-closing {
+  animation: email-lightbox-fade-out 220ms ease-in both;
+  pointer-events: none;
+}
+
+@keyframes email-lightbox-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes email-lightbox-fade-out {
+  from { opacity: 1; }
+  to { opacity: 0; }
 }
 
 .email-lightbox-content {

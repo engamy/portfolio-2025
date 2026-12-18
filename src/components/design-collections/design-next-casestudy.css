@@ -1,814 +1,543 @@
+/* Via case study.
+
+   Layout follows an editorial case-study pattern: a solid colour hero band
+   with an oversized title, a narrow reading column for prose, and a wider
+   frame for diagrams and photos, so text and media sit at different widths.
+   The reservation lifecycle is a pinned scroll sequence on desktop.
+
+   Widths at desktop: the frame is 70vw, the reading column 42vw, both
+   centred. */
+
+.next-casestudy {
+  --vx-frame: 70vw;
+  --vx-col: 42vw;
+  --vx-panel: #f7f5f0;
+  --vx-text: rgba(16, 16, 16, 0.82);
+  background-color: var(--cream);
+}
+
+/* ---------- Reading progress ---------- */
+
+.vx-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  z-index: 30;
+  pointer-events: none;
+}
+
+.vx-progress-fill {
+  height: 100%;
+  background-color: var(--green);
+  transform: scaleX(0);
+  transform-origin: left center;
+  will-change: transform;
+}
+
 /* ---------- Hero ---------- */
 
-.next-hero {
-  position: relative;
-  height: 100vh;
-  /* The snapshot cards sit inside the hero, so it grows past the viewport
-     rather than clipping them on short screens. */
-  min-height: max(100vh, 46rem);
-  background-color: var(--ink);
-  display: flex;
-  align-items: flex-end;
-  justify-content: flex-start;
-  overflow: hidden;
-  /* Override .design-section-header's padding (shared class) so the
-     hero is exactly 100vw wide. The overlay's own padding handles
-     the inset instead. */
-  padding: 0 !important;
-  box-sizing: border-box;
-}
-
-.next-hero-bg {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center;
-  filter: blur(5px) brightness(0.65);
-  /* slight scale prevents soft blurred edges from showing the underlying bg */
-  transform: scale(1.04);
-  z-index: 0;
-  pointer-events: none;
-  user-select: none;
-}
-
-.next-hero::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    180deg,
-    rgba(0, 0, 0, 0.35) 0%,
-    rgba(0, 0, 0, 0.5) 55%,
-    rgba(0, 0, 0, 0.75) 100%
-  );
-  pointer-events: none;
-  z-index: 1;
-}
-
-.next-hero-overlay {
-  position: relative;
-  z-index: 2;
-  width: 100%;
-  display: flex;
-  padding: 0 10vw 8vw 10vw;
-  box-sizing: border-box;
-}
-
-.next-hero-text {
-  display: flex;
-  flex-direction: row;
-  align-items: flex-end;
-  gap: 3.5vw;
-  max-width: 86vw;
-}
-
-/* Title, subtitle and note stay a column; the snapshot sits beside them. */
-.next-hero-main {
+.vx-hero {
   display: flex;
   flex-direction: column;
-  gap: 1.5vw;
-  flex: 1 1 44%;
-  min-width: 0;
-}
-
-.next-hero-aside {
-  flex: 1 1 56%;
-  min-width: 0;
-}
-
-/* Impact Snapshot, sitting on the hero image. The cards are restyled for a
-   dark backdrop: the page versions are ink-on-cream and would be unreadable
-   here. */
-.next-snapshot {
-  margin: 0;
-}
-
-.next-snapshot-title {
-  margin: 0 0 1.2vw 0;
+  background-color: var(--green);
   color: var(--cream);
-  font-size: 1.6vw;
-  font-style: italic;
+  padding: 7vw 0 0;
 }
 
-.next-hero .next-bento-row {
-  gap: 1.2vw;
-}
-
-.next-hero .next-bento-card {
-  background-color: rgba(16, 16, 16, 0.55);
-  padding: 1.3vw 1.4vw;
-  /* Keeps the text legible over the brighter parts of the photo. */
-  backdrop-filter: blur(2px);
-}
-
-/* Needs the extra class to beat .next-bento-row--outline .next-bento-card,
-   which comes later in the file and otherwise paints the border green. */
-.next-hero .next-bento-row--outline .next-bento-card {
-  border-color: var(--cream);
-}
-
-.next-hero .next-bento-card h3 {
-  color: var(--cream);
-  font-size: 1.15vw;
-  margin: 0 0 0.5vw 0;
+.vx-hero-head {
   display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: 0.5em;
+  text-align: center;
+  padding: 0 6vw;
 }
 
-/* Sized in em so it tracks the heading at every breakpoint. Overrides the
-   global .ic, which fills its container. */
-.next-card-icon {
-  flex: 0 0 auto;
-  width: 1.05em;
-  height: 1.05em;
-}
-
-.next-hero .next-bento-card p {
-  color: var(--cream);
-  font-size: 0.95vw;
-  line-height: 1.45;
-}
-
-.next-title {
-  /* Sized for the narrower column it now shares with the snapshot. */
-  font-size: 3.2vw !important;
-  line-height: 1.08 !important;
-  margin: 0 !important;
-  color: var(--cream) !important;
+/* The descriptor sits above the name, which is the large type. */
+.vx-hero-sub {
+  order: -1;
+  margin: 0 0 1.4vw;
+  font-family: var(--font-display);
+  font-size: 1.35vw;
   font-style: italic;
-  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+  opacity: 0.8;
 }
 
-.next-subtitle {
-  font-size: 1.4vw;
+.vx-hero-title {
   margin: 0;
-  color: var(--cream);
-  opacity: 0.85;
+  font-family: var(--font-display);
+  font-size: 11vw;
   font-style: italic;
+  font-weight: 700;
+  line-height: 0.92;
+  letter-spacing: -0.035em;
+  color: #e3ecd9;
 }
 
-.next-meta {
-  display: flex;
-  flex-direction: row;
-  flex-wrap: wrap;
-  gap: 3vw;
-  margin-top: 0.5vw;
+/* Pulled up so the photo overlaps the bottom of the title. */
+.vx-hero-media {
+  position: relative;
+  z-index: 1;
+  width: var(--vx-frame);
+  margin: -2.6vw auto 0;
 }
 
-.next-meta p {
-  font-size: var(--text-meta) !important;
-  margin: 0 !important;
-  width: auto !important;
-  color: var(--cream) !important;
+.vx-hero-media img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 7;
+  object-fit: cover;
+  border-radius: var(--radius);
+}
+
+.vx-hero-band {
+  width: var(--vx-frame);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2.1fr);
+  gap: 4vw;
+  padding: 3vw 0 3.2vw;
+}
+
+.vx-meta {
+  margin: 0;
   display: flex;
   flex-direction: column;
+  gap: 1.3vw;
 }
 
-.next-meta p span {
-  font-size: 0.75vw;
-  color: var(--cream);
-  margin-bottom: 0.25vw;
-  font-weight: 700;
+.vx-meta dt {
+  font-family: var(--font-display);
+  font-size: var(--text-small);
+  opacity: 0.65;
+  margin-bottom: 0.2vw;
+}
+
+.vx-meta dd {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: var(--text-meta);
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.vx-hero-outcome {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.vx-outcome {
+  margin: 0 0 1.4vw;
+  font-family: var(--font-display);
+  font-size: 2.1vw;
+  font-style: italic;
+  font-weight: 500;
+  line-height: 1.3;
+  color: #e3ecd9;
+}
+
+.vx-impact {
+  margin: 0 0 2.2vw;
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  line-height: 1.65;
+  opacity: 0.8;
+}
+
+.vx-skip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6em;
+  padding: 0.85vw 1.6vw;
+  border-radius: 999px;
+  background-color: var(--cream);
+  color: var(--green);
+  font-family: var(--font-display);
+  font-size: var(--text-meta);
+  font-weight: 600;
+  text-decoration: none;
+  transition: opacity 0.2s ease;
+}
+
+.vx-skip:hover {
+  opacity: 0.85;
+}
+
+.vx-skip:focus-visible {
+  outline: 2px solid var(--cream);
+  outline-offset: 3px;
+}
+
+.vx-hero-note {
+  width: var(--vx-frame);
+  margin: 0 auto;
+  padding: 1.6vw 0 3.6vw;
+  border-top: 1px solid rgba(240, 237, 230, 0.25);
+  font-family: var(--font-body);
+  font-size: var(--text-small);
+  font-style: italic;
+  line-height: 1.55;
   opacity: 0.75;
 }
 
 /* ---------- Content ---------- */
 
 .next-content {
-  display: flex;
-  flex-direction: column;
-  gap: 6vw;
-  padding: 5vw 10vw;
+  padding: 7vw 0 6vw;
   background-color: var(--cream);
   color: var(--ink);
-  font-family: var(--font-display);
-  line-height: 1.4;
 }
 
-/* flow-root makes the section a clean BFC so floated children
-   are contained and the next section starts on its own row. */
-.next-section {
-  display: flow-root;
+.vx-section {
+  margin-bottom: 8vw;
+  scroll-margin-top: 4rem;
+}
+
+.vx-section:last-child {
+  margin-bottom: 0;
+}
+
+.vx-col {
+  width: var(--vx-col);
+  margin: 0 auto;
 }
 
 .next-content h2 {
-  font-size: 2.8vw;
+  margin: 0 0 1.8vw;
+  font-family: var(--font-display);
+  font-size: 2.4vw;
   font-style: italic;
-  margin: 0 0 1.5vw 0;
+  font-weight: 700;
+  line-height: 1.15;
   color: var(--green);
 }
 
 .next-content h3 {
-  font-size: 1.9vw;
+  margin: 2.6vw 0 0.8vw;
+  font-family: var(--font-display);
+  font-size: 1.5vw;
   font-style: italic;
-  margin: 0 0 1.5vw 0;
+  font-weight: 600;
+  line-height: 1.25;
   color: var(--green);
 }
 
-.next-prose p {
-  font-size: var(--text-body);
-  line-height: 1.55;
-  margin: 0 0 1.2vw 0;
-  color: var(--ink);
+.next-content h2 + h3 {
+  margin-top: 0;
 }
 
-.next-prose p:last-child {
+.vx-col p,
+.vx-split-text p,
+.vx-step p {
+  margin: 0 0 1.4vw;
+  text-wrap: pretty;
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  line-height: 1.8;
+  color: var(--vx-text);
+}
+
+.vx-col p:last-child,
+.vx-split-text p:last-child,
+.vx-step p:last-child {
   margin-bottom: 0;
 }
 
-/* NDA stand-in note in the hero. No rule or bar; it sits over the dark hero
-   image, so it needs light text at a readable size. */
-.next-hero-note {
-  max-width: 46vw;
-  margin: 1.5vw 0 0 0;
+.vx-col strong {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+/* Wider frame for diagrams and photos. */
+.vx-frame {
+  width: var(--vx-frame);
+  margin: 3.6vw auto;
+}
+
+/* The BOM comparison holds two full tables side by side and needs the room. */
+@media (min-width: 1153px) {
+  .vx-frame--wide {
+    width: 84vw;
+  }
+}
+
+/* ---------- Pull quote ---------- */
+
+.vx-pull {
+  width: var(--vx-frame);
+  margin: 5.5vw auto;
+  padding: 4vw 8vw;
+  box-sizing: border-box;
+  border-radius: var(--radius);
+  background-color: var(--vx-panel);
+  text-align: center;
+  font-family: var(--font-display);
+  font-size: 2.5vw;
   font-style: italic;
-  font-size: 1vw;
-  line-height: 1.5;
-  color: var(--cream);
-  opacity: 0.8;
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  color: var(--green);
 }
 
-/* ---------- Subsections (Quick Summary sub-headings) ---------- */
+/* ---------- Pinned lifecycle sequence ---------- */
 
-/* flow-root contains any floats (e.g., the logos in Details) within
-   the subsection so the next subheading starts on a fresh row. */
-.next-subsection {
-  display: flow-root;
-}
-
-.next-subsection + .next-subsection {
-  margin-top: 2.5vw;
-}
-
-.next-subheading {
-  margin: 0 0 1vw 0 !important;
-}
-
-/* Subsection-level two-column layout (e.g., Our Decision + Tradeoffs).
-   Mirrors the section-level .next-twocol-section pattern but lives
-   inside an existing <section>. */
-.next-subsection.next-twocol-subsection {
+.vx-scrolly {
+  width: var(--vx-frame);
+  margin: 2vw auto 4vw;
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr);
+  gap: 4vw;
+}
+
+.vx-step {
+  min-height: 60vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  opacity: 0.25;
+  transition: opacity 0.4s ease;
+}
+
+.vx-step.is-active {
+  opacity: 1;
+}
+
+.vx-step-title {
+  margin: 0 0 0.6vw !important;
+  font-family: var(--font-display) !important;
+  font-size: 1.7vw !important;
+  font-style: italic;
+  font-weight: 600;
+  line-height: 1.2 !important;
+  color: var(--green) !important;
+}
+
+/* The graphic holds the middle of the screen while its column scrolls. */
+.vx-scrolly-pin {
+  position: sticky;
+  top: 3rem;
+  height: calc(100vh - 3rem);
+  display: flex;
+  align-items: center;
+}
+
+.vx-scrolly-pin .via-g {
+  width: 100%;
+}
+
+.vx-scrolly-fallback {
+  display: none;
+}
+
+/* ---------- Prose beside a graphic ---------- */
+
+.vx-split {
+  width: var(--vx-frame);
+  margin: 5vw auto;
+  display: grid;
+  grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.25fr);
   gap: 4vw;
   align-items: start;
 }
 
-/* Density layout: content on the left (header + prose),
-   lifecycle image on the right. Lives inside .next-subsection. */
-/* ---------- Inline links in body copy ---------- */
-
-.next-prose a,
-.next-prose a:visited {
-  color: var(--green);
-  text-decoration: underline;
-  text-underline-offset: 0.2em;
-  transition: opacity 0.2s ease;
+/* The short paragraph stays in view while the tall graphic scrolls past. */
+.vx-split-text {
+  position: sticky;
+  top: 30vh;
 }
 
-.next-prose a:hover {
-  opacity: 0.7;
-}
+/* ---------- What I'd do next ---------- */
 
-/* ---------- Design 1 / Design 2 as subsections of Solution ---------- */
-
-/* Design 1 and Design 2 read as subsections of Solution through their
-   heading levels: h3 for the section, h4 for its subheadings. */
-.next-content h4 {
-  font-size: 1.5vw;
-  font-style: italic;
-  margin: 0 0 1.5vw 0;
-  color: var(--green);
-}
-
-.next-content h5 {
-  font-size: 1.3vw;
-  font-style: italic;
-  margin: 0 0 0.5vw 0;
-  color: var(--green);
-  font-weight: 500;
-}
-
-/* ---------- Bento cards (Quick Summary: PSR row + Impact) ---------- */
-
-.next-bento-row {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 1.5vw;
-}
-
-.next-bento-card {
-  background-color: rgba(2, 90, 68, 0.06);
-  border: 1px solid rgba(2, 90, 68, 0.18);
-  border-radius: 12px;
-  padding: 2vw 1.8vw;
-  display: flex;
-  flex-direction: column;
-}
-
-/* Outline variant — transparent fill, slightly stronger border.
-   Used for the Problem/Solution/Result row so the stat-driven
-   Impact cards stay visually heavier than the prose cards. */
-.next-bento-row--outline .next-bento-card {
-  background-color: transparent;
-  border-color: rgba(2, 90, 68, 0.4);
-}
-
-/* 2-up variant — same card style, only two columns. */
-.next-bento-row--two {
-  grid-template-columns: 1fr 1fr;
-}
-
-/* A short entry (the timeline) that runs across both columns. */
-.next-bento-card--wide {
-  grid-column: 1 / -1;
-}
-
-/* Bento card heading — smaller than the section h3 so it scales
-   inside the card without dominating the body copy. */
-.next-content .next-bento-card h3 {
-  font-size: 1.6vw;
-  font-style: italic;
-  margin: 0 0 1vw 0;
-  color: var(--green);
-}
-
-.next-bento-card p {
-  font-size: var(--text-meta);
-  line-height: 1.5;
-  margin: 0;
-  color: var(--ink);
-}
-
-/* Spacing between a bento row and surrounding prose within a section. */
-.next-prose + .next-bento-row {
-  margin-top: 2vw;
-}
-
-.next-bento-row + .next-prose {
-  margin-top: 2vw;
-}
-
-/* ---------- Before / After comparison (Harbor v1.0 → v2.0) ---------- */
-
-/* Stacked vertically: v1.0 → arrow (down) → v2.0 */
-/* ---------- Placeholder image (stand-in for unshot visuals) ---------- */
-
-.next-placeholder {
-  background-color: rgba(2, 90, 68, 0.06);
-  border: 2px dashed rgba(2, 90, 68, 0.35);
-  border-radius: 12px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: rgba(2, 90, 68, 0.55);
-  font-size: 1vw;
-  font-style: italic;
-  text-align: center;
-  padding: 2vw;
-  box-sizing: border-box;
-}
-
-.next-placeholder--landscape {
-  width: 40vw;
-  height: 24vw;
-}
-
-/* ---------- Figures ---------- */
-
-.next-figure {
-  margin: 0;
-  cursor: pointer;
-  transition: transform 0.25s ease;
-}
-
-.next-figure:hover {
-  transform: scale(1.01);
-}
-
-.next-figure img {
-  display: block;
-  border-radius: 12px;
-  background-color: transparent;
-}
-
-/* Subtle outline on the feature screenshots (excludes the
-   team photo, which uses `.next-figure--static`). */
-.next-figure:not(.next-figure--static) img {
-  border: 1px solid rgba(16, 16, 16, 0.12);
-}
-
-.next-figure--landscape img {
-  width: 100%;
-  max-width: 55vw;
-  height: auto;
-  object-fit: contain;
-}
-
-/* Non-clickable variant (e.g., team photo at the end) */
-.next-figure--static {
-  cursor: default;
-}
-
-.next-figure--static:hover {
-  transform: none;
-}
-
-/* Team photo (floated, non-clickable) — 50vw on desktop */
-.next-figure--static.next-figure--landscape img {
-  max-width: 50vw;
-}
-
-/* ---------- Prose beside a figure ---------- */
-
-/* Two-column row of prose and one figure. The DOM order is the mobile
-   order; the modifiers reorder the figure into the other column on desktop.
-   Default: figure on the right. */
-.next-split {
+.vx-next-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 4vw;
-  align-items: center;
-  margin: 2.5vw 0;
+  gap: 3vw;
+  margin: 2.4vw 0;
 }
 
-.next-split .next-placeholder--landscape {
-  width: 100%;
+.vx-next-grid > div {
+  padding: 2vw 2.2vw;
+  border-radius: var(--radius);
+  background-color: var(--ink);
+  color: var(--cream);
 }
 
-/* Figure is first in the DOM (above the prose on mobile), right on desktop. */
-.next-split--figure-first > .next-figure {
-  order: 1;
+.next-content .vx-next-grid h3 {
+  color: var(--cream);
 }
 
-/* Figure is after the prose in the DOM, left on desktop. */
-.next-split--figure-left > .next-figure {
-  order: -1;
+.vx-next-grid p {
+  color: rgba(240, 237, 230, 0.82) !important;
 }
 
-/* Section 1 body copy set in two newspaper columns on desktop. */
-.next-prose--columns {
-  column-count: 2;
-  column-gap: 4vw;
+/* Wider than the reading column so the two boxes aren't cramped. */
+@media (min-width: 769px) {
+  .vx-next-grid {
+    margin-left: -7vw;
+    margin-right: -7vw;
+  }
 }
 
-/* Lifecycle diagram at roughly half its default split width. */
-.next-split--small-figure {
-  grid-template-columns: 1fr 3fr;
+.vx-next-grid p {
+  font-size: var(--text-meta) !important;
+  line-height: 1.65 !important;
 }
 
-/* Team photo at the end of the page, full content width. */
-.next-figure--team img {
+.vx-next-grid h3 {
+  margin-top: 0 !important;
+}
+
+/* ---------- Team photo ---------- */
+
+.vx-team {
+  margin-top: 5vw;
+  cursor: zoom-in;
+}
+
+.vx-team img {
   display: block;
   width: 100%;
   height: auto;
-  border-radius: 12px;
+  border-radius: var(--radius);
 }
 
-.next-figure--team figcaption {
+.vx-team figcaption {
   margin-top: 0.9rem;
   text-align: center;
-  font-size: var(--text-meta);
+  font-family: var(--font-body);
+  font-size: var(--text-caption);
   font-style: italic;
   opacity: 0.7;
 }
 
-/* Wide diagrams: the prose above, the figure at full width below it so its
-   text stays readable. */
-.next-split--stacked {
-  grid-template-columns: 1fr;
-  gap: 2.5vw;
+/* ---------- Narrow laptops and tablets ---------- */
+
+@media (max-width: 1152px) {
+  .next-casestudy {
+    --vx-frame: 84vw;
+    --vx-col: 64vw;
+  }
+
+  .vx-hero-sub { font-size: 2vw; }
+  .vx-outcome { font-size: 2.7vw; }
+  .vx-skip { padding: 1.2vw 2.2vw; }
+  .next-content h2 { font-size: 3.4vw; }
+  .next-content h3 { font-size: 2.2vw; }
+  .vx-step-title { font-size: 2.3vw !important; }
+  .vx-pull { font-size: 3.2vw; }
 }
 
-.next-split--stacked > .next-figure {
-  order: 1;
-}
-
-.next-split--stacked .next-figure--landscape img {
-  max-width: 100%;
-}
-
-/* 2x2 grid: two paragraphs on top, each one's image below it. */
-.next-pair-grid {
-  display: flex;
-  gap: 4vw;
-  align-items: flex-start;
-  margin: 2.5vw 0;
-}
-
-.next-pair-col {
-  flex: 1 1 0;
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 2vw;
-}
-
-.next-prose strong {
-  font-weight: 700;
-}
-
-.next-figure--center {
-  display: flex;
-  justify-content: center;
-  margin-top: 2.5vw;
-}
-
-/* ---------- Tablet / small laptop ---------- */
-
-/* Between this and the mobile breakpoint the side-by-side hero squeezes the
-   snapshot cards too narrow, so the title column and the snapshot stack. The
-   type is resized for the full-width column. */
-@media (min-width: 769px) and (max-width: 1152px) {
-  .next-hero {
-    height: auto;
-    min-height: 100vh;
-  }
-
-  .next-hero-overlay {
-    padding: 16vh 8vw 8vw 8vw;
-  }
-
-  .next-hero-text {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 4vw;
-    max-width: 100%;
-  }
-
-  .next-hero-main {
-    gap: 2vw;
-    flex: 0 0 auto;
-  }
-
-  .next-hero-aside {
-    flex: 0 0 auto;
-  }
-
-  .next-title {
-    font-size: 5.4vw !important;
-  }
-
-  .next-subtitle {
-    font-size: 2.3vw;
-  }
-
-  .next-hero-note {
-    max-width: 70vw;
-    font-size: 1.6vw;
-  }
-
-  .next-snapshot-title {
-    font-size: 2.6vw;
-    margin-bottom: 2vw;
-  }
-
-  .next-hero .next-bento-row {
-    gap: 2vw;
-  }
-
-  .next-hero .next-bento-card {
-    padding: 2.4vw 2.6vw;
-  }
-
-  .next-hero .next-bento-card h3 {
-    font-size: 2vw;
-    margin-bottom: 1vw;
-  }
-
-  .next-hero .next-bento-card p {
-    font-size: 1.65vw;
-  }
-}
-
-/* ---------- Mobile ---------- */
+/* ---------- Phones ---------- */
 
 @media (max-width: 768px) {
-  .next-hero {
-    height: auto;
-    min-height: 100vh;
-    background-position: center;
+  .next-casestudy {
+    --vx-frame: 90vw;
+    --vx-col: 90vw;
   }
 
-  .next-hero-overlay {
-    padding: 18vh 5vw 12vw 5vw;
-    box-sizing: border-box;
+  .vx-hero {
+    padding-top: 18vw;
   }
 
-  .next-hero-text {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 6vw;
-    max-width: 100%;
+  .vx-hero-sub {
+    font-size: 4vw;
+    margin-bottom: 3vw;
   }
 
-  .next-hero-main {
-    gap: 3vw;
-    flex: 0 0 auto;
+  .vx-hero-title {
+    font-size: 15vw;
   }
 
-  .next-hero-aside {
-    flex: 0 0 auto;
+  .vx-hero-media {
+    margin-top: -2.5vw;
   }
 
-  .next-snapshot-title {
-    font-size: 6vw;
+  .vx-hero-media img {
+    aspect-ratio: 4 / 3;
+  }
+
+  .vx-hero-band {
+    grid-template-columns: 1fr;
+    gap: 8vw;
+    padding: 8vw 0;
+  }
+
+  .vx-meta {
+    gap: 4vw;
+  }
+
+  .vx-meta dt { margin-bottom: 1vw; }
+
+  .vx-outcome {
+    font-size: 5.6vw;
     margin-bottom: 4vw;
   }
 
-  .next-hero .next-bento-row,
-  .next-hero .next-bento-row--two {
-    grid-template-columns: 1fr;
-    gap: 4vw;
-  }
+  .vx-impact { margin-bottom: 6vw; }
 
-  .next-hero .next-bento-card {
-    padding: 5vw 5vw;
-  }
+  .vx-skip { padding: 3vw 5.5vw; }
 
-  .next-hero .next-bento-card h3 {
-    font-size: 4.6vw;
-    margin-bottom: 2vw;
-  }
-
-  .next-hero .next-bento-card p {
-    font-size: 3.8vw;
-  }
-
-  .next-title {
-    font-size: 9vw !important;
-    line-height: 1.1 !important;
-  }
-
-  .next-subtitle {
-    font-size: 4.6vw;
-    line-height: 1.3;
-  }
-
-  .next-meta {
-    flex-direction: column;
-    gap: 3vw;
-    margin-top: 4vw;
-  }
-
-  .next-meta p {
-    font-size: 4.2vw !important;
-  }
-
-  .next-meta p span {
-    font-size: 3vw;
-    margin-bottom: 0.8vw;
+  .vx-hero-note {
+    padding: 5vw 0 10vw;
   }
 
   .next-content {
-    padding: 8vw 5vw;
-    gap: 12vw;
+    padding: 14vw 0 12vw;
   }
+
+  .vx-section { margin-bottom: 16vw; }
 
   .next-content h2 {
     font-size: 7vw;
+    margin-bottom: 5vw;
+  }
+
+  .next-content h3 {
+    font-size: 5.2vw;
+    margin: 8vw 0 2.5vw;
+  }
+
+  .vx-col p,
+  .vx-split-text p,
+  .vx-step p {
     margin-bottom: 4vw;
   }
 
-  .next-content h3 {
-    font-size: 5.5vw;
-    margin-bottom: 3vw;
-  }
+  .vx-frame { margin: 8vw auto; }
 
-  .next-prose p {
-    font-size: 3.8vw;
-    margin-bottom: 3vw;
-  }
-
-  .next-hero-note {
-    max-width: 100%;
-    margin-top: 4vw;
-    font-size: 3.4vw;
-  }
-
-  .next-subsection + .next-subsection {
-    margin-top: 7vw;
-  }
-
-  .next-subheading {
-    margin-bottom: 3vw !important;
-  }
-
-  .next-bento-row {
-    grid-template-columns: 1fr;
-    gap: 4vw;
-  }
-
-  .next-bento-card {
-    padding: 6vw 5vw;
-  }
-
-  .next-content .next-bento-card h3 {
-    font-size: 5vw;
-    margin-bottom: 3vw;
-  }
-
-  .next-bento-card p {
-    font-size: 3.6vw;
-  }
-
-  .next-placeholder {
-    font-size: 3.4vw;
-    padding: 5vw;
-  }
-
-  .next-placeholder--landscape {
-    width: 100%;
-    height: 50vw;
-  }
-
-  .next-prose + .next-bento-row,
-.next-bento-row + .next-prose {
-    margin-top: 5vw;
-  }
-
-  .next-figure--landscape img {
-    width: 100%;
-    max-width: 100%;
-    max-height: none;
-  }
-
-  .next-figure--static.next-figure--landscape img {
-    max-width: 100%;
-  }
-
-  .next-split {
-    grid-template-columns: 1fr;
-    gap: 5vw;
-    margin: 5vw 0;
-  }
-
-  .next-split--figure-first > .next-figure,
-  .next-split--figure-left > .next-figure {
-    order: 0;
-  }
-
-  .next-prose--columns {
-    column-count: 1;
-  }
-
-  .next-pair-grid {
-    flex-direction: column;
-    gap: 5vw;
-    margin: 5vw 0;
-  }
-
-  .next-pair-col {
-    gap: 5vw;
-  }
-
-  .next-content h4 {
-    font-size: 5vw;
-    margin-bottom: 3vw;
-  }
-
-  .next-content h5 {
-    font-size: 4.2vw;
-    margin-bottom: 2vw;
-  }
-
-  .next-bento-row--two {
-    grid-template-columns: 1fr;
-  }
-
-  /* Decision/Tradeoffs subsection collapses to one column. */
-  .next-subsection.next-twocol-subsection {
-    grid-template-columns: 1fr;
-    gap: 7vw;
-  }
-
-  }
-
-@media (max-width: 480px) {
-  .next-title {
-    font-size: 10vw !important;
-  }
-
-  .next-subtitle {
-    font-size: 5vw;
-  }
-
-  .next-meta p {
-    font-size: 4.6vw !important;
-  }
-
-  .next-meta p span {
-    font-size: 3.2vw;
-  }
-
-  .next-content h2 {
-    font-size: 8vw;
-  }
-
-  .next-content h3 {
+  .vx-pull {
+    margin: 12vw auto;
+    padding: 9vw 7vw;
     font-size: 6vw;
+  }
+
+  .vx-scrolly { display: none; }
+  .vx-scrolly-fallback { display: block; }
+
+  .vx-split {
+    grid-template-columns: 1fr;
+    gap: 6vw;
+    margin: 12vw auto;
+  }
+
+  .vx-split-text { position: static; }
+
+  .vx-next-grid {
+    grid-template-columns: 1fr;
+    gap: 6vw;
+    margin: 6vw 0;
+  }
+
+  .vx-next-grid > div { padding: 6vw 5.5vw; }
+
+  .vx-team { margin-top: 12vw; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vx-step {
+    transition: none;
   }
 }

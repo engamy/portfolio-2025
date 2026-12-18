@@ -1,0 +1,240 @@
+/* Page-turning book. The book is sized from the page ratio so two pages fit
+   the width available and never run taller than most of the viewport. */
+
+.fb {
+  --fb-page-h: min(78vh, 52rem);
+  width: 100%;
+}
+
+.fb-stage {
+  display: flex;
+  justify-content: center;
+  padding: 1rem 0;
+  cursor: pointer;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  outline: none;
+}
+
+.fb-stage:focus-visible .fb-book {
+  outline: 2px solid currentColor;
+  outline-offset: 6px;
+}
+
+.fb-book {
+  position: relative;
+  width: min(100%, calc(2 * var(--fb-page-h) * var(--fb-ratio)));
+  aspect-ratio: calc(2 * var(--fb-ratio));
+  perspective: 2600px;
+  transition: transform var(--fb-turn) cubic-bezier(0.45, 0, 0.2, 1);
+}
+
+.fb--single .fb-book {
+  width: min(100%, calc(var(--fb-page-h) * var(--fb-ratio)));
+  aspect-ratio: var(--fb-ratio);
+  overflow: hidden;
+}
+
+/* ---------- Pages ---------- */
+
+.fb-page,
+.fb-leaf {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  width: 50%;
+}
+
+.fb-page--left { left: 0; }
+.fb-page--right { left: 50%; }
+
+.fb--single .fb-page--right {
+  left: 0;
+  width: 100%;
+}
+
+.fb-page img,
+.fb-face img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+/* A soft fold at the spine, so the two pages read as one open book. */
+.fb-page::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 8%;
+  pointer-events: none;
+}
+
+.fb-page--left:has(img)::after {
+  right: 0;
+  background: linear-gradient(to left, rgba(0, 0, 0, 0.14), rgba(0, 0, 0, 0));
+}
+
+.fb-page--right:has(img)::after {
+  left: 0;
+  background: linear-gradient(to right, rgba(0, 0, 0, 0.14), rgba(0, 0, 0, 0));
+}
+
+.fb--single .fb-page::after {
+  display: none;
+}
+
+/* The cover that appears as the book slides open to show both covers. */
+.fb-page--enter {
+  animation: fb-enter var(--fb-turn) ease-out;
+}
+
+@keyframes fb-enter {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* ---------- The turning leaf ---------- */
+
+.fb-leaf {
+  z-index: 2;
+  transform-style: preserve-3d;
+  transition: transform var(--fb-turn) cubic-bezier(0.45, 0, 0.2, 1);
+}
+
+.fb-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  background-color: var(--cream);
+  overflow: hidden;
+}
+
+.fb-face--back {
+  transform: rotateY(180deg);
+}
+
+/* The leaf darkens as it stands up off the page and lightens as it lands. */
+.fb-face::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.28);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.fb-leaf.is-running .fb-face::after {
+  animation: fb-shade var(--fb-turn) ease-in-out;
+}
+
+@keyframes fb-shade {
+  0%, 100% { opacity: 0; }
+  50% { opacity: 1; }
+}
+
+/* Forward on a spread: the right page swings over the spine to the left. */
+.fb-leaf--right {
+  left: 50%;
+  transform-origin: left center;
+}
+
+.fb-leaf--right.is-running {
+  transform: rotateY(-180deg);
+}
+
+/* Back on a spread: the left page swings over to the right. */
+.fb-leaf--left {
+  left: 0;
+  transform-origin: right center;
+}
+
+.fb-leaf--left.is-running {
+  transform: rotateY(180deg);
+}
+
+/* One page at a time: the page folds away at its left edge, or folds back
+   in from it. The book clips the half of the turn past the edge. */
+.fb-leaf--single {
+  left: 0;
+  width: 100%;
+  transform-origin: left center;
+}
+
+.fb-leaf--single.fb-leaf--prev {
+  transform: rotateY(-180deg);
+}
+
+.fb-leaf--single.fb-leaf--next.is-running {
+  transform: rotateY(-180deg);
+}
+
+.fb-leaf--single.fb-leaf--prev.is-running {
+  transform: rotateY(0deg);
+}
+
+/* ---------- Controls ---------- */
+
+.fb-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.4rem;
+  margin-top: 1rem;
+}
+
+.fb-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 1.5px solid currentColor;
+  border-radius: 999px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+.fb-btn:hover:not(:disabled) {
+  opacity: 0.7;
+}
+
+.fb-btn:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+.fb-btn:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+.fb-status {
+  min-width: 11rem;
+  margin: 0;
+  text-align: center;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fb-book,
+  .fb-leaf {
+    transition: none;
+  }
+
+  .fb-leaf.is-running .fb-face::after,
+  .fb-page--enter {
+    animation: none;
+  }
+}

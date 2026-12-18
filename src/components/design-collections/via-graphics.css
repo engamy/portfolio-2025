@@ -1,0 +1,855 @@
+/* Live diagrams on the Via case study. Every graphic is a size container, so
+   its breakpoints follow the column it sits in rather than the viewport. Sizes
+   are in em off the figure's own font size. */
+
+.via-g {
+  --vg-ink: #22201c;
+  --vg-muted: #6b675c;
+  --vg-line: rgba(16, 16, 16, 0.12);
+  --vg-card: #f8f6f1;
+  --vg-head: #e8e4da;
+  --vg-fulfilled: #2e9467;
+  --vg-reserved: #4a7bc8;
+  --vg-needed: #c88226;
+  --vg-over: #cc4440;
+  --vg-info: #6a4fc8;
+  --vg-olive: #7a7662;
+  --vg-onhand: #aeaa92;
+
+  container-type: inline-size;
+  margin: 0;
+  padding: 2.4em;
+  border: 1px solid var(--vg-line);
+  border-radius: 12px;
+  background-color: var(--cream);
+  color: var(--vg-ink);
+  font-family: var(--font-display);
+  font-size: clamp(12px, 0.95vw, 16px);
+  line-height: 1.35;
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+.via-g p {
+  margin: 0;
+}
+
+.via-g ul,
+.via-g ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* No frame: the graphic sits straight on the page background. */
+.via-g--bare {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background-color: transparent;
+}
+
+/* ---------- Shared pieces ---------- */
+
+.via-g-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1.5em;
+  margin-bottom: 2em;
+}
+
+.via-g-title {
+  font-size: 2em;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.via-g-sub {
+  margin-top: 0.4em !important;
+  font-size: 1.1em;
+  color: var(--vg-muted);
+}
+
+.via-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4em 1.4em;
+  padding-top: 0.5em !important;
+  font-size: 1em;
+  color: var(--vg-muted);
+  flex-shrink: 0;
+}
+
+.via-legend li {
+  display: flex;
+  align-items: center;
+  gap: 0.45em;
+}
+
+.via-swatch {
+  width: 0.8em;
+  height: 0.8em;
+  border-radius: 3px;
+}
+
+.via-bar {
+  display: flex;
+  height: 0.55em;
+  border-radius: 999px;
+  overflow: hidden;
+  background-color: var(--vg-head);
+}
+
+.via-bar--tall {
+  height: 3.6em;
+  border-radius: 8px;
+}
+
+.via-seg {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-basis: 0;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  color: #fbfaf6;
+  font-weight: 700;
+  font-size: 1.15em;
+}
+
+/* Before the colour classes, so a dot that carries one takes its colour. */
+.via-dot {
+  display: inline-block;
+  flex-shrink: 0;
+  width: 0.5em;
+  height: 0.5em;
+  border-radius: 50%;
+  background-color: currentColor;
+}
+
+.via-seg--fulfilled { background-color: var(--vg-fulfilled); }
+.via-seg--reserved { background-color: var(--vg-reserved); }
+.via-seg--needed { background-color: var(--vg-needed); }
+.via-seg--over { background-color: var(--vg-over); }
+.via-seg--onhand { background-color: var(--vg-onhand); }
+
+
+
+.via-tone--ok { color: var(--vg-fulfilled); }
+.via-tone--warn { color: #a86a18; }
+.via-tone--bad { color: var(--vg-over); }
+.via-tone--info { color: var(--vg-info); }
+.via-tone--muted { color: var(--vg-muted); }
+
+.via-pill {
+  display: inline-block;
+  flex-shrink: 0;
+  padding: 0.3em 0.8em;
+  border-radius: 999px;
+  font-size: 0.9em;
+  font-weight: 500;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.via-pill--ok { background-color: #dcece2; color: #2a6e4f; }
+.via-pill--warn { background-color: #f4e2c6; color: #8a5612; }
+.via-pill--bad { background-color: #f4d8d4; color: #b23a35; }
+.via-pill--info { background-color: #dde6f4; color: #3c66a8; }
+.via-pill--muted { background-color: var(--vg-head); color: var(--vg-muted); }
+.via-pill--light { background-color: #e3efe6; color: #2a6e4f; }
+
+.via-pill--outline {
+  margin-left: 0.6em;
+  border: 1px solid var(--vg-line);
+  color: var(--vg-muted);
+  font-size: 0.8em;
+  vertical-align: 0.15em;
+}
+
+.via-num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Tables scroll inside their own box when a column is too narrow for them, so
+   the page itself never scrolls sideways. */
+.via-scroll {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* ---------- 1. BOM vs. mBOM ---------- */
+
+.via-bom-panels {
+  display: grid;
+  grid-template-columns: minmax(0, 1.22fr) minmax(0, 1fr);
+  gap: 2.4em;
+  align-items: start;
+}
+
+.via-bom-panel {
+  min-width: 0;
+}
+
+.via-panel-title {
+  font-size: 1.4em;
+  font-weight: 700;
+}
+
+.via-panel-sub {
+  margin: 0.3em 0 1.2em 0 !important;
+  color: var(--vg-muted);
+}
+
+.via-sheet,
+.via-tree {
+  width: 100%;
+  border-collapse: collapse;
+  white-space: nowrap;
+  font-size: 1em;
+}
+
+.via-sheet {
+  border: 1px solid #d6d1c4;
+  background-color: var(--vg-card);
+}
+
+.via-sheet {
+  font-size: 0.92em;
+}
+
+.via-sheet th,
+.via-sheet td {
+  padding: 0.5em 0.5em;
+  border: 1px solid #d6d1c4;
+  text-align: left;
+}
+
+.via-sheet th.via-num,
+.via-sheet td.via-num {
+  text-align: right;
+}
+
+.via-sheet thead tr:nth-child(2) th {
+  font-weight: 700;
+}
+
+.via-sheet-letters th {
+  padding: 0.25em 0.6em !important;
+  background-color: var(--vg-head);
+  color: var(--vg-muted);
+  font-size: 0.8em;
+  font-weight: 400;
+  text-align: center !important;
+}
+
+.via-sheet-rownum {
+  width: 2em;
+  background-color: var(--vg-head);
+  color: var(--vg-muted);
+  font-size: 0.8em;
+  font-weight: 400 !important;
+  text-align: center !important;
+}
+
+.via-tree {
+  font-size: 0.95em;
+}
+
+.via-tree-card {
+  border: 1px solid var(--vg-line);
+  border-radius: 12px;
+  background-color: var(--vg-card);
+}
+
+.via-tree th {
+  padding: 0.9em 0.8em;
+  background-color: #f1eee6;
+  border-bottom: 1px solid var(--vg-line);
+  font-weight: 700;
+  text-align: left;
+}
+
+.via-tree th.via-num {
+  text-align: right;
+}
+
+.via-tree td {
+  padding: 0.6em 0.8em;
+  border-bottom: 1px solid #e6e2d8;
+}
+
+.via-tree tr:last-child td {
+  border-bottom: 0;
+}
+
+.via-tree-name {
+  display: block;
+}
+
+.via-tree-parent td {
+  font-weight: 700;
+}
+
+.via-tree-parent td.via-num:not(.via-net-short) {
+  font-weight: 400;
+}
+
+.via-tree-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6em;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.via-tree-toggle:hover {
+  opacity: 0.75;
+}
+
+.via-tree-toggle:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 2px;
+  border-radius: 3px;
+}
+
+/* A CSS triangle: points down when open, right when the branch is collapsed. */
+.via-caret {
+  width: 0;
+  height: 0;
+  border-left: 0.32em solid transparent;
+  border-right: 0.32em solid transparent;
+  border-top: 0.42em solid currentColor;
+  transition: transform 0.15s ease;
+}
+
+.via-tree-toggle[aria-expanded="false"] .via-caret {
+  transform: rotate(-90deg);
+}
+
+/* Leaves line up with the names of their siblings that have a caret. */
+.via-tree-leaf {
+  padding-left: 1.24em;
+}
+
+.via-col-qty {
+  color: var(--vg-muted);
+}
+
+.via-tree-parent .via-col-qty {
+  font-weight: 400;
+}
+
+.via-net-short {
+  color: #b5741c;
+  font-weight: 700;
+}
+
+@container (max-width: 900px) {
+  .via-bom-panels {
+    grid-template-columns: 1fr;
+    gap: 2.4em;
+  }
+}
+
+/* On a phone the tree drops its per-unit column so the parts and their
+   counts fit without scrolling. The spreadsheet keeps every column and
+   scrolls inside its own box, the way a sheet does. */
+@container (max-width: 480px) {
+  .via-col-qty {
+    display: none;
+  }
+}
+
+/* ---------- 2. Lifecycle ---------- */
+
+.via-life-steps {
+  position: relative;
+}
+
+.via-life-step {
+  position: relative;
+  display: grid;
+  grid-template-columns: 2.6em minmax(12em, 2fr) 5fr;
+  column-gap: 1.6em;
+  align-items: center;
+  padding: 1.1em 0;
+}
+
+/* The connecting line runs from each marker down to the next one. */
+.via-life-step:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: 1.3em;
+  top: 50%;
+  height: 100%;
+  width: 2px;
+  margin-left: -1px;
+  background-color: #b9b4a4;
+  z-index: 0;
+}
+
+.via-life-num {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.6em;
+  height: 2.6em;
+  border-radius: 50%;
+  background-color: var(--vg-olive);
+  color: #fbfaf6;
+  font-weight: 700;
+}
+
+.via-life-title {
+  font-size: 1.4em;
+  font-weight: 700;
+}
+
+.via-life-sub {
+  margin-top: 0.25em !important;
+  color: var(--vg-muted);
+}
+
+@container (max-width: 620px) {
+  .via-g-head {
+    flex-direction: column;
+    gap: 1em;
+  }
+
+  .via-life-step {
+    grid-template-columns: 2.6em 1fr;
+    row-gap: 0.9em;
+  }
+
+  .via-life-step .via-bar {
+    grid-column: 2;
+  }
+
+  .via-life-step:not(:last-child)::after {
+    top: 2.4em;
+  }
+
+  .via-life-step .via-life-num {
+    align-self: start;
+  }
+}
+
+/* ---------- 2b. Lifecycle stepper (pinned scroll sequence) ---------- */
+
+.via-stepper-bar {
+  height: 4.4em;
+}
+
+.via-stepper-bar .via-seg {
+  transition: flex-grow 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.via-stepper-bar .via-seg--empty {
+  padding: 0;
+}
+
+.via-stepper-steps {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1em;
+  margin-top: 2em !important;
+}
+
+.via-stepper-steps li {
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
+  color: var(--vg-muted);
+  opacity: 0.55;
+  transition: opacity 0.3s ease, color 0.3s ease;
+}
+
+.via-stepper-steps li.is-active {
+  color: var(--vg-ink);
+  opacity: 1;
+}
+
+.via-stepper-num {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 2em;
+  height: 2em;
+  border-radius: 50%;
+  border: 1px solid currentColor;
+  font-weight: 700;
+  font-size: 0.95em;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.via-stepper-steps li.is-active .via-stepper-num {
+  background-color: var(--vg-olive);
+  border-color: var(--vg-olive);
+  color: #fbfaf6;
+}
+
+.via-stepper-title {
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+@container (max-width: 560px) {
+  .via-stepper-steps {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .via-stepper-bar .via-seg,
+  .via-stepper-steps li,
+  .via-stepper-num {
+    transition: none;
+  }
+}
+
+/* ---------- 3. Reservation details ---------- */
+
+.via-res-header {
+  padding: 1.8em 2em;
+  border-radius: 12px;
+  background-color: var(--vg-olive);
+  color: #fbfaf6;
+}
+
+.via-res-id {
+  display: flex;
+  align-items: center;
+  gap: 0.8em;
+  font-size: 0.95em;
+  opacity: 0.9;
+}
+
+.via-res-name {
+  margin-top: 0.6em !important;
+  font-size: 1.6em;
+  font-weight: 700;
+}
+
+.via-res-meta {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1em;
+  margin: 1.4em 0 0 0;
+  padding-bottom: 1.2em;
+  border-bottom: 1px solid rgba(251, 250, 246, 0.25);
+}
+
+.via-res-meta dt {
+  font-size: 0.9em;
+  opacity: 0.8;
+}
+
+.via-res-meta dd {
+  margin: 0.3em 0 0 0;
+  font-size: 1.2em;
+  font-weight: 700;
+}
+
+.via-res-summary {
+  margin-top: 1em !important;
+  font-size: 0.95em;
+  opacity: 0.9;
+}
+
+.via-res-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.2em;
+  margin-top: 1.2em;
+}
+
+.via-card {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1em;
+  padding: 1.5em 1.6em;
+  border: 1px solid var(--vg-line);
+  border-radius: 12px;
+  background-color: var(--vg-card);
+  min-width: 0;
+}
+
+.via-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.8em;
+}
+
+.via-card-name {
+  font-size: 1.3em;
+  font-weight: 700;
+}
+
+.via-card-qty {
+  margin-top: 0.25em !important;
+  color: var(--vg-muted);
+}
+
+.via-counts {
+  display: grid;
+  grid-template-columns: 1fr 1.6fr 1fr;
+  gap: 0.8em;
+  font-size: 0.95em;
+  color: var(--vg-muted);
+}
+
+.via-counts li {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2em;
+  min-width: 0;
+}
+
+.via-count-label {
+  display: flex;
+  align-items: center;
+  gap: 0.45em;
+}
+
+.via-count-value {
+  padding-left: 0.95em;
+  color: var(--vg-ink);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.via-tone--bad .via-count-value {
+  color: var(--vg-over);
+}
+
+.via-card-note {
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
+  margin-top: auto !important;
+  padding-top: 1em;
+  border-top: 1px solid var(--vg-line);
+  font-size: 0.95em;
+}
+
+.via-card--cancelled {
+  background-color: transparent;
+}
+
+.via-card--cancelled .via-card-name {
+  color: var(--vg-muted);
+  text-decoration: line-through;
+}
+
+@container (max-width: 420px) {
+  .via-res-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .via-res-meta {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* ---------- 4. Material planner ---------- */
+
+.via-plan-root {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1em;
+  padding: 1.4em 1.8em;
+  border-radius: 12px;
+  background-color: var(--vg-olive);
+  color: #fbfaf6;
+}
+
+.via-plan-root-name {
+  font-size: 1.6em;
+  font-weight: 700;
+}
+
+.via-plan-root-sub,
+.via-plan-root-lead p:first-child {
+  margin-top: 0.3em !important;
+  opacity: 0.85;
+}
+
+.via-plan-root-lead {
+  text-align: right;
+}
+
+/* Tree connectors. Each list sits --vg-rail in from its parent card, and its
+   items are pushed --vg-pad past that, so the rule sits at -pad on each item
+   and its tick runs pad wide into the card. */
+.via-plan-children {
+  --vg-rail: 2.4em;
+  --vg-pad: 3.6em;
+  --vg-tick: 2.2em;
+  margin-left: var(--vg-rail) !important;
+  padding-left: var(--vg-pad) !important;
+}
+
+.via-plan-item {
+  position: relative;
+  padding-top: 1.2em;
+}
+
+/* Rule from the parent down to this item's tick. */
+.via-plan-item::before {
+  content: "";
+  position: absolute;
+  left: calc(-1 * var(--vg-pad));
+  top: 0;
+  height: calc(1.2em + var(--vg-tick));
+  border-left: 2px solid #b9b4a4;
+}
+
+/* Items with siblings below carry the rule on past their own tick. */
+.via-plan-item:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: calc(-1 * var(--vg-pad));
+  top: 0;
+  bottom: 0;
+  border-left: 2px solid #b9b4a4;
+}
+
+.via-plan-card {
+  position: relative;
+  padding: 1.3em 1.6em;
+  border: 1px solid var(--vg-line);
+  border-radius: 12px;
+  background-color: var(--vg-card);
+}
+
+.via-plan-card::before {
+  content: "";
+  position: absolute;
+  left: calc(-1 * var(--vg-pad) - 1px);
+  top: var(--vg-tick);
+  width: var(--vg-pad);
+  border-top: 2px solid #b9b4a4;
+}
+
+.via-plan-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.8em;
+}
+
+.via-plan-lead {
+  flex-shrink: 0;
+  color: var(--vg-muted);
+  font-size: 0.95em;
+}
+
+.via-plan-bar-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5em 1.4em;
+  margin: 0.9em 0 0.6em 0;
+}
+
+.via-plan-bar-row .via-bar {
+  flex: 0 1 24em;
+  min-width: 8em;
+}
+
+.via-plan-stats {
+  color: var(--vg-muted);
+  font-size: 0.95em;
+  font-variant-numeric: tabular-nums;
+}
+
+.via-plan-status {
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
+  font-size: 0.95em;
+}
+
+@container (max-width: 560px) {
+  .via-plan-children {
+    --vg-rail: 1.2em;
+    --vg-pad: 1.6em;
+  }
+
+  .via-plan-card {
+    padding: 1.1em 1.2em;
+  }
+
+  .via-plan-root {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .via-plan-root-lead {
+    text-align: left;
+  }
+
+  .via-plan-bar-row .via-bar {
+    flex-basis: 100%;
+  }
+}
+
+/* ---------- Half-width columns ---------- */
+
+/* The reservation and planner graphics share a row on desktop, so they run a
+   size smaller and pack their cards tighter. */
+.via-g--half {
+  padding: 1.6em;
+  font-size: clamp(11px, 0.85vw, 14px);
+}
+
+.via-g--half .via-g-title {
+  font-size: 1.7em;
+}
+
+.via-g--half .via-res-grid {
+  gap: 0.9em;
+}
+
+.via-g--half .via-card {
+  padding: 1.1em 1.1em;
+  gap: 0.9em;
+}
+
+.via-g--half .via-card-name {
+  font-size: 1.15em;
+}
+
+.via-g--half .via-res-header {
+  padding: 1.4em 1.4em;
+}
+
+.via-g--half .via-plan-card {
+  padding: 1.1em 1.2em;
+}
+
+/* ---------- Small screens ---------- */
+
+@media (max-width: 768px) {
+  .via-g {
+    padding: 1.4em;
+    font-size: 12px;
+  }
+
+  .via-g-title {
+    font-size: 1.7em;
+  }
+}

@@ -17,8 +17,7 @@ const DESIGN = '/pictures/portfolio-content_spring2026/02_DESIGN';
 
 export const artCollections: Collection[] = [
   {
-    to: '/art-2022-portfolio',
-    openInNewTab: true,
+    to: '/creative-lab#extraordinary-portfolio',
     media: `${ART}/XTRAordinary/youth.jpg`,
     mediaAlt: '2022 Portfolio',
     title: 'Ordinary and Extraordinary Portfolio',
@@ -48,7 +47,7 @@ export const artCollections: Collection[] = [
     ]
   },
   {
-    to: '/art-motion-media',
+    to: '/creative-lab#motion-animation',
     media: `${ART}/motionMedia/omori.mov`,
     mediaType: 'video',
     title: 'Motion Media',

@@ -14,13 +14,22 @@ export const TAGS: Record<TagId, string> = {
   ct: 'Creative Tech'
 };
 
-export const FILTERS: { id: 'all' | TagId; label: string }[] = [
-  { id: 'all', label: 'All Projects' },
+/** A filter on the Projects page: the featured case studies, or one category.
+    Creative Tech has no filter; only hidden projects carry it. */
+export type FilterId = 'featured' | Exclude<TagId, 'ct'>;
+
+export const FILTERS: { id: FilterId; label: string }[] = [
+  { id: 'featured', label: 'Featured' },
   { id: 'pd', label: TAGS.pd },
   { id: 'se', label: TAGS.se },
-  { id: 'ds', label: TAGS.ds },
-  { id: 'ct', label: TAGS.ct }
+  { id: 'ds', label: TAGS.ds }
 ];
+
+/** Whether a project belongs under a filter. */
+export const matchesFilter = (
+  project: { tags: TagId[]; featured?: boolean },
+  filter: FilterId
+) => (filter === 'featured' ? Boolean(project.featured) : project.tags.includes(filter));
 
 export interface LandingProject {
   slug: string;
@@ -57,7 +66,7 @@ export const projectPath = (project: LandingProject) =>
 export const PROJECTS: LandingProject[] = [
   {
     slug: 'via-separations',
-    title: 'Via Separations <> NExT Consulting',
+    title: 'Harbor v2.0',
     ctx: 'Internal operations & Warehouse/Inventory management system',
     focus: 'Internal operations & Warehouse/Inventory management system',
     tags: ['pd', 'se'],
@@ -260,7 +269,7 @@ export const LAB: LabItem[] = [
     title: '(Extra)ordinary Portfolio',
     ctx: 'AP Art & Design 5: mixed media, collage, ink',
     img: 'Mixed media and ink pieces from the portfolio',
-    to: '/art-2022-portfolio',
+    to: '/creative-lab#extraordinary-portfolio',
     image: ART + '/XTRAordinary/youth.jpg'
   },
   {
@@ -268,16 +277,16 @@ export const LAB: LabItem[] = [
     title: 'Motion & Animation',
     ctx: 'Video, motion media, dynamic graphics',
     img: 'Still frame from a motion graphics piece',
-    to: '/art-motion-media',
+    to: '/creative-lab#motion-animation',
     image: ART + '/motionMedia/omori.mov',
     mediaType: 'video'
   },
   {
     slug: 'visual-explorations',
-    title: 'Visual Explorations',
+    title: 'Art & Graphic Design',
     ctx: 'Experimental art, printmaking, physical crafts',
     img: 'Printmaking and physical craft pieces',
-    to: '/art-visual-explorations',
+    to: '/creative-lab#visual-explorations',
     image: ART + '/content_assorted/dandadan.jpg'
   }
 ];

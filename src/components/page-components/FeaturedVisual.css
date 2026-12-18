@@ -1,0 +1,191 @@
+/* Layered compositions for the featured case studies. Layers are placed in
+   percentages of the stage, so each composition scales as one piece. A layer
+   drifts by --depth times the pointer offset, plus its own resting pose
+   (--rot, --hx, --hy) that hovering the link around it (.fv-host) changes. */
+
+.fv {
+  position: relative;
+  aspect-ratio: 4 / 3;
+}
+
+.fv-layer {
+  position: absolute;
+  transform:
+    translate3d(
+      calc(var(--mx, 0) * var(--depth) * 14px),
+      calc(var(--my, 0) * var(--depth) * 14px),
+      0
+    )
+    translate(var(--hx, 0%), var(--hy, 0%))
+    rotate(var(--rot, 0deg));
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.fv-layer > img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.fv-thumb .thumb,
+.fv-thumb .ph {
+  height: 100%;
+  aspect-ratio: auto;
+}
+
+/* ---------- Via: the facility, the reservation bar, the logo ---------- */
+
+.fv-via-photo {
+  left: 0;
+  top: 6%;
+  width: 74%;
+}
+
+.fv-via-photo > img {
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: var(--radius);
+}
+
+.fv-via-bar {
+  right: 0;
+  bottom: 3%;
+  width: 66%;
+}
+
+/* The live graphic from the case study, set a size down to fit. */
+.fv-via-bar .via-g {
+  font-size: clamp(8px, 0.6vw, 11px);
+  padding: 1.8em;
+}
+
+.fv-via-logo {
+  left: 60%;
+  top: 0;
+  width: 16%;
+}
+
+.fv-via-logo > img {
+  box-sizing: border-box;
+  padding: 9%;
+  border-radius: 50%;
+  background-color: #fff;
+}
+
+.fv-host:is(:hover, :focus-visible) .fv-via-photo { --hx: -3%; }
+.fv-host:is(:hover, :focus-visible) .fv-via-logo { --rot: 10deg; --hy: -8%; }
+
+/* ---------- Sightline: three screens and the app icon ---------- */
+
+.fv-phone {
+  padding: 4%;
+  border-radius: 15% / 7%;
+  background-color: #1c1f1d;
+}
+
+.fv-phone img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 11.5% / 5.3%;
+}
+
+.fv-sl-map {
+  left: 8%;
+  top: 12%;
+  width: 27%;
+  --rot: -7deg;
+}
+
+.fv-sl-feed {
+  left: 64%;
+  top: 12%;
+  width: 27%;
+  --rot: 7deg;
+}
+
+.fv-sl-report {
+  left: 35.5%;
+  top: 2%;
+  width: 29%;
+}
+
+.fv-sl-logo {
+  left: 1%;
+  top: 0;
+  width: 13%;
+}
+
+.fv-sl-logo > img {
+  border-radius: 22%;
+}
+
+/* The phones fan out. */
+.fv-host:is(:hover, :focus-visible) .fv-sl-map { --rot: -13deg; --hx: -16%; --hy: 3%; }
+.fv-host:is(:hover, :focus-visible) .fv-sl-feed { --rot: 13deg; --hx: 16%; --hy: 3%; }
+.fv-host:is(:hover, :focus-visible) .fv-sl-report { --hy: -4%; }
+.fv-host:is(:hover, :focus-visible) .fv-sl-logo { --rot: -10deg; }
+
+/* ---------- Marshalls: the stores, an email, the Trending Shop ---------- */
+
+.fv-ms-store {
+  left: 0;
+  top: 0;
+  width: 24%;
+}
+
+.fv-ms-poster {
+  left: 30%;
+  top: 3%;
+  width: 22%;
+  --rot: -3deg;
+}
+
+.fv-ms-store > img,
+.fv-ms-poster > img,
+.fv-ms-email > img {
+  border-radius: var(--radius);
+}
+
+.fv-ms-page {
+  left: 8%;
+  top: 40%;
+  width: 38%;
+}
+
+.fv-ms-page > img {
+  border-radius: 8px;
+  border: 1px solid var(--pill-border);
+}
+
+.fv-ms-email {
+  left: 57%;
+  top: 9%;
+  width: 29%;
+  --rot: 3deg;
+}
+
+.fv-ms-wordmark {
+  left: 79%;
+  top: 0;
+  width: 19%;
+  --rot: -5deg;
+}
+
+/* The email lifts, the wordmark tips the other way and the photos step back. */
+.fv-host:is(:hover, :focus-visible) .fv-ms-email { --hy: -6%; --rot: -1deg; }
+.fv-host:is(:hover, :focus-visible) .fv-ms-wordmark { --rot: 5deg; --hy: -6%; }
+.fv-host:is(:hover, :focus-visible) .fv-ms-store { --hx: -4%; }
+.fv-host:is(:hover, :focus-visible) .fv-ms-poster { --rot: 2deg; --hy: -4%; }
+.fv-host:is(:hover, :focus-visible) .fv-ms-page { --hx: -3%; --hy: 2%; }
+
+@media (prefers-reduced-motion: reduce) {
+  .fv-layer {
+    transition: none;
+  }
+
+  .fv-host:is(:hover, :focus-visible) .fv-layer {
+    --hx: 0%;
+    --hy: 0%;
+  }
+}

@@ -1,89 +1,165 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import '../mainpages/design-style.css';
 import './design-next-casestudy.css';
 import { useDarkMode } from '../../contexts/DarkModeContext';
 import { getAssetPath } from '../../utils/assetUtils';
+import { inlineVariant } from '../../data/imageVariants';
 import ImageLightbox from '../page-components/ImageLightbox';
 import { usePageMode } from '../../hooks/usePageMode';
-import CaseStudyHero from '../page-components/CaseStudyHero';
 import { useSingleImageLightbox } from '../../hooks/useLightbox';
-import { Icon } from '../page-components/IconSprite';
+import SectionTicks, { scrollToId } from '../page-components/SectionTicks';
+import {
+  BomVsMbom,
+  LIFECYCLE,
+  LifecycleStepper,
+  MaterialPlanner,
+  ReservationDetails,
+  ReservationLifecycle
+} from './via-graphics';
 
 const ASSET_BASE = '/pictures/portfolio-content_spring2026/02_DESIGN/02_NEXT';
 
+/* Drives the section ticks on the left edge. The ids match the <section>s. */
+const SECTIONS = [
+  { id: 'context', label: 'Context' },
+  { id: 'constraints', label: 'Constraints and architecture' },
+  { id: 'reservations', label: 'Rethinking reservations' },
+  { id: 'design-engineering', label: 'Design and engineering' },
+  { id: 'reflection', label: 'Reflection' },
+  { id: 'next', label: 'What I’d do next' }
+];
+
+/** The step whose text block crosses the middle of the viewport. */
+const useActiveStep = (count: number) => {
+  const refs = useRef<(HTMLDivElement | null)[]>([]);
+  const [step, setStep] = useState(0);
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            setStep(Number((entry.target as HTMLElement).dataset.step));
+          }
+        });
+      },
+      { rootMargin: '-45% 0px -45% 0px' }
+    );
+    refs.current.slice(0, count).forEach(el => el && observer.observe(el));
+    return () => observer.disconnect();
+  }, [count]);
+  return { refs, step };
+};
+
 export default function DesignNextCasestudy() {
   usePageMode({ initial: true });
-  const { setDarkMode } = useDarkMode();
+  const { darkMode, setDarkMode } = useDarkMode();
+  const progressRef = useRef<HTMLDivElement>(null);
 
+  // One scroll listener for the navbar mode and the reading-progress line.
+  // The line is written straight to the DOM so scrolling never re-renders.
   useEffect(() => {
     const handleScroll = () => {
       const content = document.querySelector('.next-content');
-      if (!content) return;
-      const contentInView = content.getBoundingClientRect().top <= 0;
-      setDarkMode(!contentInView);
+      if (content) setDarkMode(content.getBoundingClientRect().top > 0);
+
+      const doc = document.documentElement;
+      const max = doc.scrollHeight - window.innerHeight;
+      const ratio = max > 0 ? Math.min(window.scrollY / max, 1) : 0;
+      if (progressRef.current) {
+        progressRef.current.style.transform = `scaleX(${ratio})`;
+      }
     };
-    window.addEventListener('scroll', handleScroll);
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    window.addEventListener('resize', handleScroll);
     handleScroll();
-    return () => window.removeEventListener('scroll', handleScroll);
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+      window.removeEventListener('resize', handleScroll);
+    };
   }, [setDarkMode]);
 
+  const { refs: stepRefs, step } = useActiveStep(LIFECYCLE.length);
+
   const lightbox = useSingleImageLightbox();
+  const heroSrc = getAssetPath(inlineVariant(`${ASSET_BASE}/via_hero.jpg`));
+  const teamSrc = getAssetPath(`${ASSET_BASE}/via-teamphoto-w2400.jpg`);
+
 
   return (
     <main className="design-container next-casestudy">
-      <CaseStudyHero
-        variant="next"
-        backgroundMode="image"
-        backgroundImage={`${ASSET_BASE}/via_hero.jpg`}
-        title="Via Separations: Internal Operations & Warehouse/Inventory Management System"
-        note="Via's product is a specialized industrial component under NDA, so the screenshots in this case study use a three-layer cake and its ingredients as a stand-in. The structure on screen is real, with different names on the data."
-      >
-        <div className="next-snapshot">
-          <h2 className="next-snapshot-title">Quick Summary</h2>
-          <div className="next-bento-row next-bento-row--outline next-bento-row--two">
-            <div className="next-bento-card next-bento-card--wide">
-              <h3><Icon id="i-columns" className="next-card-icon" />Timeline</h3>
-              <p>Spring 2026 (January to April 2026)</p>
+      <div className="vx-progress" aria-hidden="true">
+        <div ref={progressRef} className="vx-progress-fill" />
+      </div>
+
+      <SectionTicks sections={SECTIONS} light={darkMode} />
+
+      {/* ---------- Hero ---------- */}
+      <header className="vx-hero">
+        <div className="vx-hero-head">
+          <h1 className="vx-hero-title">Harbor v2.0</h1>
+          <p className="vx-hero-sub">
+            Software consulting for membrane filtration production
+          </p>
+        </div>
+
+        <figure className="vx-hero-media">
+          <img
+            src={heroSrc}
+            alt="Rows of separation modules and piping inside Via Separations’ facility"
+            decoding="async"
+          />
+        </figure>
+
+        <div className="vx-hero-band">
+          <dl className="vx-meta">
+            <div>
+              <dt>Timeline</dt>
+              <dd>Spring 2026 (January to April 2026)</dd>
             </div>
-            <div className="next-bento-card">
-              <h3><Icon id="i-person" className="next-card-icon" />Role</h3>
-              <p>Product Designer, Software Engineer, and Systems Consultant</p>
+            <div>
+              <dt>Role</dt>
+              <dd>Product Designer, Software Engineer, and Systems Consultant</dd>
             </div>
-            <div className="next-bento-card">
-              <h3><Icon id="i-code" className="next-card-icon" />Tools</h3>
-              <p>
-                TypeScript, React, Material UI (MUI), MUI X Pro, Relational
-                Databases.
-              </p>
+            <div>
+              <dt>Tools</dt>
+              <dd>TypeScript, React, Material UI (MUI), MUI X Pro, Relational Databases</dd>
             </div>
-            <div className="next-bento-card">
-              <h3><Icon id="i-bars" className="next-card-icon" />Impact</h3>
-              <p>
-                Architected and developed scalable internal UI flows (reservation,
-                material planner, and mBOM systems), navigated critical system
-                pivots without delaying release schedules, and established a
-                modular component workflow in React and Material UI (MUI).
-              </p>
+            <div>
+              <dt>Team</dt>
+              <dd>Five-person engineering team</dd>
             </div>
-            <div className="next-bento-card">
-              <h3><Icon id="i-target" className="next-card-icon" />Core Outcome</h3>
-              <p>
-                Translated complex enterprise supply chain workflows into an
-                intuitive platform built on top of the existing Harbor v1.0
-                warehouse system, moving operations away from manual spreadsheets
-                and human memory
-              </p>
-            </div>
+          </dl>
+
+          <div className="vx-hero-outcome">
+            <p className="vx-outcome">
+              Moved Via’s material planning off spreadsheets and into one
+              warehouse system.
+            </p>
+            <p className="vx-impact">
+              I designed and built the reservation, material planner, and mBOM
+              flows in React and MUI, and kept releases on schedule through a
+              mid-project system rebuild.
+            </p>
+            <a href="#reflection" className="vx-skip" onClick={scrollToId('reflection')}>
+              Skip to reflection <span aria-hidden="true">→</span>
+            </a>
           </div>
         </div>
-      </CaseStudyHero>
+
+        <p className="vx-hero-note">
+          Via's product is a specialized industrial component under NDA, so the
+          screenshots in this case study use a three-layer cake and its
+          ingredients as a stand-in. The structure on screen is real, with
+          different names on the data.
+        </p>
+      </header>
 
       <div className="next-content">
 
-        {/* 1. Context & Problem Framing */}
-        <section className="next-section">
-          <h2>1. Context &amp; Problem Framing</h2>
-          <div className="next-prose next-prose--columns">
+        {/* ---------- Context ---------- */}
+        <section id="context" className="vx-section">
+          <div className="vx-col">
+            <h2>Context &amp; Problem Framing</h2>
             <p>
               Working at the intersection of <strong>design, code, and systems
               consulting</strong>, my primary responsibility was translating Via
@@ -110,51 +186,40 @@ export default function DesignNextCasestudy() {
               <strong>frontend implementation in TypeScript and React</strong>.
             </p>
           </div>
+
+          <p className="vx-pull" aria-hidden="true">
+            Going from dozens of modules to thousands, spreadsheets and memory
+            stopped keeping up.
+          </p>
         </section>
 
-        {/* 2. Technical & Design Constraints + System Architecture */}
-        <section className="next-section">
-          <h2>2. Technical &amp; Design Constraints + System Architecture</h2>
-          <div className="next-prose">
+        {/* ---------- Constraints ---------- */}
+        <section id="constraints" className="vx-section">
+          <div className="vx-col">
+            <h2>Technical &amp; Design Constraints + System Architecture</h2>
             <p>
               When building upon an existing codebase, maintaining architectural
               consistency is vital. We leaned on the Material UI (MUI) library to
               maintain design consistency with v1.0.
             </p>
+            <p>
+              For example, designing the Manufacturing Bill of Materials (mBOM) tree
+              view required collapsible data grids to indicate hierarchical nesting
+              levels (from finished modules down to raw chemicals). This is the
+              recognized industry-standard approach for visualizing complex
+              multi-level product hierarchies, making it essential for user
+              comprehension. Recognizing that custom-building a duplicate tree
+              structure would introduce tech debt, we successfully advocated for Via
+              to adopt the MUI X Pro license to natively support hierarchical data
+              grids and row-grouping.
+            </p>
           </div>
 
-          {/* Figure comes first in the DOM so it sits above the paragraph on
-              mobile; on desktop it is ordered into the right column. */}
-          <div className="next-split next-split--figure-first next-split--stacked">
-            <figure
-              className="next-figure next-figure--landscape"
-              {...lightbox.trigger(
-                getAssetPath(`${ASSET_BASE}/via-bom-vs-mbom.png`),
-                'The same ten parts as a flat spreadsheet BOM and as a nested mBOM tree view',
-                'Flat BOM vs. mBOM tree'
-              )}
-            >
-              <img
-                src={getAssetPath(`${ASSET_BASE}/via-bom-vs-mbom.png`)}
-                alt="The same ten parts as a flat spreadsheet BOM and as a nested mBOM tree view"
-              />
-            </figure>
-            <div className="next-prose">
-              <p>
-                For example, designing the Manufacturing Bill of Materials (mBOM) tree
-                view required collapsible data grids to indicate hierarchical nesting
-                levels (from finished modules down to raw chemicals). This is the
-                recognized industry-standard approach for visualizing complex
-                multi-level product hierarchies, making it essential for user
-                comprehension. Recognizing that custom-building a duplicate tree
-                structure would introduce tech debt, we successfully advocated for Via
-                to adopt the MUI X Pro license to natively support hierarchical data
-                grids and row-grouping.
-              </p>
-            </div>
+          <div className="vx-frame vx-frame--wide">
+            <BomVsMbom bare />
           </div>
 
-          <div className="next-prose">
+          <div className="vx-col">
             <p>
               Learning relational database structures and state management in the
               context of the existing build was deeply helpful in understanding what
@@ -166,228 +231,190 @@ export default function DesignNextCasestudy() {
           </div>
         </section>
 
-        {/* 3. System Evolution: Rethinking Demand and Reservations */}
-        <section className="next-section">
-          <h2>3. System Evolution: Rethinking Demand and Reservations</h2>
+        {/* ---------- Reservations ---------- */}
+        <section id="reservations" className="vx-section">
+          <div className="vx-col">
+            <h2>System Evolution: Rethinking Demand and Reservations</h2>
+            <p>
+              Through continuous weekly syncs and active listening sessions with
+              primary stakeholders, it became clear that tracking needed, reserved,
+              and fulfilled quantities separately across disparate sheets created
+              cognitive friction.
+            </p>
+            <p>
+              To solve this, I proposed transitioning the reservation system into a
+              holistic, quantitative framework tracking Needed, Reserved, and
+              Fulfilled.
+            </p>
+          </div>
 
-          {/* Each figure follows its prose in the DOM, which is the mobile
-              order; --figure-left moves it into the left column on desktop. */}
-          <div className="next-split next-split--figure-left next-split--stacked">
-            <div className="next-prose">
+          {/* Pinned sequence on desktop: the text steps scroll past while the
+              graphic holds still and moves to the matching state. */}
+          <div className="vx-scrolly">
+            <div className="vx-scrolly-text">
+              {LIFECYCLE.map((s, i) => (
+                <div
+                  key={s.title}
+                  ref={el => { stepRefs.current[i] = el; }}
+                  data-step={i}
+                  className={`vx-step${i === step ? ' is-active' : ''}`}
+                >
+                  <p className="vx-step-title">{s.title}</p>
+                  <p>{s.sub}.</p>
+                </div>
+              ))}
+            </div>
+            <div className="vx-scrolly-media">
+              <div className="vx-scrolly-pin">
+                <LifecycleStepper step={step} />
+              </div>
+            </div>
+          </div>
+
+          {/* Phones get the full lifecycle in one static figure instead. */}
+          <div className="vx-frame vx-scrolly-fallback">
+            <ReservationLifecycle />
+          </div>
+
+          <div className="vx-split">
+            <div className="vx-split-text">
               <p>
-                Through continuous weekly syncs and active listening sessions with
-                primary stakeholders, it became clear that tracking needed, reserved,
-                and fulfilled quantities separately across disparate sheets created
-                cognitive friction.
+                Rather than displaying dense, text-heavy numbers in data grid rows, I
+                researched industry-standard enterprise tools and introduced a
+                segmented progress bar component. This replaced numerical clutter with
+                an intuitive, color-coded proportional view that allowed supply chain
+                managers to immediately gauge fulfillment health at a glance. After
+                mocking up the concept, I aligned the engineering team and presented
+                the streamlined workflow to the client, where it was adopted to anchor
+                the new reservation experience.
               </p>
+            </div>
+            <ReservationDetails bare />
+          </div>
+
+          <div className="vx-split">
+            <div className="vx-split-text">
               <p>
-                To solve this, I proposed transitioning the reservation system into a
-                holistic, quantitative framework tracking Needed, Reserved, and
-                Fulfilled.
+                To handle complex multi-level requirements across manufacturing
+                stages, we paired this demand visibility with an automated material
+                planning interface that walked the mBOM hierarchy in real time.
               </p>
             </div>
-            <figure
-              className="next-figure next-figure--landscape"
-              {...lightbox.trigger(
-                getAssetPath(`${ASSET_BASE}/via-resline-lifecycle-v2.png`),
-                'Reservation line lifecycle',
-                'Reservation line lifecycle'
-              )}
-            >
-              <img
-                src={getAssetPath(`${ASSET_BASE}/via-resline-lifecycle-v2.png`)}
-                alt="Reservation line lifecycle"
-              />
-            </figure>
-          </div>
-
-          {/* Two columns, each a paragraph with its own image directly
-              beneath it. They stack on mobile. */}
-          <div className="next-pair-grid">
-            <div className="next-pair-col">
-              <div className="next-prose">
-                <p>
-                  Rather than displaying dense, text-heavy numbers in data grid rows, I
-                  researched industry-standard enterprise tools and introduced a
-                  segmented progress bar component. This replaced numerical clutter with
-                  an intuitive, color-coded proportional view that allowed supply chain
-                  managers to immediately gauge fulfillment health at a glance. After
-                  mocking up the concept, I aligned the engineering team and presented
-                  the streamlined workflow to the client, where it was adopted to anchor
-                  the new reservation experience.
-                </p>
-              </div>
-              <figure
-                className="next-figure next-figure--landscape"
-                {...lightbox.trigger(
-                  getAssetPath(`${ASSET_BASE}/via-resdetails-v2.png`),
-                  'Reservation details view',
-                  'Reservation details view'
-                )}
-              >
-                <img
-                  src={getAssetPath(`${ASSET_BASE}/via-resdetails-v2.png`)}
-                  alt="Reservation details view"
-                />
-              </figure>
-            </div>
-            <div className="next-pair-col">
-              <div className="next-prose">
-                <p>
-                  To handle complex multi-level requirements across manufacturing
-                  stages, we paired this demand visibility with an automated material
-                  planning interface that walked the mBOM hierarchy in real time.
-                </p>
-              </div>
-              <figure
-                className="next-figure next-figure--landscape"
-                {...lightbox.trigger(
-                  getAssetPath(`${ASSET_BASE}/via-mrp-v2.png`),
-                  'Material planner interface',
-                  'Material planner interface'
-                )}
-              >
-                <img
-                  src={getAssetPath(`${ASSET_BASE}/via-mrp-v2.png`)}
-                  alt="Material planner interface"
-                />
-              </figure>
-            </div>
-          </div>
-
-        </section>
-
-        {/* 4. Dual-Perspective Synthesis */}
-        <section className="next-section">
-          <h2>
-            4. How Design Sharpens Engineering (and Vice Versa)
-          </h2>
-
-          <div className="next-subsection next-twocol-subsection">
-            <div>
-              <h3 className="next-subheading">How Code Sharpens UX</h3>
-              <div className="next-prose">
-                <p>
-                  Having a deep working knowledge of state management, API response
-                  payloads, and component lifecycles—mastered directly within the
-                  context of the live codebase—prevented the design of "impossible"
-                  UI states. When designing batch uploads or dynamic data grids,
-                  understanding data parsing constraints allowed us to design robust
-                  inline error-handling states (such as flagged preview rows and
-                  clear validation messaging) that gracefully handled messy data
-                  imports from contract manufacturers.
-                </p>
-              </div>
-            </div>
-            <div>
-              <h3 className="next-subheading">How UX Sharpens Engineering</h3>
-              <div className="next-prose">
-                <p>
-                  Conversely, my grounding in workflow consulting and user empathy
-                  ensured that technical architectures prioritized low-friction
-                  inputs, scannability, and high-visibility status indicators over
-                  unnecessary engineering complexity. By leading visual polish and
-                  interface coherence across wireframes, client presentations, and
-                  documentation, I ensured the technical output remained tightly
-                  coupled with user needs.
-                </p>
-              </div>
-            </div>
+            <MaterialPlanner bare />
           </div>
         </section>
 
-        {/* Reflection */}
-        <section className="next-section">
-          <h2>Reflection</h2>
-
-          <div className="next-subsection next-twocol-subsection">
-            <div>
-              <h3 className="next-subheading">What we learned</h3>
-              <div className="next-prose">
-                <p>
-                  We started from the assumption that a reservation would only ever
-                  claim inventory already in the warehouse. That matched everything we
-                  knew at the time, and the system we built on it worked.
-                </p>
-                <p>
-                  The material planner turned up a case we had not accounted for. Once
-                  it started producing requirements for parts that did not yet exist,
-                  reservations had to track demand for inventory still on its way in,
-                  which meant separating Needed from Reserved from Fulfilled.
-                </p>
-              </div>
-            </div>
-            <div>
-              <h3 className="next-subheading">Knowing when to rebuild</h3>
-              <div className="next-prose">
-                <p>
-                  Rebuilding it was a hard call, and I think it was the correct one.
-                  The redesign moved each line to the three quantities, the same model
-                  that later made the segmented progress bar readable at a glance.
-                  That progress bar only works because of the rework the planner
-                  forced on us.
-                </p>
-                <p>
-                  Under time pressure and incomplete information, some of your
-                  assumptions are going to be wrong. What I took from this is to build
-                  so a wrong assumption can be replaced later, and to watch for the
-                  point where working around a mistake starts costing more than fixing
-                  it.
-                </p>
-              </div>
-            </div>
+        {/* ---------- Design and engineering ---------- */}
+        <section id="design-engineering" className="vx-section">
+          <div className="vx-col">
+            <h2>How Design Sharpens Engineering (and Vice Versa)</h2>
+            <h3>How Code Sharpens UX</h3>
+            <p>
+              Having a deep working knowledge of state management, API response
+              payloads, and component lifecycles—mastered directly within the
+              context of the live codebase—prevented the design of "impossible"
+              UI states. When designing batch uploads or dynamic data grids,
+              understanding data parsing constraints allowed us to design robust
+              inline error-handling states (such as flagged preview rows and
+              clear validation messaging) that gracefully handled messy data
+              imports from contract manufacturers.
+            </p>
+            <h3>How UX Sharpens Engineering</h3>
+            <p>
+              Conversely, my grounding in workflow consulting and user empathy
+              ensured that technical architectures prioritized low-friction
+              inputs, scannability, and high-visibility status indicators over
+              unnecessary engineering complexity. By leading visual polish and
+              interface coherence across wireframes, client presentations, and
+              documentation, I ensured the technical output remained tightly
+              coupled with user needs.
+            </p>
           </div>
         </section>
 
-        {/* What I'd Do Next: Harbor v3.0 */}
-        <section className="next-section">
-          <h2>What I'd Do Next: Harbor v3.0</h2>
-          <div className="next-prose">
+        {/* ---------- Reflection ---------- */}
+        <section id="reflection" className="vx-section">
+          <p className="vx-pull" aria-hidden="true">
+            Build so a wrong assumption can be replaced later.
+          </p>
+
+          <div className="vx-col">
+            <h2>Reflection</h2>
+            <h3>What we learned</h3>
+            <p>
+              We started from the assumption that a reservation would only ever
+              claim inventory already in the warehouse. That matched everything we
+              knew at the time, and the system we built on it worked.
+            </p>
+            <p>
+              The material planner turned up a case we had not accounted for. Once
+              it started producing requirements for parts that did not yet exist,
+              reservations had to track demand for inventory still on its way in,
+              which meant separating Needed from Reserved from Fulfilled.
+            </p>
+            <h3>Knowing when to rebuild</h3>
+            <p>
+              Rebuilding it was a hard call, and I think it was the correct one.
+              The redesign moved each line to the three quantities, the same model
+              that later made the segmented progress bar readable at a glance.
+              That progress bar only works because of the rework the planner
+              forced on us.
+            </p>
+            <p>
+              Under time pressure and incomplete information, some of your
+              assumptions are going to be wrong. What I took from this is to build
+              so a wrong assumption can be replaced later, and to watch for the
+              point where working around a mistake starts costing more than fixing
+              it.
+            </p>
+          </div>
+        </section>
+
+        {/* ---------- Next ---------- */}
+        <section id="next" className="vx-section">
+          <div className="vx-col">
+            <h2>What I'd Do Next: Harbor v3.0</h2>
             <p>
               We would continue to build around the workflow Via already has. Two
               features could extend Harbor to better support Via's processes:
             </p>
-          </div>
 
-          <div className="next-bento-row next-bento-row--outline next-bento-row--two">
-            <div className="next-bento-card">
-              <h3>Automatic allocation</h3>
-              <p>
-                Assigning newly arrived stock to the reservations waiting on it is still
-                manual, and automating it would close the last loop between planning and
-                fulfillment.
-              </p>
+            <div className="vx-next-grid">
+              <div>
+                <h3>Automatic allocation</h3>
+                <p>
+                  Assigning newly arrived stock to the reservations waiting on it is
+                  still manual, and automating it would close the last loop between
+                  planning and fulfillment.
+                </p>
+              </div>
+              <div>
+                <h3>Timeline view</h3>
+                <p>
+                  The order-by dates laid out across parts and suppliers at once, so a
+                  whole production run reads at a glance instead of one part at a
+                  time.
+                </p>
+              </div>
             </div>
-            <div className="next-bento-card">
-              <h3>Timeline view</h3>
-              <p>
-                The order-by dates laid out across parts and suppliers at once, so a
-                whole production run reads at a glance instead of one part at a time.
-              </p>
-            </div>
-          </div>
 
-          <div className="next-prose">
             <p>
               If I kept working on Harbor, I'd work the same way we did this time:
               keep asking Via how they actually operate, and build from what they tell
               us.
             </p>
           </div>
-        </section>
 
-        {/* Team photo */}
-        <section className="next-section">
           <figure
-            className="next-figure next-figure--team"
+            className="vx-frame vx-team"
             {...lightbox.trigger(
-              getAssetPath(`${ASSET_BASE}/via-teamphoto-w2400.jpg`),
+              teamSrc,
               'The NExT Consulting team at Via Separations headquarters',
               'Team photo at Via Separations headquarters'
             )}
           >
             <img
-              src={getAssetPath(`${ASSET_BASE}/via-teamphoto-w2400.jpg`)}
+              src={teamSrc}
               alt="The NExT Consulting team at Via Separations headquarters"
               width={2400}
               height={1637}
@@ -397,9 +424,7 @@ export default function DesignNextCasestudy() {
             <figcaption>Team photo at Via Separations headquarters</figcaption>
           </figure>
         </section>
-
       </div>
-
 
       <ImageLightbox
         isOpen={lightbox.isOpen}

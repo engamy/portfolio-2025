@@ -1,5 +1,5 @@
 import React, { useEffect, useLayoutEffect } from 'react';
-import { Routes, Route, useLocation } from 'react-router-dom';
+import { Routes, Route, Navigate, useLocation, useNavigate } from 'react-router-dom';
 import './App.css';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
@@ -8,10 +8,9 @@ import Design from './components/mainpages/design';
 import Code from './components/mainpages/code';
 import Art from './components/mainpages/art';
 import About from './components/mainpages/about';
-import Art2022Portfolio from './components/art-collections/art-2022portfolio';
-import ArtMotionMedia from './components/art-collections/art-motionmedia';
+import Projects from './components/mainpages/projects';
+import CreativeLab from './components/mainpages/creative-lab';
 import ArtMakeIt from './components/art-collections/art-makeit';
-import ArtVisualExplorations from './components/art-collections/art-visual-explorations';
 import DesignWikiBook from './components/design-collections/design-layouts';
 import DesignMarshalls from './components/design-collections/design-marshalls';
 import DesignMarshallsCasestudy from './components/design-collections/design-marshalls-casestudy';
@@ -31,7 +30,7 @@ import DesignDishwasher from './components/design-collections/design-dishwasher'
 import { DarkModeProvider, useDarkMode } from './contexts/DarkModeContext';
 import { useAboutNavbarMode } from './hooks/useAboutNavbarMode';
 import { IconSprite } from './components/page-components/IconSprite';
-import { isSectionId, scrollToSection } from './utils/sectionScroll';
+import { MOVED_SECTIONS, isSectionId, scrollToSection } from './utils/sectionScroll';
 import ProjectPlaceholder from './components/mainpages/project-placeholder';
 import CodeProject from './components/mainpages/code-project';
 import { PLACEHOLDER_PROJECTS, placeholderPath } from './data/landingProjects';
@@ -43,6 +42,7 @@ const CASE_STUDY_SLUGS = ['three-trios', 'lightemall', 'minesweeper', 'pipe-fant
 const AppContent: React.FC = () => {
   const { darkMode } = useDarkMode();
   const location = useLocation();
+  const navigate = useNavigate();
   const aboutNavbarMode = useAboutNavbarMode();
   
   // Use custom navbar mode for about page, otherwise use global dark mode
@@ -55,6 +55,13 @@ const AppContent: React.FC = () => {
     if (location.hash) return;
     window.scrollTo(0, 0);
   }, [location.pathname, location.hash]);
+
+  // /#work and /#creative-lab were landing sections before they became pages.
+  // Send old links and bookmarks to the page that replaced them.
+  useEffect(() => {
+    const moved = MOVED_SECTIONS[location.hash.slice(1)];
+    if (location.pathname === '/' && moved) navigate(moved, { replace: true });
+  }, [location.pathname, location.hash, navigate]);
 
   // Arriving at /#featured from another route: wait for the landing sections
   // to mount, then scroll. Harmless on routes where the section is absent.
@@ -75,10 +82,11 @@ const AppContent: React.FC = () => {
         <Route path="/design" element={<Design />} />
         <Route path="/code" element={<Code />} />
         <Route path="/art" element={<Art />} />
-        <Route path="/art-2022-portfolio" element={<Art2022Portfolio />} />
-        <Route path="/art-motion-media" element={<ArtMotionMedia />} />
+        {/* These three collections are sections of the Creative Lab page now. */}
+        <Route path="/art-2022-portfolio" element={<Navigate to="/creative-lab#extraordinary-portfolio" replace />} />
+        <Route path="/art-motion-media" element={<Navigate to="/creative-lab#motion-animation" replace />} />
         <Route path="/art-makeit" element={<ArtMakeIt />} />
-        <Route path="/art-visual-explorations" element={<ArtVisualExplorations />} />
+        <Route path="/art-visual-explorations" element={<Navigate to="/creative-lab#visual-explorations" replace />} />
         <Route path="/design-layouts" element={<DesignWikiBook />} />
         <Route path="/design-marshalls" element={<DesignMarshalls />} />
         <Route path="/design-marshalls-casestudy" element={<DesignMarshallsCasestudy />} />
@@ -96,6 +104,8 @@ const AppContent: React.FC = () => {
         <Route path="/design-reading-redesign" element={<DesignReadingRedesign />} />
         <Route path="/design-dishwasher" element={<DesignDishwasher />} />
         <Route path="/about" element={<About />} />
+        <Route path="/projects" element={<Projects />} />
+        <Route path="/creative-lab" element={<CreativeLab />} />
 
         {/* Engineering projects that have a page of their own. */}
         {/* These have full case studies, routed above. */}
