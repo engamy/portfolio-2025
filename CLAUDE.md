@@ -18,7 +18,7 @@ or deploy script in `package.json`. Hosting is wired up outside the repository,
 so **which branch is live cannot be determined from these files** — check the
 host's dashboard before assuming.
 
-Per the repo owner, `v2-rework` is the branch serving
+Per the repo owner, `v3-rework` is the branch serving
 https://www.amyengportfolio.com. `main` is the default branch for PRs.
 
 Pushing any other branch cannot alter what a different branch serves, so work
