@@ -1,0 +1,266 @@
+/* Coopalytics: the architecture, data model and query diagrams. The page
+   itself uses the shared case study layout (CaseStudy.css). Colours come
+   from the app's navy. */
+
+.cp-casestudy {
+  --cp-ink: #1b1b22;
+  --cp-line: rgba(27, 27, 34, 0.16);
+  --cp-card: #f7f5ef;
+}
+
+.cp-casestudy .cp-diagram {
+  margin: 0;
+  padding: 1.6vw 1.8vw;
+  border: 1px solid rgba(31, 58, 138, 0.2);
+  border-radius: 12px;
+}
+
+.cp-casestudy .cp-diagram h4 {
+  margin: 0 0 1vw;
+}
+
+.cp-casestudy .cp-diagram figcaption,
+.cp-casestudy .cp-query-wrap figcaption {
+  margin: 1.2vw 0 0;
+  font-family: var(--font-body);
+  font-size: var(--text-caption);
+  font-style: italic;
+  line-height: 1.5;
+  color: #6f6d69;
+}
+
+.cp-casestudy .cp-query-wrap figcaption {
+  margin: 0 0 0.7vw;
+}
+
+.cp-casestudy figure code {
+  font-size: 0.9em;
+  padding: 0.05em 0.35em;
+  border-radius: 4px;
+  background: rgba(16, 16, 16, 0.07);
+}
+
+.cp-casestudy .cs-split-text code {
+  font-size: 0.92em;
+  padding: 0.05em 0.35em;
+  border-radius: 4px;
+  background: rgba(16, 16, 16, 0.07);
+}
+
+/* ---------- Architecture ---------- */
+
+.cp-tiers {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.cp-tier {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  padding: 0.9vw 1.1vw;
+  border: 1.5px solid var(--cp-ink);
+  border-radius: 10px;
+  background-color: var(--cp-card);
+  text-align: center;
+}
+
+.cp-tier strong {
+  font-family: var(--font-display);
+  font-size: 1.15vw;
+  color: var(--cp-ink);
+}
+
+.cp-tier span {
+  font-family: var(--font-body);
+  font-size: var(--text-meta);
+  color: var(--ink);
+  opacity: 0.8;
+}
+
+.cp-casestudy .cp-tier code {
+  align-self: center;
+  font-size: 0.8rem;
+}
+
+/* A static down arrow between tiers, labelled with what crosses it. */
+.cp-link {
+  position: relative;
+  height: 3rem;
+  margin-left: 50%;
+  border-left: 2px solid var(--cp-ink);
+  transform: translateX(-1px);
+}
+
+.cp-link::after {
+  content: "";
+  position: absolute;
+  left: -7px;
+  bottom: -1px;
+  border-left: 6px solid transparent;
+  border-right: 6px solid transparent;
+  border-top: 8px solid var(--cp-ink);
+}
+
+.cp-link span {
+  position: absolute;
+  top: 50%;
+  left: 0.9rem;
+  transform: translateY(-50%);
+  white-space: nowrap;
+  font-family: var(--font-body);
+  font-size: var(--text-meta);
+  color: var(--ink);
+  opacity: 0.8;
+}
+
+/* ---------- Data model ---------- */
+
+.cp-rel-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.cp-rel {
+  display: grid;
+  grid-template-columns: 1fr 1.6fr 1fr;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.cp-entity {
+  padding: 0.45rem 0.5rem;
+  border: 1.5px solid var(--cp-ink);
+  border-radius: 8px;
+  background-color: var(--cp-card);
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-align: center;
+  color: var(--cp-ink);
+}
+
+/* The relationship table sits on the line joining the two entities. */
+.cp-bridge {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.1rem;
+  text-align: center;
+}
+
+.cp-bridge::before {
+  content: "";
+  position: absolute;
+  left: -0.6rem;
+  right: -0.6rem;
+  top: 50%;
+  border-top: 1.5px dashed var(--cp-line);
+  z-index: 0;
+}
+
+.cp-casestudy .cp-bridge code,
+.cp-bridge small {
+  position: relative;
+  z-index: 1;
+  padding: 0 0.3rem;
+  background-color: var(--cream);
+}
+
+.cp-bridge small {
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  color: var(--ink);
+  opacity: 0.75;
+}
+
+/* ---------- Query flow ---------- */
+
+.cp-query-wrap {
+  margin: 1.6vw 0 0;
+}
+
+.cp-query {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 1vw 1.2vw;
+  border: 1px solid var(--cp-line);
+  border-radius: 12px;
+}
+
+.cp-casestudy .cp-qtable {
+  padding: 0.3rem 0.55rem;
+  border: 1.5px solid var(--cp-ink);
+  border-radius: 6px;
+  background-color: var(--cp-card);
+}
+
+.cp-join {
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  color: var(--ink);
+  opacity: 0.65;
+}
+
+.cp-join::after {
+  content: " \2192";
+}
+
+.cp-qresult {
+  padding: 0.3rem 0.7rem;
+  border-radius: 6px;
+  background-color: #1f3a8a;
+  color: var(--cream);
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+/* The second and later splits in What I Built need room between them. */
+.cp-casestudy .cs-split + .cs-split {
+  margin-top: 6vw;
+}
+
+.cp-casestudy .cs-split + .cs-col {
+  margin-top: 6vw;
+}
+
+.cp-links {
+  margin-top: 2.4vw;
+}
+
+@media (max-width: 1152px) {
+  .cp-tier strong { font-size: 1.8vw; }
+}
+
+@media (max-width: 768px) {
+  .cp-casestudy .cp-diagram { padding: 4vw; }
+  .cp-casestudy .cp-diagram h4 { margin-bottom: 3vw; }
+  .cp-casestudy .cp-diagram figcaption { margin-top: 3vw; }
+  .cp-casestudy .cp-query-wrap figcaption { margin-bottom: 2vw; }
+  .cp-tier { padding: 3vw; }
+  .cp-tier strong { font-size: 4.4vw; }
+  .cp-rel { grid-template-columns: 1fr 1.4fr 1fr; gap: 0.4rem; }
+  .cp-entity { font-size: 0.78rem; padding: 0.4rem 0.3rem; }
+  .cp-query { padding: 3vw; }
+  .cp-query-wrap { margin-top: 5vw; }
+  .cp-casestudy .cs-split + .cs-split,
+  .cp-casestudy .cs-split + .cs-col { margin-top: 14vw; }
+  .cp-links { margin-top: 6vw; }
+}
+
+/* The demo recording is square with the app letterboxed in the middle;
+   crop to the app itself. */
+.cp-casestudy .cs-split-media video {
+  aspect-ratio: 1000 / 548;
+  object-fit: cover;
+}
+
+.cp-links .cg-links {
+  padding-left: 0;
+}

@@ -54,7 +54,7 @@ const ProjectRow: React.FC<{ project: LandingProject }> = ({ project }) => {
         <h2>{project.title}</h2>
         <p className="ctx">{featured ? project.ctx : project.focus}</p>
         <TagPills tags={project.tags} />
-        <span className="pj-cta">
+        <span className="btn pj-cta">
           {featured ? 'Read the case study' : 'View the project'}{' '}
           <span aria-hidden="true">→</span>
         </span>

@@ -43,7 +43,7 @@ const FeaturedRow: React.FC<{ project: LandingProject; flip: boolean }> = ({ pro
         <div className="feat-card">
           <p className="ctx">{project.ctx}</p>
           <TagPills tags={project.tags} />
-          <span className="feat-cta">
+          <span className="btn feat-cta">
             Read the case study <span aria-hidden="true">→</span>
           </span>
         </div>

@@ -12,7 +12,7 @@
   background: var(--cream);
   color: var(--ink);
   padding-top: clamp(2.5rem, 6vw, 5rem);
-  padding-bottom: calc(var(--slant) + 3rem);
+  padding-bottom: 3rem;
   display: flex;
   align-items: center;
 }
@@ -215,7 +215,7 @@ video.thumb {
    seam. */
 .featured {
   --focus: var(--red);
-  padding-top: clamp(3rem, 6vw, 5rem);
+  padding-top: clamp(1.5rem, 3vw, 2.5rem);
   padding-bottom: 5rem;
 }
 
@@ -279,14 +279,16 @@ video.thumb {
   grid-column: 6 / span 7;
 }
 
-/* Flipped, the text block keeps its left alignment and sits up against
-   the visual, just left of the first phone. */
+/* Flipped, the text block keeps its left alignment and sits left of the
+   visual, with a wider gap than the unflipped rows so it does not crowd
+   the image. */
 .feat-row--flip .feat-text {
   grid-column: 1 / span 5;
   justify-self: end;
   width: min(100%, 26rem);
   padding-left: 0;
   padding-right: clamp(1rem, 2vw, 2rem);
+  margin-right: clamp(1.5rem, 4vw, 4rem);
 }
 
 .feat-text h3 {
@@ -319,13 +321,13 @@ video.thumb {
 
 .featured .tags li { letter-spacing: 0.05em; }
 
-.feat-cta {
-  display: inline-block;
-  margin-top: 1.3rem;
-  font-weight: 600;
-  letter-spacing: 0.05em;
-  border-bottom: 1.5px solid currentColor;
-  padding-bottom: 0.15rem;
+/* The pill .btn from index.css, like Resume (PDF). The whole row is the
+   link, so hovering anywhere on it fills the pill, in red. */
+.feat-cta { margin-top: 1.3rem; }
+.fv-host:is(:hover, :focus-visible) .btn {
+  border-color: var(--red);
+  background: var(--red);
+  color: var(--cream);
 }
 
 .feat-row:focus-visible {
@@ -348,6 +350,7 @@ video.thumb {
     justify-self: stretch;
     width: auto;
     padding: 0;
+    margin-right: 0;
   }
 
   .feat-text { margin-top: 1.5rem; }

@@ -1,0 +1,16 @@
+/* Covers the dark band at the top of the About page: as tall as the band's
+   deepest point (row 635 of the 1920-wide background). The component keeps
+   the stars inside the diagonal. */
+.about-stars {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  aspect-ratio: 1920 / 635;
+  pointer-events: none;
+}
+
+/* The phone layout has no dark band. */
+@media (max-width: 768px) {
+  .about-stars { display: none; }
+}

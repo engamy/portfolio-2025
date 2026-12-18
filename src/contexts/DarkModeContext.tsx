@@ -22,9 +22,12 @@ interface DarkModeProviderProps {
 export const DarkModeProvider: React.FC<DarkModeProviderProps> = ({ children }) => {
   const [darkMode, setDarkMode] = useState(false);
 
-  // Memoised so consumers only re-render when darkMode actually changes, rather
-  // than on every render of the provider.
-  const value = useMemo(() => ({ darkMode, setDarkMode }), [darkMode]);
+  // Memoised so consumers only re-render when a value actually changes,
+  // rather than on every render of the provider.
+  const value = useMemo(
+    () => ({ darkMode, setDarkMode }),
+    [darkMode]
+  );
 
   return (
     <DarkModeContext.Provider value={value}>

@@ -1,13 +1,38 @@
 import React from 'react';
-import CodeGameLayout, { GameLinks, GameVideo, SummaryItem, GameLink } from './CodeGameLayout';
+import './code-games-cs.css';
+import CaseStudy, { Chips, Col, Frame, Section, Split, Terms, Video } from '../page-components/CaseStudy';
+import ExternalLink from '../page-components/ExternalLink';
+import { CODE } from './CodeGameLayout';
 
-const LINKS: GameLink[] = [{ label: 'GitHub repo', href: 'https://github.com/engamy/lightemall' }];
+const REPO = 'https://github.com/engamy/lightemall';
 
-const summary: SummaryItem[] = [
-  { icon: 'i-columns', label: 'Timeline', value: 'Spring 2024, Fundamentals of Computer Science II' },
-  { icon: 'i-code', label: 'Stack', value: 'Java, the course’s javalib world library, Tester library' },
-  { icon: 'i-modules', label: 'Algorithms', value: 'Kruskal’s algorithm, depth-first search' },
-  { icon: 'i-target', label: 'Outcome', value: 'Randomly generated puzzle boards that can always be solved' },
+const SECTIONS = [
+  { id: 'overview', label: 'Overview' },
+  { id: 'kruskal', label: "Kruskal's algorithm" },
+  { id: 'dfs', label: 'Depth-first search' },
+  { id: 'testing', label: 'Testing' },
+  { id: 'skills', label: 'Skills' }
+];
+
+const controls = [
+  { term: 'Click', text: 'Rotates a tile a quarter turn.' },
+  { term: 'Arrow keys', text: 'Move the power station, but only along a wire that connects both tiles.' },
+  { term: 'Winning', text: 'Every tile on the board is lit.' }
+];
+
+const skills = [
+  {
+    term: 'Graph algorithms',
+    text: 'Kruskal’s algorithm builds a minimum spanning tree over the board, and a recursive depth-first search works out which tiles have power.'
+  },
+  {
+    term: 'Data modelling',
+    text: 'The board is a graph: tiles are nodes, and each Edge joins two neighbouring tiles with a weight.'
+  },
+  {
+    term: 'Testing randomness',
+    text: 'Test-only versions of the board builders use fixed weights, so the generated tree can be checked exactly.'
+  }
 ];
 
 // ---------- Kruskal diagram ----------
@@ -34,7 +59,7 @@ const PAD = 30;
 const pos = (n: number) => ({ x: PAD + (n % 3) * GAP, y: PAD + Math.floor(n / 3) * GAP });
 
 const KruskalGraph: React.FC = () => (
-  <svg className="cg-svg" viewBox="0 0 220 220" aria-hidden="true">
+  <svg className="gm-svg" viewBox="0 0 220 220" aria-hidden="true">
     {EDGES.map(e => {
       const p = pos(e.a);
       const q = pos(e.b);
@@ -89,7 +114,7 @@ const Board: React.FC<{ broken?: boolean }> = ({ broken }) => {
   if (broken) wires[5] = ['top', 'right'];
   const unlit = broken ? new Set([2, 5]) : new Set<number>();
   return (
-    <svg className="cg-svg" viewBox={`0 0 ${TILE * 3} ${TILE * 3}`} aria-hidden="true">
+    <svg className="gm-svg" viewBox={`0 0 ${TILE * 3} ${TILE * 3}`} aria-hidden="true">
       {wires.map((dirs, n) => {
         const x = (n % 3) * TILE;
         const y = Math.floor(n / 3) * TILE;
@@ -121,130 +146,149 @@ const Board: React.FC<{ broken?: boolean }> = ({ broken }) => {
 
 export default function CodeLightEmAllCasestudy() {
   return (
-    <CodeGameLayout
-      modifier="cg--lightemall"
-      title="LightEmAll: Generating Solvable Puzzles with Kruskal's Algorithm"
-      summary={summary}
-      links={LINKS}
+    <CaseStudy
+      className="gm-casestudy le-casestudy"
+      theme={{ accent: '#7d6300', hero: '#26241f', tint: '#ffe27a', deep: '#7d6300' }}
+      sections={SECTIONS}
+      title="LightEmAll"
+      subtitle="Generating solvable puzzles with Kruskal's algorithm"
+      heroMedia={<Video src={`${CODE}/lightemall.mp4`} label="LightEmAll gameplay: tiles rotating and wires lighting up yellow" />}
+      meta={[
+        { label: 'Timeline', value: 'Spring 2024' },
+        { label: 'Course', value: 'Fundamentals of Computer Science II' },
+        { label: 'Stack', value: 'Java SE 11, javalib world library, Tester library, Eclipse' },
+        { label: 'Code', value: <ExternalLink href={REPO}>GitHub repo</ExternalLink> }
+      ]}
+      outcome="Randomly generated puzzle boards that can always be solved."
+      impact="Every board is a minimum spanning tree built with Kruskal’s algorithm over random edge weights, so each game is new and every tile can be connected. A depth-first search relights the board after every move."
+      skip={{ id: 'skills', label: 'Skip to the skills' }}
     >
-      <section className="cg-section">
-        <h2>Overview</h2>
-        <div className="cg-split">
-          <div className="cg-prose">
-            <p>
-              LightEmAll is a puzzle game on a grid of wire tiles. One tile holds a{' '}
-              <strong>power station</strong>, and power flows out of it along any wires that line
-              up with their neighbours. Lit wires turn yellow.
-            </p>
-            <p>
-              <strong>Clicking</strong> a tile rotates it a quarter turn.{' '}
-              <strong>Arrow keys</strong> move the power station, but only along a wire that
-              connects both tiles. You win when every tile on the board is lit.
-            </p>
-            <p>
-              The interesting part is the board itself: it is generated randomly every game, and
-              it is always possible to connect.
-            </p>
-          </div>
-          <GameVideo file="lightemall.mp4" caption="Gameplay demo" />
-        </div>
-      </section>
-
-      <section className="cg-section">
-        <h2>Building the Board with Kruskal&rsquo;s Algorithm</h2>
-        <div className="cg-prose">
+      <Section id="overview">
+        <Col>
+          <h2>Overview</h2>
           <p>
-            The game treats the board as a <strong>graph</strong>: every tile is a node, and every
-            pair of neighbouring tiles is joined by an edge with a random weight from 1 to 99.
-            Kruskal&rsquo;s algorithm then builds a <strong>minimum spanning tree</strong>. It
-            sorts the edges from cheapest to most expensive, keeps an edge only if it joins two
-            tiles that aren&rsquo;t already connected, and skips any edge that would close a loop.
+            LightEmAll is a puzzle game on a grid of wire tiles. One tile holds a power station, and
+            power flows out of it along any wires that line up with their neighbours. Lit wires turn
+            yellow.
+          </p>
+          <Terms terms={controls} />
+          <p className="cs-note">
+            The board is generated randomly every game, and it is always possible to connect.
+          </p>
+        </Col>
+      </Section>
+
+      <Section id="kruskal">
+        <Col>
+          <h2>Building the Board with Kruskal&rsquo;s Algorithm</h2>
+          <p>
+            The game treats the board as a graph: every tile is a node, and every pair of neighbouring
+            tiles is joined by an edge with a random weight from 1 to 99. Kruskal&rsquo;s algorithm
+            then builds a minimum spanning tree. It sorts the edges from cheapest to most expensive and
+            keeps an edge only if it joins two tiles that aren&rsquo;t already connected, so no loop is
+            ever closed.
           </p>
           <p>
-            A spanning tree reaches every tile with no loops, so drawing a wire along each kept
-            edge gives a board where every tile has a path to every other. Because the weights are
-            random, the tree, and so the puzzle, is different every game.
+            A spanning tree reaches every tile with no loops, so drawing a wire along each kept edge
+            gives a board where every tile has a path to every other. Because the weights are random,
+            the tree, and so the puzzle, is different every game, and a player never gets a board that
+            can&rsquo;t be solved.
           </p>
-        </div>
-        <figure className="cg-diagram cg-after">
-          <div className="cg-diagram-pair">
-            <div>
-              <h4>1. Weighted edges</h4>
-              <KruskalGraph />
-              <p className="cg-note">
-                Solid edges are kept, cheapest first. Dashed edges are skipped because both ends
-                are already connected.
-              </p>
+        </Col>
+        <Frame>
+          <figure className="gm-diagram">
+            <div className="gm-pair">
+              <div>
+                <h4>1. Weighted edges</h4>
+                <KruskalGraph />
+                <p className="gm-note">
+                  Solid edges are kept, cheapest first. Dashed edges are skipped because both ends are
+                  already connected.
+                </p>
+              </div>
+              <div>
+                <h4>2. The board it becomes</h4>
+                <Board />
+                <p className="gm-note">A wire runs along each kept edge. The circle marks the power station.</p>
+              </div>
             </div>
-            <div>
-              <h4>2. The board it becomes</h4>
-              <Board />
-              <p className="cg-note">
-                A wire runs along each kept edge. The circle marks the power station.
-              </p>
-            </div>
-          </div>
-        </figure>
-        <p className="cg-note">Example weights for a 3 &times; 3 board.</p>
-      </section>
+            <p className="gm-note">Example weights for a 3 &times; 3 board.</p>
+          </figure>
+        </Frame>
+      </Section>
 
-      <section className="cg-section">
-        <h2>Lighting the Wires with Depth-First Search</h2>
-        <div className="cg-split">
-          <div className="cg-prose">
-            <p>
-              After every click or key press, the game clears all the power, then lights the board
-              again from the power station. Each lit tile checks its four sides. Where it has a
-              wire and the neighbour has a matching wire facing back, the neighbour lights up and
-              runs the same check on <strong>its</strong> neighbours.
-            </p>
-            <p>
-              This is a recursive <strong>depth-first search</strong>: it follows one connected
-              path as far as it goes before backing up to try the next. A tile that is already lit
-              isn&rsquo;t visited again, so the search ends once every reachable tile is lit.
-            </p>
-            <p>
-              The win check is simple: after each move, if every tile is lit, the game shows
-              &ldquo;you won!&rdquo;.
-            </p>
-          </div>
-          <figure className="cg-diagram">
+      <Section id="dfs">
+        <Split
+          text={
+            <>
+              <h2>Lighting the Wires with Depth-First Search</h2>
+              <p>
+                After every click or key press, the game clears all the power and lights the board
+                again from the power station. Each lit tile checks its four sides. Where it has a wire
+                and the neighbour has a matching wire facing back, the neighbour lights up and runs the
+                same check on its own neighbours.
+              </p>
+              <p>
+                This is a recursive depth-first search: it follows one connected path as far as it goes
+                before backing up to try the next. A tile that is already lit isn&rsquo;t visited again,
+                so the search ends once every reachable tile is lit. After each move, if every tile is
+                lit, the game shows &ldquo;you won!&rdquo;.
+              </p>
+            </>
+          }
+        >
+          <figure className="gm-diagram">
             <h4>One tile rotated out of place</h4>
             <Board broken />
-            <p className="cg-note">
+            <p className="gm-note">
               The outlined tile no longer has a wire facing the station&rsquo;s side, so the search
               can&rsquo;t reach it or the tile beyond it, and both stay grey.
             </p>
           </figure>
-        </div>
-      </section>
+        </Split>
+      </Section>
 
-      <section className="cg-section">
-        <div className="cg-split">
-          <div>
-            <h2>Code and Testing</h2>
-            <div className="cg-prose">
-              <p>
-                The code is four classes: <code>LightEmAllWorld</code> runs the game, handles
-                clicks and keys, and builds the board; <code>GamePiece</code> is one tile, with a
-                wire flag for each side; <code>Edge</code> joins two tiles with a weight; and{' '}
-                <code>ExamplesLightEmAll</code> holds the tests.
-              </p>
-              <p>
-                Random weights are hard to test, so the board-building methods have test-only
-                twins that use fixed weights instead. That made it possible to check the edge
-                list, the sorting and Kruskal&rsquo;s result exactly. The examples class has 25
-                test methods covering these, the lighting, rotation, clicks, key presses and the
-                win check.
-              </p>
-            </div>
-          </div>
-          <div>
-            <h2>Links</h2>
-            <GameLinks links={LINKS} />
-          </div>
-        </div>
-      </section>
-    </CodeGameLayout>
+      <Section id="testing">
+        <Col>
+          <h2>Structure and Testing</h2>
+          <p>
+            The code is four classes: <code>LightEmAllWorld</code> runs the game, handles clicks and
+            keys, and builds the board; <code>GamePiece</code> is one tile, with a wire flag for each
+            side; <code>Edge</code> joins two tiles with a weight; and <code>ExamplesLightEmAll</code>{' '}
+            holds the tests.
+          </p>
+          <p>
+            Random weights are hard to test, so the board-building methods have test-only twins that
+            use fixed weights instead. That made it possible to check the edge list, the sorting and
+            Kruskal&rsquo;s result exactly. The examples class has 25 test methods covering these, the
+            lighting, rotation, clicks, key presses and the win check.
+          </p>
+        </Col>
+      </Section>
+
+      <Section id="skills">
+        <Col>
+          <h2>Skills</h2>
+          <Terms terms={skills} />
+          <Chips
+            items={[
+              'Java',
+              'Kruskal’s algorithm',
+              'Minimum spanning trees',
+              'Depth-first search',
+              'Graphs',
+              'Unit testing',
+              'javalib',
+              'Eclipse'
+            ]}
+          />
+          <ul className="gm-links">
+            <li>
+              <ExternalLink href={REPO}>GitHub repo</ExternalLink>
+            </li>
+          </ul>
+        </Col>
+      </Section>
+    </CaseStudy>
   );
 }

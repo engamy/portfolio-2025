@@ -5,14 +5,14 @@ import { getAssetPath } from '../../utils/assetUtils';
 import { usePageMode } from '../../hooks/usePageMode';
 import ExternalLink from '../page-components/ExternalLink';
 import ContactButtons from '../page-components/ContactButtons';
+import AboutStars from '../page-components/AboutStars';
 import { ICONS, socials } from '../../data/socials';
 
 
 export default function About() {
   usePageMode({ initial: true, flipAfterScroll: true });
-  
-  
-  // Use scroll visibility hook for the h1 tag
+
+  // The heading stays pinned and fades out once the page scrolls.
   const isH1Visible = useScrollVisibility(20);
 
   return (
@@ -22,6 +22,8 @@ export default function About() {
         backgroundImage: `url(${getAssetPath('/pictures/portfolio-content_spring2026/05_ABOUT/about-background-blank-v2.jpg')})`
       }}
     >
+      <AboutStars />
+
       <div className="about-intro">
         <img 
           src={getAssetPath('/pictures/portfolio-content_spring2026/05_ABOUT/capecod2026_pfp.jpg')} 

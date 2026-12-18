@@ -27,7 +27,7 @@ import CodeCoopalyticsCasestudy from './components/code-collections/code-coopaly
 import CodeDjodaCasestudy from './components/code-collections/code-djoda-casestudy';
 import DesignReadingRedesign from './components/design-collections/design-readingredesign';
 import DesignDishwasher from './components/design-collections/design-dishwasher';
-import { DarkModeProvider, useDarkMode } from './contexts/DarkModeContext';
+import { DarkModeProvider } from './contexts/DarkModeContext';
 import { useAboutNavbarMode } from './hooks/useAboutNavbarMode';
 import { IconSprite } from './components/page-components/IconSprite';
 import { MOVED_SECTIONS, isSectionId, scrollToSection } from './utils/sectionScroll';
@@ -40,13 +40,13 @@ import { projects } from './data/projects';
 const CASE_STUDY_SLUGS = ['three-trios', 'lightemall', 'minesweeper', 'pipe-fantasy', 'coopalytics', 'scout-djoda'];
 
 const AppContent: React.FC = () => {
-  const { darkMode } = useDarkMode();
   const location = useLocation();
   const navigate = useNavigate();
   const aboutNavbarMode = useAboutNavbarMode();
   
-  // Use custom navbar mode for about page, otherwise use global dark mode
-  const navbarDarkMode = location.pathname === '/about' ? aboutNavbarMode : darkMode;
+  // The nav bar samples the colour beneath it. The About backdrop is an
+  // image, so that page says instead whether the part under the bar is dark.
+  const navImageDark = location.pathname === '/about' ? aboutNavbarMode : undefined;
 
   // Reset scroll position to the top before the new route paints so the
   // page never appears at the previous route's scroll position first. A hash
@@ -76,7 +76,7 @@ const AppContent: React.FC = () => {
   return (
     <div className="App">
       <IconSprite />
-      <Navbar darkMode={navbarDarkMode} />
+      <Navbar imageDark={navImageDark} />
       <Routes>
         <Route path="/" element={<Landing />} />
         <Route path="/design" element={<Design />} />

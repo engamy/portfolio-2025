@@ -1,5 +1,5 @@
-/* Three Trios case study. Same structure as the Mentor Matcher and Marshalls
-   pages: a grain gradient hero with the Quick Summary, then cream content.
+/* Three Trios case study. The layout comes from the shared CaseStudy
+   component; this file holds the game diagrams and a few page details.
    Diagram colours are the game's own (TTPanel.java): red and blue cards,
    yellow open cells, grey holes. */
 
@@ -7,274 +7,75 @@
   --tt-ink: #1b1b2b;
   --tt-line: rgba(27, 27, 43, 0.16);
   --tt-red: #faa0a0;
-  --tt-red-deep: #c8463f;
   --tt-blue: #a7d1f8;
   --tt-blue-deep: #2f6fb8;
   --tt-open: #d2d86f;
   --tt-hole: #aeacac;
+  --tt-paper: #faf8f3;
 }
 
-/* ---------- Hero ---------- */
+/* ---------- Hero and page details ---------- */
 
-/* Red against blue, the two players: a deep red wash on the left and a deep
-   blue one on the right over near-black, darkest bottom left so the title
-   holds its contrast, with a fractal noise layer for grain. */
-.tt-hero {
-  position: relative;
-  display: flex;
-  /* .design-section-header makes every hero a full-height, centred column;
-     this one sizes to its content. */
-  flex-direction: row;
-  align-items: flex-end;
-  justify-content: flex-start;
-  height: auto;
-  min-height: 0;
-  overflow: hidden;
-  padding: 0 !important;
-  box-sizing: border-box;
-  background-color: #141420;
-  background-image:
-    radial-gradient(70% 90% at 0% 100%, rgba(10, 10, 18, 0.95) 0%, rgba(10, 10, 18, 0) 70%),
-    radial-gradient(60% 90% at 100% 10%, rgba(47, 111, 184, 0.7) 0%, rgba(47, 111, 184, 0) 70%),
-    radial-gradient(55% 85% at 10% 0%, rgba(200, 70, 63, 0.65) 0%, rgba(200, 70, 63, 0) 70%),
-    radial-gradient(50% 70% at 80% 100%, rgba(47, 111, 184, 0.4) 0%, rgba(47, 111, 184, 0) 70%),
-    radial-gradient(140% 160% at 45% 40%, #2a2236 0%, #121220 100%);
-}
+/* The hero media is a looping video, so no zoom cursor. */
+.tt-casestudy .cs-hero-media { cursor: auto; }
+.tt-casestudy .cs-hero-media video { border-radius: var(--radius); }
 
-.tt-hero::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  opacity: 0.4;
-  mix-blend-mode: overlay;
-  pointer-events: none;
-  z-index: 1;
-}
-
-.tt-hero-overlay {
-  position: relative;
-  z-index: 2;
-  width: 100%;
-  display: flex;
-  /* Top padding clears the fixed navbar. */
-  padding: 8.5rem 10vw 4.5vw 10vw;
-  box-sizing: border-box;
-}
-
-.tt-hero-text {
-  display: flex;
-  flex-direction: row;
-  align-items: flex-end;
-  gap: 3.5vw;
-  max-width: 86vw;
-}
-
-.tt-hero-main {
-  flex: 1 1 44%;
-  min-width: 0;
-}
-
-.tt-hero-aside {
-  flex: 1 1 56%;
-  min-width: 0;
-}
-
-.tt-title {
-  font-size: 3.6vw !important;
-  line-height: 1.05 !important;
-  margin: 0 !important;
-  color: var(--cream) !important;
-  font-style: italic;
-}
-
-.tt-snapshot-title {
-  margin: 0 0 1.2vw 0;
-  color: var(--cream);
-  font-size: 1.6vw;
-  font-style: italic;
-}
-
-.tt-cards {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 1.2vw;
-}
-
-.tt-sum-card {
-  border: 1px solid var(--cream);
-  border-radius: 12px;
-  padding: 1.3vw 1.4vw;
-  background-color: rgba(16, 16, 16, 0.4);
-}
-
-.tt-sum-card--wide {
-  grid-column: 1 / -1;
-}
-
-.tt-sum-card h3 {
-  display: flex;
-  align-items: center;
-  gap: 0.5em;
-  margin: 0 0 0.5vw 0;
-  color: var(--cream);
-  font-size: 1.15vw;
-  font-style: italic;
-}
-
-.tt-sum-card p {
-  margin: 0;
-  color: var(--cream);
-  font-size: 0.95vw;
-  line-height: 1.45;
-}
-
-.tt-card-icon {
-  flex: 0 0 auto;
-  width: 1.05em;
-  height: 1.05em;
-}
-
-.tt-hero-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem 1.4rem;
+.tt-meta-links {
   margin: 0;
   padding: 0;
   list-style: none;
-  font-size: 0.95vw;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25em;
 }
 
-.tt-hero-links a {
-  color: var(--cream);
+.tt-meta-links a {
+  color: inherit;
   text-underline-offset: 3px;
 }
 
-/* ---------- Content ---------- */
-
-.tt-content {
-  display: flex;
-  flex-direction: column;
-  gap: 6vw;
-  padding: 5vw 10vw 7vw;
-  background-color: var(--cream);
-  color: var(--ink);
-  font-family: var(--font-display);
-  line-height: 1.4;
-}
-
-.tt-section {
-  display: flow-root;
-}
-
-.tt-content h2 {
-  margin: 0 0 1.5vw 0;
-  color: var(--tt-ink);
-  font-size: 2.8vw;
-  font-style: italic;
-}
-
-.tt-content h3 {
-  margin: 0 0 0.8vw 0;
-  color: var(--tt-ink);
-  font-size: 1.6vw;
-  font-style: italic;
-}
-
-.tt-content h4 {
-  margin: 0 0 0.4rem;
-  color: var(--tt-ink);
-  font-size: 1.15vw;
-  font-style: italic;
-}
-
-.tt-prose p,
-.tt-strat p,
-.tt-term p {
-  margin: 0 0 1.2vw 0;
-  font-size: var(--text-body);
-  line-height: 1.55;
-  color: var(--ink);
-}
-
-.tt-prose p:last-child,
-.tt-term p:last-child {
-  margin-bottom: 0;
-}
-
-.tt-prose--columns {
-  column-count: 2;
-  column-gap: 4vw;
-}
-
-.tt-content code {
-  padding: 0.05em 0.3em;
+.tt-casestudy .cs-split-text code,
+.tt-casestudy .cs-terms code {
+  font-size: 0.92em;
+  padding: 0.05em 0.35em;
   border-radius: 4px;
-  background-color: rgba(27, 27, 43, 0.07);
-  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
-  font-size: 0.88em;
+  background: rgba(16, 16, 16, 0.07);
 }
 
-.tt-after {
-  margin-top: 2.5vw;
-}
+.tt-casestudy .cs-figure video { border: 1px solid rgba(16, 16, 16, 0.1); }
+.tt-casestudy .cs-hero-media video { border: 0; }
 
-.tt-split {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 4vw;
-  align-items: center;
-}
-
-.tt-split--top {
-  align-items: start;
-}
-
-.tt-pair {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 3vw;
-  align-items: start;
-}
-
-.tt-figure {
-  margin: 0;
-  cursor: zoom-in;
-}
-
-.tt-figure--video {
-  cursor: default;
-}
-
-/* The demo's caption sits under the video. */
-.tt-figure--video figcaption {
-  margin: 0.8vw 0 0;
-}
-
-.tt-figure figcaption {
-  margin: 0 0 0.8vw;
-  font-family: var(--font-body);
-  font-size: var(--text-meta);
-  text-align: center;
-  color: var(--ink);
-  opacity: 0.75;
-}
-
-.tt-figure img,
-.tt-figure video {
-  display: block;
-  width: 100%;
-  height: auto;
-  border: 1px solid var(--tt-line);
-  border-radius: 12px;
-}
+.tt-casestudy .cs-col p.tt-after { margin-top: 2vw; }
 
 .tt-diagram-note {
   margin: 0.8vw 0 0;
   font-family: var(--font-body);
   font-size: var(--text-meta);
+  font-style: italic;
+  line-height: 1.5;
+  color: #6f6d69;
+}
+
+.tt-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+  margin: 2.4vw 0 0 !important;
+  padding: 0 !important;
+  list-style: none;
+  font-family: var(--font-body);
+  --fg: var(--ink);
+  --bg: var(--cream);
+  --focus: var(--ink);
+}
+
+.tt-links .btn,
+.tt-links .btn:visited {
   color: var(--ink);
-  opacity: 0.65;
+}
+
+.tt-links .btn:hover {
+  color: var(--cream);
 }
 
 /* ---------- Mini cards (battle and corner diagrams) ---------- */
@@ -309,13 +110,12 @@
   margin: 12%;
   border-radius: 50%;
   background-color: #151515;
-  color: #ffffff;
+  color: var(--cream);
 }
 
 /* ---------- Battle ---------- */
 
-.tt-battle {
-  display: grid;
+.tt-casestudy .tt-battle {
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 2.5vw;
 }
@@ -326,11 +126,14 @@
   margin-bottom: 1vw;
 }
 
+.tt-casestudy .tt-battle-step h4 { margin-top: 0; }
+
 .tt-battle-step p {
   margin: 0;
+  font-family: var(--font-body);
   font-size: var(--text-meta);
   line-height: 1.5;
-  color: var(--ink);
+  color: rgba(16, 16, 16, 0.82);
 }
 
 /* ---------- Architecture diagram ---------- */
@@ -343,7 +146,7 @@
   padding: 1.8vw;
   border: 1px solid var(--tt-line);
   border-radius: 12px;
-  background-color: rgba(255, 255, 255, 0.45);
+  background-color: rgba(250, 248, 243, 0.6);
 }
 
 .tt-arch-row {
@@ -425,13 +228,15 @@
   padding: 0.8vw 1vw;
   border: 1.5px solid var(--tt-ink);
   border-radius: 10px;
-  background-color: #ffffff;
+  background-color: var(--tt-paper);
   text-align: center;
 }
 
 .tt-node strong {
+  font-family: var(--font-display);
   font-size: 1vw;
   color: var(--tt-ink);
+  overflow-wrap: anywhere;
 }
 
 .tt-node span {
@@ -456,17 +261,22 @@
 
 /* ---------- Strategies ---------- */
 
-.tt-strats {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 4vw;
+.tt-casestudy .tt-strats { gap: 4vw; }
+
+.tt-casestudy .tt-strat h3.cs-subhead { margin-top: 0; }
+
+.tt-strat > p:not(.tt-diagram-note) {
+  margin: 0 0 1.4vw;
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  line-height: 1.8;
+  color: rgba(16, 16, 16, 0.82);
 }
 
 .tt-board {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   width: min(100%, 15rem);
-  margin-top: 0.5vw;
   border: 1px solid #151515;
 }
 
@@ -520,7 +330,7 @@
   padding: 2vw;
   border: 1px solid var(--tt-line);
   border-radius: 12px;
-  background-color: rgba(255, 255, 255, 0.45);
+  background-color: rgba(250, 248, 243, 0.6);
 }
 
 .tt-adapter-col {
@@ -529,7 +339,8 @@
   gap: 0.8vw;
 }
 
-.tt-adapter-col h4 {
+.tt-casestudy .tt-adapter-col h4 {
+  margin: 0;
   text-align: center;
 }
 
@@ -562,90 +373,22 @@
   padding: 0.15rem 0.55rem;
   border: 1px solid var(--tt-line);
   border-radius: 999px;
-  background-color: #ffffff;
+  background-color: var(--tt-paper);
   font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
   font-size: 0.75rem;
-}
-
-.tt-terms {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 2vw 4vw;
-}
-
-/* ---------- Links ---------- */
-
-.tt-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.9rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  font-family: var(--font-body);
-  --fg: var(--ink);
-  --bg: var(--cream);
-  --focus: var(--ink);
-}
-
-.tt-links .btn,
-.tt-links .btn:visited {
-  color: var(--ink);
-}
-
-.tt-links .btn:hover {
-  color: var(--cream);
 }
 
 /* ---------- Tablet ---------- */
 
 @media (min-width: 769px) and (max-width: 1152px) {
-  .tt-hero-overlay {
-    padding: 16vh 8vw 8vw 8vw;
-  }
-
-  .tt-hero-text {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 4vw;
-    max-width: 100%;
-  }
-
-  .tt-title {
-    font-size: 5.4vw !important;
-  }
-
-  .tt-snapshot-title {
-    font-size: 2.6vw;
-    margin-bottom: 2vw;
-  }
-
-  .tt-cards {
-    gap: 2vw;
-  }
-
-  .tt-sum-card {
-    padding: 2.4vw 2.6vw;
-  }
-
-  .tt-sum-card h3 {
-    font-size: 2vw;
-    margin-bottom: 1vw;
-  }
-
-  .tt-sum-card p,
-  .tt-hero-links {
-    font-size: 1.65vw;
-  }
-
-  .tt-content h2 { font-size: 4vw; }
-  .tt-content h3 { font-size: 2.6vw; }
-  .tt-content h4 { font-size: 1.9vw; }
   .tt-node strong { font-size: 1.6vw; }
   .tt-card { font-size: 1.7vw; }
   .tt-bcell { font-size: 2.2vw; }
   .tt-bcell--card .tt-card { font-size: 1.4vw; }
+}
 
+/* The adapter diagram stacks once the frame is too narrow for five columns. */
+@media (max-width: 1152px) {
   .tt-adapter {
     grid-template-columns: 1fr;
     gap: 1.5rem;
@@ -672,151 +415,50 @@
 /* ---------- Mobile ---------- */
 
 @media (max-width: 768px) {
-  .tt-hero-overlay {
-    padding: 18vh 5vw 12vw 5vw;
-  }
+  .tt-meta-links { gap: 1.5vw; }
 
-  .tt-hero-text {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 6vw;
-    max-width: 100%;
-  }
+  .tt-casestudy .cs-col p.tt-after { margin-top: 5vw; }
 
-  .tt-title {
-    font-size: 9vw !important;
-    line-height: 1.1 !important;
-  }
+  .tt-diagram-note { margin-top: 2vw; }
 
-  .tt-snapshot-title {
-    font-size: 6vw;
-    margin-bottom: 4vw;
-  }
+  .tt-links { margin-top: 6vw !important; }
 
-  .tt-cards {
-    grid-template-columns: 1fr;
-    gap: 4vw;
-  }
+  .tt-casestudy .tt-battle,
+  .tt-casestudy .tt-strats { gap: 8vw; }
 
-  .tt-sum-card {
-    padding: 5vw;
-  }
+  .tt-casestudy .tt-battle { grid-template-columns: 1fr; }
 
-  .tt-sum-card h3 {
-    font-size: 4.6vw;
-    margin-bottom: 2vw;
-  }
+  .tt-battle-row { max-width: 22rem; }
 
-  .tt-sum-card p,
-  .tt-hero-links {
-    font-size: 3.8vw;
-  }
-
-  .tt-content {
-    padding: 8vw 5vw 14vw;
-    gap: 12vw;
-  }
-
-  .tt-content h2 { font-size: 7vw; margin-bottom: 4vw; }
-  .tt-content h3 { font-size: 5.5vw; margin-bottom: 3vw; }
-  .tt-content h4 { font-size: 4.6vw; }
-
-  .tt-prose p,
-  .tt-strat p,
-  .tt-term p {
-    margin-bottom: 4vw;
-  }
-
-  .tt-prose--columns {
-    column-count: 1;
-  }
-
-  .tt-after {
-    margin-top: 6vw;
-  }
-
-  .tt-split,
-  .tt-pair,
-  .tt-strats,
-  .tt-terms,
-  .tt-battle {
-    grid-template-columns: 1fr;
-    gap: 8vw;
-  }
-
-  .tt-figure figcaption {
-    margin-bottom: 2vw;
-  }
-
-  .tt-figure--video figcaption {
-    margin: 2vw 0 0;
-  }
-
-  .tt-diagram-note {
-    margin-top: 2vw;
-  }
+  .tt-strat > p:not(.tt-diagram-note) { margin-bottom: 4vw; }
 
   .tt-card { font-size: 4.2vw; }
   .tt-bcell { font-size: 5vw; }
   .tt-bcell--card .tt-card { font-size: 3.4vw; }
 
-  .tt-battle-row {
-    margin-bottom: 3vw;
-  }
+  .tt-battle-row { margin-bottom: 3vw; }
 
   .tt-arch,
   .tt-adapter {
     padding: 4vw;
   }
 
-  .tt-arch {
-    gap: 2vw;
-  }
+  .tt-arch { gap: 2vw; }
 
   .tt-arch-row,
   .tt-arch-side {
     gap: 2vw;
   }
 
-  .tt-arch-conn {
-    height: 3rem;
-  }
+  .tt-arch-conn { height: 3rem; }
 
-  .tt-node {
-    padding: 3vw;
-  }
+  .tt-node { padding: 3vw; }
 
-  .tt-node strong {
-    font-size: 3.8vw;
-  }
+  .tt-node strong { font-size: 3.8vw; }
 
-  .tt-adapter {
-    grid-template-columns: 1fr;
-    gap: 1.2rem;
-  }
+  .tt-adapter { gap: 1.2rem; }
 
-  .tt-adapter-col {
-    gap: 2.5vw;
-  }
+  .tt-adapter-col { gap: 2.5vw; }
 
-  .tt-adapter-arrow {
-    width: 2px;
-    height: 1.6rem;
-    margin: 0 auto;
-  }
-
-  .tt-adapter-arrow::after {
-    right: auto;
-    top: auto;
-    left: -5px;
-    bottom: -1px;
-    border-left: 6px solid transparent;
-    border-right: 6px solid transparent;
-    border-top: 8px solid var(--tt-ink);
-    border-bottom: 0;
-  }
-
-  .tt-corner {
-    gap: 4vw;
-  }
+  .tt-corner { gap: 4vw; }
 }

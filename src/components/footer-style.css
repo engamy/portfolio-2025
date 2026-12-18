@@ -67,6 +67,8 @@
 
 .foot-contact { text-align: right; }
 .foot-contact .social { justify-content: flex-end; }
+/* Cream behind the icon cut-outs, as in the nav (see IconSprite). */
+.foot-contact .social { --icon-fill: var(--cream); }
 
 .foot-right {
   display: flex;

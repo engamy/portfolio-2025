@@ -1,307 +1,47 @@
-/* Kahsay case study. Structure follows the Via and Marshalls case studies;
-   colors come from the Kahsay brand guidelines (August 2026). */
+/* Kahsay case study, on the shared CaseStudy layout. Colors come from the
+   Kahsay brand guidelines (August 2026). The rules here cover the pieces the
+   shared layout doesn't have: the logo exploration grid, the live palette
+   mockups, the rebuilt guidelines, the voice cards and the device frames. */
 
 .ks-casestudy {
   --ks-pine: #0F5C46;
   --ks-spruce: #0A4133;
-  --ks-jade: #1A7A5E;
-  --ks-eucalyptus: #E2ECE7;
   --ks-copper: #A85C2E;
-  --ks-wheat: #D9C08A;
-  --ks-oat: #EFE3D0;
   --ks-ink: #1F2420;
   --ks-ink-soft: #3F4741;
   --ks-muted: #6F7872;
   --ks-ivory: #FAF6EF;
-  --ks-line: rgba(15, 92, 70, 0.35);
 }
 
-/* ---------- Hero ---------- */
-
-/* Title and Quick Summary on a mesh-style gradient built from the Kahsay
-   palette: wide, overlapping washes of jade, copper and wheat over spruce,
-   with the bottom left kept deep green so the title holds its contrast. The
-   fractal noise layer gives it grain so it reads as a surface. The hero is
-   only as tall as its content. */
-.ks-hero {
-  position: relative;
-  display: flex;
-  /* .design-section-header makes every hero a full-height, centred column
-     (a column on mobile); this one sizes to its content. */
-  flex-direction: row;
-  align-items: flex-end;
-  height: auto;
-  min-height: 0;
-  /* Override .design-section-header's padding so the hero is full width. */
-  padding: 0 !important;
-  box-sizing: border-box;
-  overflow: hidden;
-  background-color: var(--ks-spruce);
-  background-image:
-    /* Deep spruce anchoring the title, bottom left */
-    radial-gradient(70% 90% at 0% 100%, rgba(10, 65, 51, 0.95) 0%, rgba(10, 65, 51, 0) 70%),
-    /* Burnt copper warming the top right */
-    radial-gradient(60% 85% at 100% 0%, rgba(168, 92, 46, 0.7) 0%, rgba(168, 92, 46, 0) 70%),
-    /* Wheat glow low on the right, behind the cards */
-    radial-gradient(45% 70% at 88% 100%, rgba(217, 192, 138, 0.45) 0%, rgba(217, 192, 138, 0) 70%),
-    /* Jade lifting the top left */
-    radial-gradient(55% 80% at 25% 0%, rgba(26, 122, 94, 0.85) 0%, rgba(26, 122, 94, 0) 70%),
-    /* Pine through the middle */
-    radial-gradient(60% 90% at 55% 55%, rgba(15, 92, 70, 0.9) 0%, rgba(15, 92, 70, 0) 75%),
-    /* Full-coverage base so no gap between the washes falls to black */
-    radial-gradient(140% 160% at 45% 40%, var(--ks-pine) 0%, var(--ks-spruce) 100%);
-}
-
-.ks-hero::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  opacity: 0.4;
-  mix-blend-mode: overlay;
-  pointer-events: none;
-  z-index: 1;
-}
-
-.ks-hero-overlay {
-  position: relative;
-  z-index: 2;
-  width: 100%;
-  display: flex;
-  /* Top padding clears the fixed navbar. */
-  padding: 8.5rem 10vw 4.5vw 10vw;
-  box-sizing: border-box;
-}
-
-.ks-hero-text {
-  display: flex;
-  flex-direction: row;
-  align-items: flex-end;
-  gap: 3.5vw;
-  max-width: 86vw;
-}
-
-.ks-hero-main {
-  display: flex;
-  flex-direction: column;
-  gap: 1.5vw;
-  flex: 1 1 40%;
-  min-width: 0;
-}
-
-.ks-hero-aside {
-  flex: 1 1 60%;
-  min-width: 0;
-}
-
-.ks-title {
-  font-size: 4vw !important;
-  line-height: 1.05 !important;
-  margin: 0 !important;
-  color: var(--ks-ivory) !important;
-  font-style: italic;
-}
-
-.ks-snapshot-title {
-  margin: 0 0 1.2vw 0;
-  color: var(--ks-ivory);
-  font-size: 1.6vw;
-  font-style: italic;
-}
-
-/* ---------- Quick Summary cards ---------- */
-
-.ks-cards {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 1.2vw;
-}
-
-.ks-card {
-  border: 1px solid var(--ks-ivory);
-  border-radius: 12px;
-  padding: 1.2vw 1.4vw;
-  background-color: rgba(10, 65, 51, 0.45);
-}
-
-.ks-card h3 {
-  display: flex;
-  align-items: center;
-  gap: 0.5em;
-  margin: 0 0 0.5vw 0;
-  font-size: 1.15vw;
-  font-style: italic;
-  color: var(--ks-ivory);
-}
-
-.ks-card p {
-  margin: 0;
-  font-size: 0.95vw;
-  line-height: 1.45;
-  color: var(--ks-ivory);
-}
-
-.ks-card a,
-.ks-card a:visited {
-  color: var(--ks-ivory);
+.ks-casestudy .cs-meta a,
+.ks-casestudy .cs-meta a:visited {
+  color: inherit;
   text-underline-offset: 0.2em;
 }
 
-/* Sized in em so it tracks the heading. Overrides the global .ic, which
-   fills its container. */
-.ks-card-icon {
-  flex: 0 0 auto;
-  width: 1.05em;
-  height: 1.05em;
+/* Boards with three columns of live type and color get more room than the
+   default frame. Their subheads (a Col) line up with them. */
+.ks-casestudy .ks-wide {
+  width: 84vw;
 }
 
-/* ---------- Content ---------- */
-
-.ks-content {
-  display: flex;
-  flex-direction: column;
-  gap: 6vw;
-  padding: 5vw 10vw;
-  background-color: var(--cream);
-  color: var(--ks-ink);
-  font-family: var(--font-display);
-  line-height: 1.4;
+.ks-casestudy .cs-col.ks-wide + .cs-frame {
+  margin-top: 1.6vw;
 }
 
-.ks-section {
-  display: flow-root;
-}
-
-.ks-content h2 {
-  font-size: 2.8vw;
-  font-style: italic;
-  margin: 0 0 1.5vw 0;
-  color: var(--ks-pine);
-}
-
-.ks-subsection {
-  margin-top: 4vw;
-}
-
-.ks-prose p {
-  font-size: var(--text-body);
-  line-height: 1.55;
-  margin: 0 0 1.2vw 0;
-  color: var(--ks-ink);
-}
-
-.ks-prose p:last-child {
-  margin-bottom: 0;
-}
-
-.ks-prose--columns {
-  column-count: 2;
-  column-gap: 4vw;
-}
-
-.ks-prose--narrow {
-  max-width: 62%;
-}
-
-.ks-after-figure {
-  margin-top: 3vw;
-}
-
-/* Heading on the left, its paragraph on the right. */
-.ks-inline-head {
-  display: grid;
-  grid-template-columns: 1fr 2fr;
-  gap: 3vw;
-  align-items: baseline;
-}
-
-.ks-inline-head h2 {
-  margin: 0;
-}
-
-/* Prose beside a figure; the figure takes the right column unless
-   --figure-left is set. */
-.ks-split {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 4vw;
-  align-items: center;
-  margin-top: 3vw;
-}
-
-.ks-split--figure-left > .ks-figure {
-  order: -1;
-}
-
-/* Text gets the wider column; the figure stays modest on desktop. */
-.ks-split--small-figure {
-  grid-template-columns: 3fr 2fr;
-}
-
-
-/* ---------- Figures and grids ---------- */
-
-.ks-figure {
-  margin: 0;
-  cursor: pointer;
-  transition: transform 0.25s ease;
-}
-
-.ks-figure:hover {
-  transform: scale(1.01);
-}
-
-.ks-figure img {
-  display: block;
-  width: 100%;
-  height: auto;
-  border-radius: 10px;
-  border: 1px solid rgba(31, 36, 32, 0.1);
-}
-
-.ks-figure figcaption,
-.ks-caption {
-  margin: 0.7vw 0 0 0;
-  text-align: center;
-  font-size: var(--text-meta);
-  font-style: italic;
-  color: var(--ks-muted);
-}
-
-.ks-figure--full {
-  margin-top: 2.5vw;
-}
-
-.ks-grid {
-  display: grid;
-  gap: 2vw;
-  align-items: start;
-  margin-top: 2.5vw;
-}
-
-.ks-grid--two {
-  grid-template-columns: repeat(2, 1fr);
-}
-
-.ks-grid--three {
-  grid-template-columns: repeat(3, 1fr);
-}
-
-/* Wordmark tests are wide strips, so four sit two-up. */
-.ks-grid--four {
-  grid-template-columns: repeat(2, 1fr);
-  gap: 2vw 3vw;
+/* Logos that carry their own ivory backdrop drop the frame. */
+.ks-casestudy .ks-figure--bare img {
+  border: none;
 }
 
 /* ---------- Logo exploration ---------- */
 
 /* Sketch page, a 3x3 grid of digital F marks, then the tongue. */
-.ks-logo-explore {
+.ks-casestudy .ks-logo-explore {
   display: grid;
   grid-template-columns: 1.1fr 1fr 0.8fr;
   gap: 2.5vw;
   align-items: start;
-  margin-top: 2.5vw;
 }
 
 .ks-fgrid {
@@ -310,18 +50,13 @@
   gap: 0.6vw;
 }
 
-.ks-fgrid .ks-figure img {
+.ks-casestudy .ks-fgrid .cs-figure img {
   border-radius: 6px;
 }
 
-.ks-fgrid-caption {
+.ks-casestudy .ks-fgrid-caption {
   grid-column: 1 / -1;
-  margin-top: 0.1vw;
-}
-
-/* The tongue logo has its own ivory backdrop; drop the frame. */
-.ks-figure--tongue img {
-  border: none;
+  margin-top: 0.1rem;
 }
 
 .ks-oma {
@@ -331,13 +66,14 @@
   align-items: end;
 }
 
-.ks-figure--wordmark {
-  max-width: 50%;
-  margin: 3vw auto 0 auto;
+/* ---------- Wordmark ---------- */
+
+.ks-casestudy .ks-wordmarks {
+  gap: 2vw 3vw;
 }
 
-.ks-figure--wordmark img {
-  border: none;
+.ks-casestudy .ks-final-wordmark {
+  width: 35vw;
 }
 
 /* ---------- Color review: palette options ---------- */
@@ -346,28 +82,13 @@
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 2.5vw;
-  margin-top: 3vw;
 }
 
-.ks-content .ks-palette-name {
+.ks-casestudy .ks-palette-name {
   margin: 0 0 1rem 0;
   font-size: 1.6rem;
   text-align: center;
   color: var(--ks-ink);
-}
-
-/* Centered titles that introduce a group of options or the final system. */
-.ks-content .ks-center-title {
-  margin: 5vw 0 2.5vw 0;
-  font-size: 1.9rem;
-  font-style: italic;
-  text-align: center;
-  color: var(--ks-pine);
-}
-
-/* A centered title that opens its subsection needs no space above it. */
-.ks-subsection > .ks-center-title:first-child {
-  margin-top: 0;
 }
 
 /* Each palette option as a row of color dots with their hex codes. */
@@ -404,10 +125,6 @@
   letter-spacing: normal;
   font-variant-numeric: tabular-nums;
   color: var(--ks-ink-soft);
-}
-
-.ks-caption--block {
-  margin-top: 1rem;
 }
 
 /* Live app layout mockup under each palette. Each .ks-mock sets its
@@ -581,6 +298,14 @@
 }
 
 /* The colors on the left, the final-system paragraph beside them. */
+.ks-casestudy .ks-guide-prose {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  line-height: 1.8;
+  color: rgba(16, 16, 16, 0.82);
+}
+
 .ks-guide-intro {
   display: grid;
   grid-template-columns: 2.6fr 1fr;
@@ -601,8 +326,9 @@
   gap: 1.8vw;
 }
 
-.ks-content .ks-guide-group-name {
+.ks-casestudy .ks-guide-group-name {
   margin: 0;
+  font-style: normal;
   font-family: var(--ks-onest);
   font-weight: 700;
   font-size: 1.5rem;
@@ -679,8 +405,9 @@
   gap: 2.5rem;
 }
 
-.ks-content .ks-guide-face-name {
+.ks-casestudy .ks-guide-face-name {
   margin: 0;
+  font-style: normal;
   font-size: 2.4rem;
   line-height: 1.05;
   letter-spacing: -0.04em;
@@ -819,11 +546,6 @@
 
 /* ---------- Verbal identity ---------- */
 
-.ks-split--voice {
-  align-items: start;
-  margin-top: 0;
-}
-
 /* The cards sit beside the verbal identity paragraph. */
 .ks-voice-cards {
   display: grid;
@@ -844,8 +566,9 @@
   background: #F1E2D6;
 }
 
-.ks-content .ks-voice-card-title {
+.ks-casestudy .ks-voice-card-title {
   margin: 0 0 0.6rem 0;
+  font-style: normal;
   font-family: var(--ks-onest);
   font-weight: 700;
   font-size: 1.35rem;
@@ -898,7 +621,7 @@
   letter-spacing: normal;
 }
 
-.ks-content .ks-type-name {
+.ks-casestudy .ks-type-name {
   margin: 0;
   font-family: var(--ks-display);
   font-weight: var(--ks-display-weight, 700);
@@ -955,8 +678,13 @@
 /* Device frames. Each frame is a size container, so the bezel, corner radii
    and laptop base are set in cqw and scale with the frame's own width. */
 .ks-device {
+  margin: 0;
   container-type: inline-size;
   --ks-bezel: #1c1f1d;
+}
+
+.ks-device--zoom {
+  cursor: zoom-in;
 }
 
 .ks-device-screen {
@@ -1040,57 +768,22 @@
 
 /* Desktop and mobile recordings side by side. The 3.56 : 1 column ratio makes
    the laptop and phone frames come out the same height. */
-.ks-recordings {
+.ks-casestudy .ks-recordings {
   display: grid;
   grid-template-columns: 3.56fr 1fr;
   gap: 3vw;
   align-items: end;
-  margin-top: 4vw;
 }
 
 /* ---------- Tablet / small laptop ---------- */
 
-@media (min-width: 769px) and (max-width: 1152px) {
-  .ks-hero-overlay {
-    padding: 16vh 8vw 8vw 8vw;
+@media (max-width: 1152px) {
+  .ks-casestudy .ks-wide {
+    width: var(--cs-frame);
   }
 
-  .ks-hero-text {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 4vw;
-    max-width: 100%;
-  }
-
-  .ks-hero-main,
-  .ks-hero-aside {
-    flex: 0 0 auto;
-  }
-
-  .ks-title {
-    font-size: 5.6vw !important;
-  }
-
-  .ks-snapshot-title {
-    font-size: 2.6vw;
-    margin-bottom: 2vw;
-  }
-
-  .ks-cards {
-    gap: 2vw;
-  }
-
-  .ks-card {
-    padding: 2.2vw 2.4vw;
-  }
-
-  .ks-card h3 {
-    font-size: 2vw;
-    margin-bottom: 1vw;
-  }
-
-  .ks-card p {
-    font-size: 1.65vw;
+  .ks-casestudy .ks-final-wordmark {
+    width: 50vw;
   }
 
   .ks-guide-colors {
@@ -1102,53 +795,41 @@
   .ks-guide-intro {
     grid-template-columns: 1fr;
   }
+
+  .ks-palettes,
+  .ks-typefaces {
+    grid-template-columns: 1fr 1fr;
+    gap: 4vw;
+  }
 }
 
 /* ---------- Mobile ---------- */
 
 @media (max-width: 768px) {
-  .ks-hero-overlay {
-    padding: 18vh 5vw 12vw 5vw;
-  }
-
-  .ks-hero-text {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 6vw;
-    max-width: 100%;
-  }
-
-  .ks-hero-main,
-  .ks-hero-aside {
-    flex: 0 0 auto;
-  }
-
-  .ks-title {
-    font-size: 9.5vw !important;
-    line-height: 1.1 !important;
-  }
-
-  .ks-snapshot-title {
-    font-size: 6vw;
-    margin-bottom: 4vw;
-  }
-
-  .ks-cards {
+  .ks-casestudy .ks-logo-explore {
     grid-template-columns: 1fr;
-    gap: 4vw;
+    gap: 6vw;
   }
 
-  .ks-card {
-    padding: 5vw;
+  .ks-fgrid {
+    gap: 2vw;
   }
 
-  .ks-card h3 {
-    font-size: 4.6vw;
-    margin-bottom: 2vw;
+  .ks-casestudy .ks-logo-explore > .ks-figure--bare {
+    max-width: 60%;
+    margin: 0 auto;
   }
 
-  .ks-card p {
-    font-size: 3.8vw;
+  .ks-oma {
+    gap: 3vw;
+  }
+
+  .ks-casestudy .ks-wordmarks {
+    gap: 6vw;
+  }
+
+  .ks-casestudy .ks-final-wordmark {
+    width: 72vw;
   }
 
   .ks-guide-colors {
@@ -1163,6 +844,10 @@
     gap: 0.3rem;
   }
 
+  .ks-guide-intro {
+    gap: 8vw;
+  }
+
   .ks-guide-sample--headline {
     font-size: 1.6rem;
   }
@@ -1171,113 +856,17 @@
     margin-top: 12vw;
   }
 
-  .ks-content .ks-center-title {
-    margin: 12vw 0 6vw 0;
-    font-size: 1.5rem;
-  }
-
-  .ks-content {
-    padding: 8vw 5vw;
-    gap: 12vw;
-  }
-
-  .ks-content h2 {
-    font-size: 7vw;
-    margin-bottom: 4vw;
-  }
-
-  .ks-subsection {
-    margin-top: 9vw;
-  }
-
-  .ks-prose p {
-    margin-bottom: 3vw;
-  }
-
-  .ks-prose--columns {
-    column-count: 1;
-  }
-
-  .ks-prose--narrow {
-    max-width: none;
-  }
-
-  .ks-after-figure {
-    margin-top: 6vw;
-  }
-
-  .ks-inline-head,
-  .ks-split {
-    grid-template-columns: 1fr;
-    gap: 5vw;
-  }
-
-  .ks-split {
-    margin-top: 6vw;
-  }
-
-  /* On mobile the figure follows its text. */
-  .ks-split--figure-left > .ks-figure {
-    order: 0;
-  }
-
-  .ks-figure figcaption,
-  .ks-caption {
-    margin-top: 2vw;
-  }
-
-  .ks-figure--full,
-  .ks-grid {
-    margin-top: 5vw;
-  }
-
-  .ks-grid {
-    gap: 4vw;
-  }
-
-  .ks-grid--two,
-  .ks-grid--three,
-  .ks-grid--four {
-    grid-template-columns: 1fr;
-  }
-
-  .ks-logo-explore {
-    grid-template-columns: 1fr;
-    gap: 6vw;
-    margin-top: 5vw;
-  }
-
-  .ks-fgrid {
-    gap: 2vw;
-  }
-
-  .ks-figure--tongue {
-    max-width: 60%;
-    margin: 0 auto;
-  }
-
-  .ks-oma {
-    gap: 3vw;
-  }
-
-  .ks-figure--wordmark {
-    max-width: 80%;
-    margin-top: 6vw;
-  }
-
   .ks-palettes,
   .ks-typefaces {
     grid-template-columns: 1fr;
-    gap: 7vw;
-    margin-top: 6vw;
+    gap: 9vw;
   }
 
   /* Too narrow for the pair; the phone drops below the laptop. */
-  .ks-recordings {
+  .ks-casestudy .ks-recordings {
     grid-template-columns: 1fr;
     justify-items: center;
     gap: 8vw;
-    margin-top: 8vw;
   }
 
   .ks-recordings > .ks-device--laptop {
@@ -1287,4 +876,16 @@
   .ks-recordings > .ks-device--phone {
     width: 55%;
   }
+}
+
+/* The hero shows the square logo mark, so it sits smaller than the usual
+   full-frame picture. */
+.ks-casestudy .cs-hero-media { width: 24vw; }
+
+@media (max-width: 1152px) {
+  .ks-casestudy .cs-hero-media { width: 36vw; }
+}
+
+@media (max-width: 768px) {
+  .ks-casestudy .cs-hero-media { width: 60vw; }
 }

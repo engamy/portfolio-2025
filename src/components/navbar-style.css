@@ -1,5 +1,7 @@
-/* Header, ported from the landing reference. Colours come from --nav-bg and
-   --nav-fg, which index.css flips via the .nav-light class on <html>. */
+/* Header, ported from the landing reference. useNavBackground sets the
+   colours on <html> from the page beneath the bar: frosted glass tinted with
+   the page colour (--nav-bg), ink or cream text (--nav-fg), and the current
+   page as a solid chip in the text colour. */
 
 /* Top bar */
 .site {
@@ -8,10 +10,9 @@
   z-index: 20;
   background: var(--nav-bg);
   color: var(--nav-fg);
-  border-bottom: 1px solid transparent;
-  transition: background-color 0.2s, color 0.2s;
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
+  backdrop-filter: blur(16px) saturate(160%);
 }
-:root.nav-light .site { border-bottom-color: rgba(16, 16, 16, 0.14); }
 
 .site-inner {
   display: flex;
@@ -19,26 +20,44 @@
   justify-content: space-between;
   gap: 1rem;
   min-height: 2.5rem;
-  padding: 0.2rem var(--pad);
+  padding: 0 var(--pad);
 }
 
-.nav { display: flex; flex-wrap: wrap; gap: 0.25rem 1.5rem; list-style: none; padding: 0; margin: 0; font-size: 0.95rem; }
-.nav a {
-  display: inline-block;
-  text-decoration: none;
-  padding: 0.25rem 0;
-  text-underline-offset: 0.3em;
-  text-decoration-thickness: 1.5px;
+.nav-desktop { display: flex; }
+.nav {
+  display: flex;
+  gap: 0.25rem;
+  list-style: none;
+  padding: 0;
+  /* Pulls the first label back onto the page margin. */
+  margin: 0 0 0 -0.85rem;
+  font-size: 0.95rem;
 }
-/* Underline rather than growing the link, so the bar never shifts. */
-.nav a:hover,
-.nav a[aria-current="page"] { text-decoration: underline; }
+.nav li { display: flex; }
+.nav a {
+  display: flex;
+  align-items: center;
+  padding: 0.3rem 0.85rem;
+  border-radius: 999px;
+  text-decoration: none;
+  transition: background-color 0.2s;
+}
+.nav a:hover { background: color-mix(in srgb, var(--nav-fg) 12%, transparent); }
+/* The current page: a solid chip in the text colour. */
+.nav a[aria-current="page"] {
+  background: var(--nav-fg);
+  color: var(--nav-chip-fg);
+  transition: none;
+}
 .nav a:focus-visible,
 .brand:focus-visible,
 .menu-btn:focus-visible,
 .menu-list a:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
 
 .site-right { display: flex; align-items: center; gap: 1.4rem; }
+/* Fills the cut-outs in the social icons (see IconSprite) so they sit on a
+   light ground rather than showing the bar through them. */
+.site .social { --icon-fill: var(--cream); }
 
 .brand {
   display: none;
@@ -75,11 +94,10 @@
   max-height: calc(100vh - 4.5rem);
   overflow-y: auto;
   padding: 0.5rem var(--pad) 1.6rem;
-  background: var(--nav-bg);
+  background: var(--nav-bg-solid);
   color: var(--nav-fg);
-  border-bottom: 1px solid rgba(240, 237, 230, 0.2);
+  border-bottom: 1px solid color-mix(in srgb, var(--nav-fg) 20%, transparent);
 }
-:root.nav-light .mobile-menu { border-bottom-color: rgba(16, 16, 16, 0.14); }
 
 .menu-list { list-style: none; margin: 0.6rem 0 0; padding: 0; }
 .menu-list a {
@@ -90,7 +108,14 @@
   font-weight: 600;
   text-decoration: none;
 }
-.menu-list a[aria-current="page"] { text-decoration: underline; text-underline-offset: 6px; }
+.menu-list a[aria-current="page"] {
+  margin: 0 -0.75rem;
+  padding: 0.7rem 0.75rem;
+  border-radius: 8px;
+  border-bottom-color: transparent;
+  background: var(--nav-fg);
+  color: var(--nav-chip-fg);
+}
 .mobile-menu .social { margin-top: 1.5rem; }
 
 @media (max-width: 760px) {

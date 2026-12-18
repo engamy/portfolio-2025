@@ -4,9 +4,13 @@ import './navbar-style.css';
 import SectionLink from './page-components/SectionLink';
 import SocialLinks from './page-components/SocialLinks';
 import { SectionId } from '../utils/sectionScroll';
+import { PROJECTS, projectPath } from '../data/landingProjects';
+import useNavBackground from '../hooks/useNavBackground';
 
 interface NavbarProps {
-  darkMode?: boolean;
+  /** For a page whose backdrop is an image: whether the part under the bar
+      is dark. Leave it out to sample the page's colour. */
+  imageDark?: boolean;
 }
 
 /** Landing sections with a nav link. /#featured still scrolls when linked
@@ -15,23 +19,27 @@ const NAV_SECTIONS: { id: SectionId; label: string }[] = [
   { id: 'home', label: 'Home' }
 ];
 
+/** The project listing and every project page, so the Projects tab
+    stays current while reading a case study. */
+const PROJECT_PATHS = new Set(['/projects', ...PROJECTS.map(projectPath)]);
+
+const isCurrent = (to: string, pathname: string) =>
+  to === '/projects' ? PROJECT_PATHS.has(pathname) : pathname === to;
+
 /** Routed pages that sit after the landing sections in the nav. */
 const PAGE_LINKS = [
-  { to: '/projects', label: 'Selected Work' },
+  { to: '/projects', label: 'Projects' },
   { to: '/creative-lab', label: 'Creative Lab' },
   { to: '/about', label: 'About' }
 ];
 
-const Navbar: React.FC<NavbarProps> = ({ darkMode = false }) => {
+const Navbar: React.FC<NavbarProps> = ({ imageDark }) => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const location = useLocation();
 
-  // The reference reads --nav-bg/--nav-fg off the document element so the
-  // safe-area strip above the bar can match it. DarkModeContext decides which
-  // way round it goes: dark nav is the default, light adds the class.
-  useEffect(() => {
-    document.documentElement.classList.toggle('nav-light', !darkMode);
-  }, [darkMode]);
+  // The bar takes the colour of whatever sits beneath it. The colours live
+  // on the document element so the safe-area strip above can match.
+  useNavBackground(imageDark);
 
   const closeMenu = useCallback(() => setIsMenuOpen(false), []);
 
@@ -73,7 +81,11 @@ const Navbar: React.FC<NavbarProps> = ({ darkMode = false }) => {
     <>
       {NAV_SECTIONS.map(({ id, label }) => (
         <li key={id}>
-          <SectionLink id={id} onNavigate={closeMenu}>
+          <SectionLink
+            id={id}
+            onNavigate={closeMenu}
+            current={id === 'home' && location.pathname === '/'}
+          >
             {label}
           </SectionLink>
         </li>
@@ -82,7 +94,7 @@ const Navbar: React.FC<NavbarProps> = ({ darkMode = false }) => {
         <li key={link.to}>
           <Link
             to={link.to}
-            aria-current={location.pathname === link.to ? 'page' : undefined}
+            aria-current={isCurrent(link.to, location.pathname) ? 'page' : undefined}
             onClick={closeMenu}
           >
             {link.label}

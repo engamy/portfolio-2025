@@ -34,8 +34,6 @@
 /* The filters, set apart under a label of their own. */
 .pj-filter {
   margin-top: 2rem;
-  padding-top: 1.25rem;
-  border-top: 1px solid var(--pill-border);
 }
 
 .pj-filter-label {
@@ -49,7 +47,15 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 0.6rem;
+  gap: 0.45rem;
+}
+
+/* A lighter, smaller take on the shared .chip. */
+.pj-chips .chip {
+  padding: 0.35rem 0.9rem;
+  border-width: 1px;
+  font-size: 0.85rem;
+  font-weight: 400;
 }
 
 .pj-count {
@@ -66,9 +72,7 @@
 }
 
 .pj-list > li + li {
-  margin-top: calc(var(--pad) * 1.5);
-  padding-top: calc(var(--pad) * 1.5);
-  border-top: 1px solid var(--pill-border);
+  margin-top: calc(var(--pad) * 3);
 }
 
 .pj-row {
@@ -111,13 +115,9 @@
   line-height: 1.5;
 }
 
-.pj-cta {
-  display: inline-block;
-  margin-top: 1.2rem;
-  font-weight: 600;
-  border-bottom: 1.5px solid currentColor;
-  padding-bottom: 0.15rem;
-}
+/* The pill .btn, filled on row hover by the .fv-host rule in
+   landing-style.css. */
+.pj-cta { margin-top: 1.2rem; }
 
 .pj-row:focus-visible {
   outline: 3px solid var(--focus);

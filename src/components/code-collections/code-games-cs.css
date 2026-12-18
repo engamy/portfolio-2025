@@ -1,0 +1,279 @@
+/* The three course game case studies (Minesweeper, LightEmAll, Pipe
+   Fantasy) on the shared case study layout (CaseStudy.css). This file holds
+   their diagrams, the hero video and the links row. Every rule is scoped
+   under .gm-casestudy, which each page adds next to its own class. */
+
+/* The game recordings are square, so the hero video is narrower than a
+   hero image would be. */
+.gm-casestudy .cs-hero-media {
+  width: 30vw;
+  cursor: auto;
+}
+
+.gm-casestudy .cs-hero-media video { border-radius: var(--radius); }
+
+/* Identifiers in the prose beside a diagram, matching .cs-col code. */
+.gm-casestudy .cs-split-text code {
+  font-size: 0.92em;
+  padding: 0.05em 0.35em;
+  border-radius: 4px;
+  background: rgba(16, 16, 16, 0.07);
+}
+
+/* ---------- Diagram frame ---------- */
+
+.gm-casestudy .gm-diagram {
+  margin: 0;
+  padding: 1.8vw;
+  border: 1px solid rgba(16, 16, 16, 0.14);
+  border-radius: 12px;
+}
+
+.gm-casestudy .gm-diagram h4 {
+  margin: 0 0 0.9vw;
+  font-family: var(--font-display);
+  font-size: var(--text-body);
+  font-style: italic;
+  font-weight: 600;
+  color: var(--cs-accent);
+}
+
+.gm-casestudy .gm-note {
+  margin: 0.9vw 0 0;
+  font-family: var(--font-body);
+  font-size: var(--text-caption);
+  font-style: italic;
+  line-height: 1.5;
+  color: #6f6d69;
+}
+
+/* Shrinks to the board so a square board sits in a square frame. */
+.gm-casestudy .gm-diagram--fit {
+  width: fit-content;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.gm-casestudy .gm-diagram--fit .gm-board { width: 15rem; max-width: 100%; }
+
+/* A diagram beside text floats at the diagram's own width (it is capped at
+   30rem), so the text takes the rest of the frame and the pair fills it,
+   centred, with no empty strip beside the diagram. */
+.gm-casestudy .cs-split-media:has(> .gm-diagram) { width: min(58%, 30rem); }
+
+/* A small fixed-size diagram floats at its own width, so the text beside it
+   gets the rest of the frame and stays in one column. */
+.gm-casestudy .cs-split-media:has(> .gm-diagram--fit) {
+  width: fit-content;
+  max-width: 58%;
+}
+
+.gm-casestudy .gm-diagram--fit h4,
+.gm-casestudy .gm-diagram--fit .gm-note { max-width: 15rem; }
+
+/* Before, an arrow, then after. Headings sit on one row and the boards on
+   the next, so the arrow lines up with the middle of the boards however
+   many lines each heading takes. Each heading and board is centred in its
+   column; the note under the figure stays left aligned. */
+.gm-casestudy .gm-flow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  grid-template-areas:
+    "bh . ah"
+    "b arrow a";
+  column-gap: 2vw;
+  align-items: end;
+  text-align: center;
+}
+.gm-casestudy .gm-flow-before-h { grid-area: bh; }
+.gm-casestudy .gm-flow-after-h { grid-area: ah; }
+.gm-casestudy .gm-flow-before { grid-area: b; }
+.gm-casestudy .gm-flow-after { grid-area: a; }
+.gm-casestudy .gm-flow-before,
+.gm-casestudy .gm-flow-after { align-self: start; }
+.gm-casestudy .gm-flow .gm-board { margin: 0 auto; }
+.gm-casestudy .gm-flow-arrow {
+  grid-area: arrow;
+  align-self: center;
+  width: 3rem;
+  height: auto;
+  color: var(--cs-accent);
+}
+
+.gm-casestudy .gm-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3vw;
+  align-items: start;
+}
+
+.gm-casestudy .gm-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* ---------- Tile boards ---------- */
+
+.gm-casestudy .gm-board {
+  display: grid;
+  width: min(100%, 17rem);
+  border: 1px solid #151515;
+}
+
+.gm-casestudy .gm-tile {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1 / 1;
+  border: 0.5px solid #151515;
+  font-family: var(--font-body);
+  font-size: 1.15vw;
+  font-weight: 700;
+}
+
+/* ---------- Links ---------- */
+
+.gm-casestudy .gm-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+  margin: 2.4vw 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.gm-casestudy .gm-links a {
+  display: inline-flex;
+  padding: 0.6rem 1.3rem;
+  border: 1px solid var(--cs-accent);
+  border-radius: 999px;
+  font-family: var(--font-display);
+  font-size: var(--text-meta);
+  font-weight: 600;
+  color: var(--cs-accent);
+  text-decoration: none;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.gm-casestudy .gm-links a:hover,
+.gm-casestudy .gm-links a:focus-visible {
+  background-color: var(--cs-accent);
+  color: var(--cream);
+}
+
+.gm-casestudy .cs-meta a {
+  color: inherit;
+  text-underline-offset: 3px;
+}
+
+/* ---------- Minesweeper: the game's own tile and number colours ---------- */
+
+.ms-casestudy .ms-tile { background-color: #404040; }
+.ms-casestudy .ms-tile.is-open,
+.ms-casestudy .ms-tile.is-centre { background-color: #8c8c8c; }
+.ms-casestudy .ms-tile.is-clicked { outline: 3px solid #f0ede6; outline-offset: -5px; }
+.ms-casestudy .ms-tile.is-near { background-color: #5a76c2; }
+
+.ms-casestudy .ms-n1 { color: #1530d6; }
+.ms-casestudy .ms-n2 { color: #0e8a2a; }
+.ms-casestudy .ms-n3 { color: #c81e1e; }
+.ms-casestudy .ms-n4 { color: #b5179e; }
+
+/* ---------- LightEmAll: dark tiles, grey wires, yellow when lit ---------- */
+
+.le-casestudy .le-edge { stroke-width: 2; stroke-linecap: round; }
+.le-casestudy .le-edge--tree { stroke: #d6aa14; stroke-width: 5; }
+.le-casestudy .le-edge--skip { stroke: #9a9a9a; stroke-dasharray: 4 4; }
+.le-casestudy .le-weight-bg { fill: var(--cream); }
+
+.le-casestudy .le-weight {
+  font-family: var(--font-body);
+  font-size: 10px;
+  font-weight: 700;
+  fill: #1b1b22;
+}
+
+.le-casestudy .le-node { fill: #3d3d3d; }
+.le-casestudy .le-tile { fill: #404040; stroke: #2a2a2a; stroke-width: 1; }
+.le-casestudy .le-wire { stroke: #c0c0c0; stroke-width: 10; stroke-linecap: butt; }
+.le-casestudy .le-wire--lit { stroke: #ffd400; }
+.le-casestudy .le-hub { fill: #c0c0c0; }
+.le-casestudy .le-hub--lit { fill: #ffd400; }
+.le-casestudy .le-station { fill: #2bd9d9; stroke: #ff8000; stroke-width: 2; }
+
+.le-casestudy .le-rotated {
+  fill: none;
+  stroke: #f0ede6;
+  stroke-width: 3;
+  stroke-dasharray: 6 4;
+}
+
+/* ---------- Pipe Fantasy: grey pipes, green goo ---------- */
+
+.pf-casestudy .pf-empty,
+.pf-casestudy .pf-tile { fill: #fbfaf7; stroke: #d7d7d7; stroke-width: 1; }
+.pf-casestudy .pf-tile--start { fill: #ecebe6; }
+.pf-casestudy .pf-tile--blocked { fill: #f6e3e1; }
+.pf-casestudy .pf-pipe { stroke: #b8b8b8; stroke-width: 20; }
+.pf-casestudy .pf-pipe-hub { fill: #b8b8b8; }
+.pf-casestudy .pf-goo { stroke: #2fbf3f; stroke-width: 8; }
+.pf-casestudy .pf-goo-hub { fill: #2fbf3f; }
+
+.pf-casestudy .pf-label {
+  font-family: var(--font-body);
+  font-size: 10px;
+  fill: #1b1b22;
+}
+
+/* ---------- Tablet ---------- */
+
+@media (max-width: 1152px) {
+  .gm-casestudy .cs-hero-media { width: 50vw; }
+  .gm-casestudy .gm-tile { font-size: 2vw; }
+}
+
+/* ---------- Phones ---------- */
+
+@media (max-width: 768px) {
+  .gm-casestudy .cs-hero-media { width: 80vw; }
+  .gm-casestudy .gm-diagram { padding: 4vw; }
+  .gm-casestudy .gm-diagram h4 { margin-bottom: 3vw; }
+  .gm-casestudy .gm-note { margin-top: 3vw; }
+  .gm-casestudy .gm-pair { grid-template-columns: 1fr; gap: 8vw; }
+  .gm-casestudy .gm-flow {
+    grid-template-columns: 1fr;
+    grid-template-areas: "bh" "b" "arrow" "ah" "a";
+  }
+  .gm-casestudy .gm-flow-arrow {
+    justify-self: center;
+    margin: 5vw 0;
+    transform: rotate(90deg);
+  }
+  .gm-casestudy .gm-tile { font-size: 4.4vw; }
+  .gm-casestudy .gm-links { margin-top: 6vw; }
+}
+
+/* Pipe Fantasy's hero recording is landscape, so it gets more width. */
+.pf-casestudy .cs-hero-media { width: 38vw; }
+.pf-casestudy .pf-label { letter-spacing: 0; }
+
+@media (max-width: 1152px) {
+  .pf-casestudy .cs-hero-media { width: 60vw; }
+}
+
+@media (max-width: 768px) {
+  .pf-casestudy .cs-hero-media { width: 90vw; }
+}
+
+/* Keep the drawn boards near the size of the game window. */
+.gm-casestudy .cs-frame > .gm-diagram { max-width: 54vw; margin: 0 auto; }
+.gm-casestudy .cs-split-media > .gm-diagram { max-width: 30rem; }
+
+@media (max-width: 1152px) {
+  .gm-casestudy .cs-frame > .gm-diagram { max-width: none; }
+}
+
+/* "Minesweeper" is one long word, too wide for a phone at the shared size. */
+@media (max-width: 768px) {
+  .ms-casestudy .cs-hero-title { font-size: 15.5vw; }
+}

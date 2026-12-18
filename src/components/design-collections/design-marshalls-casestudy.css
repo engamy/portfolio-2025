@@ -1,736 +1,519 @@
-/* Marshalls case study. Structure follows the Via case study
-   (design-next-casestudy.css), with Marshalls blue for headings. */
+/* Marshalls case study.
 
-.ms-casestudy {
-  --ms-blue: #0024cc;
-  --ms-blue-line: rgba(0, 36, 204, 0.4);
+   Same layout as the Harbor and Sightline studies: a solid colour hero band
+   with an oversized title, a narrow reading column for prose and a wider
+   frame for images, so text and media sit at different widths. Colours are
+   Marshalls blue and a deep navy from the brand.
+
+   Widths at desktop: the frame is 70vw, the reading column 42vw, both
+   centred. Classes use mx- because ms- belongs to the Minesweeper page. */
+
+.mx-casestudy {
+  --mx-blue: #0024cc;
+  --mx-navy: #00136e;
+  --mx-tint: #dfe5ff;
+  --mx-ivory: #f7f6f2;
+  --mx-ink: #101010;
+  --mx-muted: #7c7a76;
+  --mx-panel: #e7e3d9;
+  --mx-text: rgba(16, 16, 16, 0.82);
+
+  --ticks-color: var(--mx-blue);
+
+  --mx-frame: 70vw;
+  --mx-col: 42vw;
+  background-color: var(--cream);
+}
+
+/* ---------- Reading progress ---------- */
+
+.mx-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  z-index: 30;
+  pointer-events: none;
+}
+
+.mx-progress-fill {
+  height: 100%;
+  background-color: var(--mx-blue);
+  transform: scaleX(0);
+  transform-origin: left center;
+  will-change: transform;
 }
 
 /* ---------- Hero ---------- */
 
-/* Title and Quick Summary on a mesh-style gradient built around Marshalls
-   blue: wide radial washes of navy, cobalt, azure and violet, with the bottom
-   left kept deep so the title holds its contrast. A fractal noise layer adds
-   grain. The hero is only as tall as its content. Matches the Kahsay and
-   Sightline heroes. */
-.ms-hero {
-  position: relative;
-  display: flex;
-  /* .design-section-header makes every hero a full-height, centred column;
-     this one sizes to its content. */
-  flex-direction: row;
-  align-items: flex-end;
-  justify-content: flex-start;
-  height: auto;
-  min-height: 0;
-  overflow: hidden;
-  /* Override .design-section-header's padding so the hero is full width. */
-  padding: 0 !important;
-  box-sizing: border-box;
-  background-color: #00136e;
-  background-image:
-    /* Deep navy anchoring the title, bottom left */
-    radial-gradient(70% 90% at 0% 100%, rgba(0, 12, 70, 0.95) 0%, rgba(0, 12, 70, 0) 70%),
-    /* Violet at the top right */
-    radial-gradient(55% 85% at 100% 0%, rgba(122, 60, 220, 0.6) 0%, rgba(122, 60, 220, 0) 70%),
-    /* Azure low on the right, behind the cards */
-    radial-gradient(50% 75% at 85% 100%, rgba(40, 140, 255, 0.5) 0%, rgba(40, 140, 255, 0) 70%),
-    /* Bright Marshalls blue at the top left */
-    radial-gradient(55% 80% at 25% 0%, rgba(20, 70, 255, 0.8) 0%, rgba(20, 70, 255, 0) 70%),
-    /* Full-coverage base so no gap falls to black */
-    radial-gradient(140% 160% at 45% 40%, #0024cc 0%, #001a94 100%);
-}
-
-.ms-hero::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  opacity: 0.4;
-  mix-blend-mode: overlay;
-  pointer-events: none;
-  z-index: 1;
-}
-
-.ms-hero-overlay {
-  position: relative;
-  z-index: 2;
-  width: 100%;
-  display: flex;
-  /* Top padding clears the fixed navbar. */
-  padding: 8.5rem 10vw 4.5vw 10vw;
-  box-sizing: border-box;
-}
-
-.ms-hero-text {
-  display: flex;
-  flex-direction: row;
-  align-items: flex-end;
-  gap: 3.5vw;
-  max-width: 86vw;
-}
-
-.ms-hero-main {
+.mx-hero {
   display: flex;
   flex-direction: column;
-  gap: 1.5vw;
-  flex: 1 1 44%;
-  min-width: 0;
+  background-color: var(--mx-navy);
+  color: var(--mx-ivory);
+  padding: 7vw 0 0;
 }
 
-.ms-hero-aside {
-  flex: 1 1 56%;
-  min-width: 0;
-}
-
-.ms-title {
-  font-size: 3.6vw !important;
-  line-height: 1.05 !important;
-  margin: 0 !important;
-  color: var(--cream) !important;
-  font-style: italic;
-}
-
-.ms-snapshot-title {
-  margin: 0 0 1.2vw 0;
-  color: var(--cream);
-  font-size: 1.6vw;
-  font-style: italic;
-}
-
-/* ---------- Cards (hero summary, points, takeaways) ---------- */
-
-.ms-cards {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 1.5vw;
-}
-
-.ms-card {
-  border: 1px solid var(--ms-blue-line);
-  border-radius: 12px;
-  padding: 2vw 1.8vw;
+.mx-hero-head {
   display: flex;
   flex-direction: column;
-}
-
-.ms-content .ms-card h3 {
-  font-size: 1.6vw;
-  margin: 0 0 1vw 0;
-  display: flex;
   align-items: center;
-  gap: 0.5em;
+  text-align: center;
+  padding: 0 6vw;
 }
 
-.ms-cards--3 {
-  grid-template-columns: repeat(3, 1fr);
-}
-
-.ms-cards--points {
-  margin-top: 1.5vw;
-}
-
-/* Point cards carry body-size copy, so their headings sit closer to it. */
-.ms-cards--points .ms-card h3 {
+/* The descriptor sits above the name, which is the large type. */
+.mx-hero-sub {
+  order: -1;
+  margin: 0 0 1.4vw;
+  font-family: var(--font-display);
   font-size: 1.35vw;
-  font-style: normal;
-}
-
-.ms-card p {
-  font-size: var(--text-meta);
-  line-height: 1.5;
-  margin: 0;
-  color: var(--ink);
-}
-
-/* A short entry (the timeline) that runs across the full row. */
-.ms-card--wide {
-  grid-column: 1 / -1;
-}
-
-/* Hero variant: light text on a dark scrim over the photo. */
-.ms-cards--hero {
-  gap: 1.2vw;
-}
-
-.ms-cards--hero .ms-card {
-  background-color: rgba(16, 16, 16, 0.55);
-  border-color: var(--cream);
-  padding: 1.3vw 1.4vw;
-  backdrop-filter: blur(2px);
-}
-
-.ms-cards--hero .ms-card h3 {
-  color: var(--cream);
-  font-size: 1.15vw;
   font-style: italic;
-  margin: 0 0 0.5vw 0;
+  opacity: 0.8;
+}
+
+.mx-hero-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 11vw;
+  font-style: italic;
+  font-weight: 700;
+  line-height: 0.92;
+  letter-spacing: -0.035em;
+  color: var(--mx-tint);
+}
+
+/* The proposed header, pulled up so it overlaps the bottom of the title. */
+.mx-hero-media {
+  position: relative;
+  z-index: 1;
+  width: var(--mx-frame);
+  margin: -2.6vw auto 0;
+  cursor: zoom-in;
+}
+
+.mx-hero-media img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius);
+}
+
+.mx-hero-band {
+  width: var(--mx-frame);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2.1fr);
+  gap: 4vw;
+  padding: 3.6vw 0 4vw;
+}
+
+.mx-meta {
+  margin: 0;
   display: flex;
+  flex-direction: column;
+  gap: 1.3vw;
+}
+
+.mx-meta dt {
+  font-family: var(--font-display);
+  font-size: var(--text-small);
+  opacity: 0.65;
+  margin-bottom: 0.2vw;
+}
+
+.mx-meta dd {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: var(--text-meta);
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.mx-hero-outcome {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.mx-outcome {
+  margin: 0 0 1.4vw;
+  font-family: var(--font-display);
+  font-size: 2.1vw;
+  font-style: italic;
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--mx-tint);
+}
+
+.mx-impact {
+  margin: 0 0 2.2vw;
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  line-height: 1.65;
+  opacity: 0.8;
+}
+
+.mx-skip {
+  display: inline-flex;
   align-items: center;
-  gap: 0.5em;
+  gap: 0.6em;
+  padding: 0.85vw 1.6vw;
+  border-radius: 999px;
+  background-color: var(--mx-ivory);
+  color: var(--mx-navy);
+  font-family: var(--font-display);
+  font-size: var(--text-meta);
+  font-weight: 600;
+  text-decoration: none;
+  transition: opacity 0.2s ease;
 }
 
-.ms-cards--hero .ms-card p {
-  color: var(--cream);
-  font-size: 0.95vw;
-  line-height: 1.45;
-}
+.mx-skip:hover { opacity: 0.85; }
 
-/* Sized in em so it tracks the heading. Overrides the global .ic, which
-   fills its container. */
-.ms-card-icon {
-  flex: 0 0 auto;
-  width: 1.05em;
-  height: 1.05em;
-}
-
-.ms-cards--takeaways {
-  margin-top: 2vw;
+.mx-skip:focus-visible {
+  outline: 2px solid var(--mx-ivory);
+  outline-offset: 3px;
 }
 
 /* ---------- Content ---------- */
 
-.ms-content {
-  display: flex;
-  flex-direction: column;
-  gap: 6vw;
-  padding: 5vw 10vw;
+.mx-content {
+  padding: 7vw 0 6vw;
   background-color: var(--cream);
-  color: var(--ink);
+  color: var(--mx-ink);
+}
+
+.mx-section {
+  margin-bottom: 8vw;
+  scroll-margin-top: 4rem;
+}
+
+.mx-section:last-child { margin-bottom: 0; }
+
+.mx-col {
+  width: var(--mx-col);
+  margin: 0 auto;
+}
+
+.mx-content h2 {
+  margin: 0 0 1.8vw;
   font-family: var(--font-display);
-  line-height: 1.4;
-}
-
-.ms-section {
-  display: flow-root;
-}
-
-.ms-content h2 {
-  font-size: 2.8vw;
+  font-size: 2.4vw;
   font-style: italic;
-  margin: 0 0 1.5vw 0;
-  color: var(--ms-blue);
-}
-
-.ms-content h3 {
-  font-size: 1.9vw;
-  font-style: italic;
-  margin: 0 0 1vw 0;
-  color: var(--ms-blue);
-}
-
-.ms-content h4 {
-  font-size: 1.4vw;
-  font-style: italic;
-  margin: 0 0 1vw 0;
-  color: var(--ms-blue);
-}
-
-.ms-subsection {
-  display: flow-root;
-}
-
-.ms-section > .ms-prose + .ms-subsection,
-.ms-subsection + .ms-subsection {
-  margin-top: 3.5vw;
-}
-
-.ms-prose p {
-  font-size: var(--text-body);
-  line-height: 1.55;
-  margin: 0 0 1.2vw 0;
-  color: var(--ink);
-}
-
-.ms-prose p:last-child {
-  margin-bottom: 0;
-}
-
-.ms-prose strong {
   font-weight: 700;
+  line-height: 1.15;
+  color: var(--mx-blue);
 }
 
-.ms-prose--columns {
-  column-count: 2;
-  column-gap: 4vw;
+.mx-content h3.mx-subhead {
+  margin: 3vw 0 1.2vw;
+  font-family: var(--font-display);
+  font-size: 1.6vw;
+  font-style: italic;
+  font-weight: 600;
+  color: var(--mx-blue);
 }
 
-/* ---------- Term list (bold lead-in points) ---------- */
+.mx-split-text h3.mx-subhead { margin-top: 0; }
 
-/* Term on the left, description on the right, one row per point. */
-.ms-terms {
-  margin: 1.5vw 0 0 0;
+.mx-col p,
+.mx-split-text p {
+  margin: 0 0 1.4vw;
+  text-wrap: pretty;
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  line-height: 1.8;
+  color: var(--mx-text);
 }
 
-.ms-terms > div {
+.mx-col p:last-child,
+.mx-split-text p:last-child { margin-bottom: 0; }
+
+.mx-col .mx-note {
+  margin-top: 1.6vw;
+  font-size: var(--text-meta);
+  font-style: italic;
+  color: var(--mx-muted);
+}
+
+/* Term and description pairs: the term on the left, set in the display
+   face, the description beside it. */
+.mx-terms {
+  margin: 1.8vw 0 0;
   display: grid;
-  grid-template-columns: 1fr 2fr;
-  gap: 3vw;
-  padding: 1.2vw 0;
+  gap: 1.2vw;
 }
 
-.ms-terms dt {
+.mx-terms > div {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 2fr);
+  gap: 2vw;
+}
+
+.mx-terms dt {
+  font-family: var(--font-display);
   font-size: var(--text-body);
-  font-weight: 700;
-  line-height: 1.45;
-  color: var(--ink);
-  display: flex;
-  align-items: flex-start;
-  gap: 0.6em;
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--mx-navy);
 }
 
-/* Icon before a point's term, in rows and cards alike. Overrides the
-   global .ic, which fills its container. */
-.ms-point-icon {
-  flex: 0 0 auto;
-  width: 1.2em;
-  height: 1.2em;
-  color: var(--ms-blue);
-}
-
-.ms-terms dt .ms-point-icon {
-  margin-top: 0.15em;
-}
-
-.ms-terms dd {
+.mx-terms dd {
   margin: 0;
+  font-family: var(--font-body);
   font-size: var(--text-body);
-  line-height: 1.55;
-  color: var(--ink);
+  line-height: 1.7;
+  color: var(--mx-text);
 }
 
-/* ---------- Intro + brand marks ---------- */
-
-.ms-split--brands {
-  display: grid;
-  grid-template-columns: 3fr 2fr;
-  gap: 5vw;
-  align-items: center;
-}
-
-.ms-brands {
+/* The two company marks under the overview. */
+.mx-brands {
   display: flex;
-  flex-direction: column;
   align-items: center;
-  gap: 2.5vw;
+  justify-content: center;
+  gap: 5vw;
+  margin-top: 3vw;
 }
 
-.ms-brands img {
+.mx-brands img {
   display: block;
-  width: 70%;
+  width: 9vw;
   height: auto;
 }
 
-/* ---------- Figures and grids ---------- */
+/* Wider frame for boards, layouts and galleries. */
+.mx-frame {
+  width: var(--mx-frame);
+  margin: 3.6vw auto;
+  box-sizing: border-box;
+}
 
-.ms-figure {
+.mx-grid-two {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2vw;
+  align-items: start;
+}
+
+/* ---------- Pull quote ---------- */
+
+.mx-pull {
+  text-wrap: balance;
+  width: var(--mx-frame);
+  margin: 5.5vw auto;
+  padding: 4vw 8vw;
+  box-sizing: border-box;
+  border-radius: var(--radius);
+  background-color: var(--mx-panel);
+  text-align: center;
+  font-family: var(--font-display);
+  font-size: 2.5vw;
+  font-style: italic;
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  color: var(--mx-blue);
+}
+
+/* ---------- Prose beside a figure ---------- */
+
+.mx-split {
+  width: var(--mx-frame);
+  margin: 3.6vw auto 0;
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: 4vw;
+  align-items: start;
+}
+
+/* The text stays in view while the taller figure scrolls past. */
+.mx-split-text {
+  position: sticky;
+  top: 20vh;
+}
+
+/* ---------- Figures ---------- */
+
+.mx-figure {
   margin: 0;
-  cursor: pointer;
-  transition: transform 0.25s ease;
+  cursor: zoom-in;
 }
 
-.ms-figure:hover {
-  transform: scale(1.01);
-}
-
-.ms-figure img {
+.mx-figure img {
   display: block;
   width: 100%;
   height: auto;
   border-radius: 10px;
-  border: 1px solid rgba(16, 16, 16, 0.12);
+  border: 1px solid rgba(16, 16, 16, 0.1);
 }
 
-.ms-figure--full {
-  margin-top: 2vw;
+.mx-figure figcaption,
+.mx-caption {
+  margin: 0.9rem 0 0;
+  text-align: center;
+  font-family: var(--font-body);
+  font-size: var(--text-caption);
+  font-style: italic;
+  color: var(--mx-muted);
 }
 
-.ms-grid {
-  display: grid;
-  gap: 2vw;
-  align-items: start;
-  margin-top: 2vw;
-}
+/* ---------- Sign pairs (store photo beside its design) ---------- */
 
-.ms-grid--two {
-  grid-template-columns: 1fr 1fr;
-}
+.mx-pairs { gap: 3vw; }
 
-/* ---------- Iterations ---------- */
-
-/* Three columns; each iteration spans the parent's three rows through
-   subgrid, so headings, copy and images start at the same height in every
-   column regardless of how long each one's copy runs. */
-.ms-iterations {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  grid-template-rows: auto auto auto;
-  column-gap: 3vw;
-  margin-top: 2.5vw;
-}
-
-.ms-iteration {
-  display: grid;
-  grid-row: span 3;
-  grid-template-rows: subgrid;
-  row-gap: 0;
-}
-
-.ms-iteration h4 {
-  margin-bottom: 1vw;
-}
-
-.ms-iteration .ms-prose {
-  margin-bottom: 1.5vw;
-}
-
-.ms-iteration .ms-prose p {
-  font-size: var(--text-meta);
-}
-
-/* ---------- Heading beside its paragraph ---------- */
-
-.ms-inline-head {
-  display: grid;
-  grid-template-columns: 1fr 2fr;
-  gap: 3vw;
-  align-items: baseline;
-}
-
-.ms-inline-head h3,
-.ms-content .ms-inline-head h4 {
-  margin: 0;
-}
-
-/* ---------- Minor subsections (h4 with icon) ---------- */
-
-.ms-minor {
-  margin-top: 2.5vw;
-}
-
-.ms-minor + .ms-minor {
-  margin-top: 4vw;
-}
-
-.ms-content .ms-minor h4 {
-  display: flex;
-  align-items: center;
-  gap: 0.5em;
-  margin-bottom: 0.8vw;
-}
-
-/* ---------- Embedded gallery components ---------- */
-
-.ms-embed {
-  margin-top: 2.5vw;
-}
-
-/* ---------- Sign pairs (photo + design) ---------- */
-
-.ms-pairs {
-  gap: 3vw;
-}
-
-.ms-pair {
+.mx-pair {
   display: flex;
   justify-content: center;
   gap: 1vw;
 }
 
-/* Grand opening posters: the in-store photo is cropped to the poster's
-   own ratio so the two read as a matched pair. */
-.ms-pair--poster .ms-figure {
+/* Grand opening posters: the store photo is cropped to the poster's own
+   ratio so the two read as a matched pair. */
+.mx-pair--poster .mx-figure {
   flex: 1 1 0;
   min-width: 0;
 }
 
-.ms-pair--poster .ms-figure img {
+.mx-pair--poster .mx-figure img {
   aspect-ratio: 2448 / 3744;
   object-fit: cover;
 }
 
 /* Signage: every image the same height, widths follow each image. */
-.ms-pair--signage .ms-figure img {
-  height: 22vw;
+.mx-pair--signage .mx-figure img {
+  height: 20vw;
   width: auto;
 }
 
-.ms-caption {
-  margin: 0.8vw 0 0 0;
-  text-align: center;
-  font-size: var(--text-meta);
-  font-style: italic;
-  color: rgba(16, 16, 16, 0.7);
-}
+/* ---------- Before and after mockups ---------- */
 
-/* ---------- Before / after mockups ---------- */
-
-.ms-mockup-labels {
+.mx-mockup-labels {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 2vw;
+  font-family: var(--font-display);
   font-size: var(--text-meta);
-  color: rgba(16, 16, 16, 0.7);
+  font-style: italic;
+  color: var(--mx-muted);
 }
 
-.ms-mockup-row {
-  margin-top: 0.8vw;
+.mx-mockup-row {
+  margin-top: 1vw;
   align-items: center;
 }
 
-/* ---------- Tablet / small laptop ---------- */
+/* ---------- Tablet and small laptop ---------- */
 
-/* Below this width the side-by-side hero squeezes the cards too narrow, so
-   the title and summary stack. */
-@media (min-width: 769px) and (max-width: 1152px) {
-  .ms-hero-overlay {
-    padding: 16vh 8vw 8vw 8vw;
+@media (max-width: 1152px) {
+  .mx-casestudy {
+    --mx-frame: 84vw;
+    --mx-col: 64vw;
   }
 
-  .ms-hero-text {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 4vw;
-    max-width: 100%;
-  }
+  .mx-hero-sub { font-size: 2vw; }
+  .mx-outcome { font-size: 2.7vw; }
+  .mx-skip { padding: 1.2vw 2.2vw; }
+  .mx-content h2 { font-size: 3.4vw; }
+  .mx-content h3.mx-subhead { font-size: 2.4vw; }
+  .mx-pull { font-size: 3.2vw; }
 
-  .ms-hero-main,
-  .ms-hero-aside {
-    flex: 0 0 auto;
-  }
+  .mx-split { grid-template-columns: 1fr; }
+  .mx-split-text { position: static; }
 
-  .ms-title {
-    font-size: 5.4vw !important;
-  }
-
-  .ms-snapshot-title {
-    font-size: 2.6vw;
-    margin-bottom: 2vw;
-  }
-
-  .ms-cards--hero {
-    gap: 2vw;
-  }
-
-  .ms-cards--hero .ms-card {
-    padding: 2.4vw 2.6vw;
-  }
-
-  .ms-cards--hero .ms-card h3 {
-    font-size: 2vw;
-    margin-bottom: 1vw;
-  }
-
-  .ms-cards--hero .ms-card p {
-    font-size: 1.65vw;
-  }
+  .mx-brands img { width: 14vw; }
+  .mx-pair--signage .mx-figure img { height: 26vw; }
 }
 
-/* ---------- Mobile ---------- */
+/* ---------- Phones ---------- */
 
 @media (max-width: 768px) {
-  .ms-hero-overlay {
-    padding: 18vh 5vw 12vw 5vw;
+  .mx-casestudy {
+    --mx-frame: 90vw;
+    --mx-col: 90vw;
   }
 
-  .ms-hero-text {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 6vw;
-    max-width: 100%;
-  }
+  .mx-hero { padding-top: 18vw; }
 
-  .ms-hero-main,
-  .ms-hero-aside {
-    flex: 0 0 auto;
-  }
-
-  .ms-title {
-    font-size: 9vw !important;
-    line-height: 1.1 !important;
-  }
-
-  .ms-snapshot-title {
-    font-size: 6vw;
-    margin-bottom: 4vw;
-  }
-
-  .ms-cards {
-    grid-template-columns: 1fr;
-    gap: 4vw;
-  }
-
-  .ms-card {
-    padding: 6vw 5vw;
-  }
-
-  .ms-content .ms-card h3 {
-    font-size: 5vw;
+  .mx-hero-sub {
+    font-size: 4vw;
     margin-bottom: 3vw;
   }
 
-  .ms-card p {
-    font-size: 3.6vw;
+  .mx-hero-title { font-size: 19vw; }
+
+  .mx-hero-media { margin-top: -3vw; }
+
+  .mx-hero-band {
+    grid-template-columns: 1fr;
+    gap: 8vw;
+    padding: 10vw 0;
   }
 
-  .ms-cards--hero .ms-card {
-    padding: 5vw;
+  .mx-meta { gap: 4vw; }
+  .mx-meta dt { margin-bottom: 1vw; }
+
+  .mx-outcome {
+    font-size: 5.6vw;
+    margin-bottom: 4vw;
   }
 
-  .ms-cards--hero .ms-card h3 {
-    font-size: 4.6vw;
-    margin-bottom: 2vw;
-  }
+  .mx-impact { margin-bottom: 6vw; }
+  .mx-skip { padding: 3vw 5.5vw; }
 
-  .ms-cards--hero .ms-card p {
-    font-size: 3.8vw;
-  }
+  .mx-content { padding: 14vw 0 12vw; }
+  .mx-section { margin-bottom: 16vw; }
 
-  .ms-cards--takeaways {
-    margin-top: 5vw;
-  }
-
-  .ms-content {
-    padding: 8vw 5vw;
-    gap: 12vw;
-  }
-
-  .ms-content h2 {
+  .mx-content h2 {
     font-size: 7vw;
-    margin-bottom: 4vw;
+    margin-bottom: 5vw;
   }
 
-  .ms-content h3 {
-    font-size: 5.5vw;
-    margin-bottom: 3vw;
+  .mx-content h3.mx-subhead {
+    font-size: 5.4vw;
+    margin: 8vw 0 4vw;
   }
 
-  .ms-content h4 {
-    font-size: 4.6vw;
-    margin-bottom: 3vw;
-  }
+  .mx-col p,
+  .mx-split-text p { margin-bottom: 4vw; }
 
-  .ms-section > .ms-prose + .ms-subsection,
-  .ms-subsection + .ms-subsection {
-    margin-top: 9vw;
-  }
+  .mx-col .mx-note { margin-top: 4vw; }
 
-  .ms-prose p {
-    margin-bottom: 3vw;
-  }
+  .mx-terms { gap: 5vw; margin-top: 5vw; }
 
-  .ms-prose--columns {
-    column-count: 1;
-  }
-
-  .ms-terms {
-    margin-top: 4vw;
-  }
-
-  .ms-terms > div {
+  .mx-terms > div {
     grid-template-columns: 1fr;
-    gap: 1.5vw;
-    padding: 3.5vw 0;
+    gap: 1vw;
   }
 
-  .ms-split--brands {
+  .mx-brands { gap: 10vw; margin-top: 8vw; }
+  .mx-brands img { width: 28vw; }
+
+  .mx-frame { margin: 8vw auto; }
+
+  .mx-split {
+    gap: 6vw;
+    margin-top: 10vw;
+  }
+
+  .mx-pull {
+    margin: 12vw auto;
+    padding: 9vw 7vw;
+    font-size: 6vw;
+  }
+
+  .mx-grid-two,
+  .mx-pairs {
     grid-template-columns: 1fr;
-    gap: 8vw;
+    gap: 6vw;
   }
 
-  .ms-brands {
-    flex-direction: row;
-    justify-content: center;
-    gap: 8vw;
-  }
+  .mx-pair { gap: 2vw; }
+  .mx-pair--signage .mx-figure img { height: 44vw; }
 
-  .ms-brands img {
-    width: 38%;
-  }
-
-  .ms-grid {
-    gap: 4vw;
-    margin-top: 5vw;
-  }
-
-  .ms-grid--two {
-    grid-template-columns: 1fr;
-  }
-
-  .ms-cards--points .ms-card h3 {
-    font-size: 4.6vw;
-  }
-
-  /* Iterations stack; each drops the subgrid and lays out on its own. */
-  .ms-iterations {
-    grid-template-columns: 1fr;
-    grid-template-rows: none;
-    row-gap: 9vw;
-  }
-
-  .ms-iteration {
-    grid-row: auto;
-    grid-template-rows: none;
-  }
-
-  .ms-iteration h4 {
-    margin-bottom: 3vw;
-  }
-
-  .ms-iteration .ms-prose {
-    margin-bottom: 4vw;
-  }
-
-  .ms-iteration .ms-prose p {
-    font-size: var(--text-body);
-  }
-
-  .ms-figure--full,
-  .ms-embed {
-    margin-top: 5vw;
-  }
-
-  .ms-inline-head {
-    grid-template-columns: 1fr;
-    gap: 3vw;
-  }
-
-  .ms-minor {
-    margin-top: 6vw;
-  }
-
-  .ms-minor + .ms-minor {
-    margin-top: 9vw;
-  }
-
-  .ms-content .ms-minor h4 {
-    margin-bottom: 2vw;
-  }
-
-  .ms-pairs {
-    gap: 7vw;
-  }
-
-  .ms-pair {
-    gap: 3vw;
-  }
-
-  .ms-pair--signage .ms-figure img {
-    height: 52vw;
-  }
-
-  .ms-caption {
-    margin-top: 2vw;
-  }
-
-  /* Before/after rows stay side by side so the comparison still reads. */
-  .ms-mockup-row {
+  .mx-mockup-row {
     grid-template-columns: 1fr 1fr;
-    gap: 3vw;
-    margin-top: 2vw;
-  }
-
-  .ms-mockup-labels {
-    gap: 3vw;
+    gap: 2vw;
   }
 }

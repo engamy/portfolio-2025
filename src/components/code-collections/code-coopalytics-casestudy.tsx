@@ -1,8 +1,7 @@
 import React from 'react';
-import CodeGameLayout, { CODE, GameLinks, GameVideo, SummaryItem, GameLink } from './CodeGameLayout';
-import ImageLightbox from '../page-components/ImageLightbox';
-import { useSingleImageLightbox } from '../../hooks/useLightbox';
-import { getAssetPath } from '../../utils/assetUtils';
+import './code-coopalytics-casestudy.css';
+import { CODE, GameLinks, GameLink } from './CodeGameLayout';
+import CaseStudy, { Chips, Col, Figure, Frame, HeroImage, Section, Split, Terms, Video } from '../page-components/CaseStudy';
 
 const SHOTS = `${CODE}/coopalytics`;
 
@@ -11,19 +10,19 @@ const LINKS: GameLink[] = [
   { label: 'GitHub repo', href: 'https://github.com/kanghosaeyo/Coopalytics' },
 ];
 
-const summary: SummaryItem[] = [
-  { icon: 'i-columns', label: 'Timeline', value: 'Summer 2025, CS 3200 Database Design, team project' },
-  { icon: 'i-code', label: 'Stack', value: 'Python, Streamlit, Flask REST API, MySQL, Docker Compose' },
-  {
-    icon: 'i-person',
-    label: 'My part',
-    value: 'Analytics pages for students, advisors and admins, and the API routes and SQL behind them',
-  },
-  {
-    icon: 'i-target',
-    label: 'Outcome',
-    value: 'A co-op platform with tailored portals for students, advisors, employers and admins',
-  },
+const SECTIONS = [
+  { id: 'overview', label: 'Overview' },
+  { id: 'architecture', label: 'Architecture' },
+  { id: 'data-model', label: 'Data model' },
+  { id: 'analytics', label: 'What I built' },
+  { id: 'skills', label: 'Skills and stack' },
+];
+
+const roles = [
+  { term: 'Students', text: 'Browse and apply to positions, and track their applications.' },
+  { term: 'Advisors', text: 'Follow their advisees’ progress and placement trends.' },
+  { term: 'Employers', text: 'Post positions and review applicants.' },
+  { term: 'Admins', text: 'Moderate postings, manage accounts, and look at diversity and platform metrics.' },
 ];
 
 // ---------- Diagrams ----------
@@ -35,16 +34,16 @@ const TIERS = [
 ];
 
 const Architecture: React.FC = () => (
-  <figure className="cg-diagram coop-arch">
-    <div className="coop-tiers">
+  <figure className="cp-diagram">
+    <div className="cp-tiers">
       {TIERS.map((tier, i) => (
         <React.Fragment key={tier.name}>
           {i > 0 && (
-            <div className="coop-link" aria-hidden="true">
+            <div className="cp-link" aria-hidden="true">
               <span>{i === 1 ? 'HTTP requests' : 'SQL queries'}</span>
             </div>
           )}
-          <div className="coop-tier">
+          <div className="cp-tier">
             <strong>{tier.name}</strong>
             <span>{tier.detail}</span>
             <code>{tier.port}</code>
@@ -52,7 +51,7 @@ const Architecture: React.FC = () => (
         </React.Fragment>
       ))}
     </div>
-    <p className="cg-note">Each tier runs in its own Docker container, started together with Docker Compose.</p>
+    <figcaption>Each tier runs in its own Docker container, started together with Docker Compose.</figcaption>
   </figure>
 );
 
@@ -69,164 +68,184 @@ const RELATIONS: { left: string; table: string; carries: string; right: string }
 ];
 
 const DataModel: React.FC = () => (
-  <figure className="cg-diagram">
+  <figure className="cp-diagram">
     <h4>How the tables connect</h4>
-    <div className="coop-rel-list">
+    <div className="cp-rel-list">
       {RELATIONS.map(r => (
-        <div key={r.table} className="coop-rel">
-          <span className="coop-entity">{r.left}</span>
-          <span className="coop-bridge">
+        <div key={r.table} className="cp-rel">
+          <span className="cp-entity">{r.left}</span>
+          <span className="cp-bridge">
             <code>{r.table}</code>
             <small>{r.carries}</small>
           </span>
-          <span className="coop-entity">{r.right}</span>
+          <span className="cp-entity">{r.right}</span>
         </div>
       ))}
     </div>
-    <p className="cg-note">
+    <figcaption>
       Students, advisors and employers all live in one <code>users</code> table. Employers link to a{' '}
       <code>companyProfiles</code> row, and each user can have a <code>demographics</code> row.
-    </p>
+    </figcaption>
   </figure>
 );
 
 // A query drawn as the tables it reads, in join order, then what it returns.
 const QueryFlow: React.FC<{ route: string; steps: string[]; result: string }> = ({ route, steps, result }) => (
-  <figure className="coop-query-wrap">
-  <figcaption className="coop-query-label">
-    How the <code>{route}</code> query works: the tables it joins, in order, and what it returns
-  </figcaption>
-  <div className="coop-query">
-    {steps.map((s, i) => (
-      <React.Fragment key={s}>
-        {i > 0 && <span className="coop-join" aria-hidden="true">join</span>}
-        <code className="coop-qtable">{s}</code>
-      </React.Fragment>
-    ))}
-    <span className="coop-join coop-join--result" aria-hidden="true">group by</span>
-    <span className="coop-qresult">{result}</span>
-  </div>
+  <figure className="cp-query-wrap">
+    <figcaption>
+      The <code>{route}</code> query: the tables it joins, in order, and what it returns
+    </figcaption>
+    <div className="cp-query">
+      {steps.map((s, i) => (
+        <React.Fragment key={s}>
+          {i > 0 && <span className="cp-join" aria-hidden="true">join</span>}
+          <code className="cp-qtable">{s}</code>
+        </React.Fragment>
+      ))}
+      <span className="cp-join" aria-hidden="true">group by</span>
+      <span className="cp-qresult">{result}</span>
+    </div>
   </figure>
 );
 
 export default function CodeCoopalyticsCasestudy() {
-  const lightbox = useSingleImageLightbox();
-
-  const shot = (file: string, alt: string, caption: string) => (
-    <figure
-      className="cg-figure coop-shot"
-      {...lightbox.trigger(getAssetPath(`${SHOTS}/${file}`), alt, caption)}
-    >
-      <img src={getAssetPath(`${SHOTS}/${file}`)} alt={alt} width={1000} height={548} loading="lazy" decoding="async" />
-      <figcaption>{caption}</figcaption>
-    </figure>
-  );
-
   return (
-    <CodeGameLayout
-      modifier="cg--coopalytics"
-      title="Coopalytics: Building Data-Driven Analytics for a Co-op Platform"
-      summary={summary}
-      links={LINKS}
+    <CaseStudy
+      className="cp-casestudy"
+      theme={{ accent: '#1f3a8a', hero: '#121a33', tint: '#d9e1fb', deep: '#1f3a8a' }}
+      sections={SECTIONS}
+      title="Coopalytics"
+      subtitle="Data-driven analytics for a co-op platform"
+      heroMedia={
+        <HeroImage
+          src={`${SHOTS}/coop-student-analytics.jpg`}
+          alt="Student Analytics page with summary metrics and the wage data table"
+        />
+      }
+      meta={[
+        { label: 'Timeline', value: 'Summer 2025' },
+        { label: 'Course', value: 'CS 3200 Database Design, team project' },
+        {
+          label: 'My part',
+          value: 'Analytics pages for students, advisors and admins, and the API routes and SQL behind them',
+        },
+        { label: 'Stack', value: 'Python, Streamlit, Flask REST API, MySQL, Docker Compose' },
+      ]}
+      outcome="A co-op platform with tailored portals for students, advisors, employers and admins."
+      impact="I owned the analytics: the pages that turn the database into numbers people can act on, and the Flask routes and SQL queries that feed them."
+      skip={{ id: 'analytics', label: 'Skip to what I built' }}
     >
-      <section className="cg-section">
-        <h2>Overview</h2>
-        <div className="cg-split">
-          <div className="cg-prose">
-            <p>
-              Coopalytics is a co-op management platform for Northeastern, built by our team for
-              CS 3200 Database Design. It covers the co-op process from posting a position to
-              applying, reviewing and placing students.
-            </p>
-            <p>
-              The app has a portal for each of four roles. <strong>Students</strong> browse and
-              apply to positions and track their applications. <strong>Advisors</strong> follow
-              their advisees&rsquo; progress and placement trends. <strong>Employers</strong> post
-              positions and review applicants. <strong>Admins</strong> moderate postings, manage
-              accounts and look at diversity and platform metrics.
-            </p>
-            <p>
-              My part was the <strong>analytics</strong>: the pages that turn the database into
-              numbers people can act on, and the Flask routes and SQL queries that feed them.
-            </p>
-          </div>
-          <GameVideo file="coopalytics.mp4" caption="Demo of the four portals" />
-        </div>
-      </section>
-
-      <section className="cg-section">
-        <h2>Architecture</h2>
-        <div className="cg-split">
-          <div className="cg-prose">
-            <p>
-              The app is split into three tiers. The <strong>Streamlit</strong> front end is a set
-              of Python pages, one group per role. It never touches the database directly: every
-              page calls the <strong>Flask</strong> REST API, which runs the SQL against{' '}
-              <strong>MySQL</strong> and returns JSON.
-            </p>
-            <p>
-              The API is organised into one blueprint per area, such as co-op positions,
-              applications, users, company profiles and past co-ops, so each page&rsquo;s data
-              comes from a small set of named routes.
-            </p>
-          </div>
-          <Architecture />
-        </div>
-      </section>
-
-      <section className="cg-section">
-        <h2>Data Model</h2>
-        <div className="cg-split">
-          <div className="cg-prose">
-            <p>
-              The schema has <strong>13 tables</strong>. A handful hold the main things in the
-              system: users, company profiles, co-op positions, applications and skills. The rest
-              are <strong>relationship tables</strong> that join two of those and store facts
-              about the relationship itself.
-            </p>
-            <p>
-              That&rsquo;s where most of the analytics come from. A past co-op, for example, is a
-              row in <code>workedAtPos</code> joining a student to a position, and it holds the
-              dates and the rating the student gave the company afterwards.
-            </p>
-          </div>
-          <DataModel />
-        </div>
-      </section>
-
-      <section className="cg-section">
-        <h2>What I Built</h2>
-
-        <div className="coop-feature">
-          <div className="cg-split">
-            <div className="cg-prose">
-              <h3>Student Analytics: past co-op wages</h3>
+      <Section id="overview">
+        <Split
+          text={
+            <>
+              <h2>Overview</h2>
               <p>
-                Students can compare pay before they apply. I wrote the{' '}
-                <code>/workedatpos/wagedata</code> route, which goes from each company to the
-                employers who work there, the positions they posted and the students who have held
-                them. For every company and position title it returns the lowest, highest and
-                average hourly pay and how many students have worked it, sorted by average pay.
+                Coopalytics is a co-op management platform for Northeastern, built by our team for
+                CS 3200 Database Design. It covers the co-op process from posting a position to
+                applying, reviewing and placing students.
+              </p>
+              <p>The app has a portal for each of four roles.</p>
+              <Terms terms={roles} />
+            </>
+          }
+        >
+          <Video src={`${CODE}/coopalytics.mp4`} label="Demo of the four Coopalytics portals" caption="Demo of the four portals" />
+        </Split>
+      </Section>
+
+      <Section id="architecture">
+        <Split
+          text={
+            <>
+              <h2>Architecture</h2>
+              <p>
+                The app is split into three tiers. The Streamlit front end is a set of Python pages,
+                one group per role. It never touches the database directly: every page calls the
+                Flask REST API, which runs the SQL against MySQL and returns JSON.
               </p>
               <p>
-                The page shows summary numbers (positions, average pay, highest pay, previous
-                co-ops), the full table, and bar charts of the top positions and companies by
+                The API has one blueprint per area, such as co-op positions, applications, users,
+                company profiles and past co-ops, so each page&rsquo;s data comes from a small set of
+                named routes.
+              </p>
+            </>
+          }
+        >
+          <Architecture />
+        </Split>
+      </Section>
+
+      <Section id="data-model">
+        <Split
+          flip
+          text={
+            <>
+              <h2>Data Model</h2>
+              <p>
+                The schema has 13 tables. A handful hold the main things in the system: users,
+                company profiles, co-op positions, applications and skills. The rest are
+                relationship tables that join two of those and store facts about the relationship
+                itself.
+              </p>
+              <p>
+                Most of the analytics come from those relationship tables. A past co-op, for
+                example, is a row in <code>workedAtPos</code> joining a student to a position, and
+                it holds the dates and the rating the student gave the company afterwards.
+              </p>
+            </>
+          }
+        >
+          <DataModel />
+        </Split>
+      </Section>
+
+      <Section id="analytics">
+        <Col>
+          <h2>What I Built</h2>
+          <p>
+            Each analytics page answers a question a specific role has during the co-op search. I
+            wrote the SQL and the route for each one, then built the Streamlit page that presents
+            the result.
+          </p>
+        </Col>
+
+        <Split
+          text={
+            <>
+              <h3 className="cs-subhead">Past Co-op Wages, for Students</h3>
+              <p>
+                Students can compare pay before they apply. The <code>/workedatpos/wagedata</code>{' '}
+                route goes from each company to the employers who work there, the positions they
+                posted and the students who have held them. For every company and position title it
+                returns the lowest, highest and average hourly pay and how many students have worked
+                it, sorted by average pay.
+              </p>
+              <p>
+                The page leads with summary numbers (positions, average pay, highest pay, previous
+                co-ops), then the full table and bar charts of the top positions and companies by
                 average pay.
               </p>
-            </div>
-            {shot('coop-student-analytics.jpg', 'Student Analytics page with summary metrics and the wage data table', 'Student Analytics')}
-          </div>
+            </>
+          }
+        >
+          <Figure
+            src={`${SHOTS}/coop-student-analytics.jpg`}
+            alt="Student Analytics page with summary metrics and the wage data table"
+            caption="Student Analytics"
+          />
           <QueryFlow
             route="/workedatpos/wagedata"
             steps={['companyProfiles', 'users', 'createsPos', 'coopPositions', 'workedAtPos']}
             result="min, max and average pay, number of past co-ops"
           />
-        </div>
+        </Split>
 
-        <div className="coop-feature cg-after">
-          <div className="cg-split">
-            <div className="cg-prose">
-              <h3>Advisor Company Partnerships: student ratings</h3>
+        <Split
+          flip
+          text={
+            <>
+              <h3 className="cs-subhead">Company Ratings, for Advisors</h3>
               <p>
                 Advisors see which companies students rated best. The{' '}
                 <code>/workedatpos/company-ratings</code> query takes every past co-op with a
@@ -235,57 +254,81 @@ export default function CodeCoopalyticsCasestudy() {
                 highest first.
               </p>
               <p>
-                I built the page on top of it: the number of rated companies, the overall average
-                and the top-rated company, then a ranked table where each average is coloured by
-                band.
+                The page shows the number of rated companies, the overall average and the top-rated
+                company, then a ranked table where each average is coloured by band.
               </p>
-            </div>
-            {shot('coop-company-partnerships.jpg', 'Company Partnerships page ranking companies by average student rating', 'Company Partnerships')}
-          </div>
+            </>
+          }
+        >
+          <Figure
+            src={`${SHOTS}/coop-company-partnerships.jpg`}
+            alt="Company Partnerships page ranking companies by average student rating"
+            caption="Company Partnerships"
+          />
           <QueryFlow
             route="/workedatpos/company-ratings"
             steps={['workedAtPos', 'coopPositions', 'companyProfiles']}
             result="average, min and max rating, number of ratings"
           />
-        </div>
+        </Split>
 
-        <div className="coop-feature cg-after">
-          <div className="cg-split">
-            <div className="cg-prose">
-              <h3>Advisor Student Management</h3>
-              <p>
-                An advisor&rsquo;s list of advisees, searchable by name or major and filterable by
-                graduation year. Each student shows their major, college and graduation year next
-                to a count of applications under review, submitted and rejected, and a button to
-                flag students who need support.
-              </p>
-            </div>
-            {shot('coop-student-management.jpg', 'Student Management page listing an advisor’s advisees with application counts', 'Student Management')}
+        <Col>
+          <h3 className="cs-subhead">Student Management and Admin Analytics</h3>
+          <p>
+            Student Management is an advisor&rsquo;s list of advisees, searchable by name or major
+            and filterable by graduation year. Each student shows their major, college and
+            graduation year next to a count of applications under review, submitted and rejected,
+            and a button to flag students who need support.
+          </p>
+          <p>
+            Admin Analytics is a dashboard of platform users by role. I added count routes for
+            students, advisors, employers and all users, and the page that shows them with a system
+            summary. I also wrote the routes that let an employer create and update their company
+            profile.
+          </p>
+        </Col>
+        <Frame cols={2}>
+          <Figure
+            src={`${SHOTS}/coop-student-management.jpg`}
+            alt="Student Management page listing an advisor’s advisees with application counts"
+            caption="Student Management"
+          />
+          <Figure
+            src={`${SHOTS}/coop-admin-analytics.jpg`}
+            alt="Admin Analytics dashboard with user counts by role"
+            caption="Admin Analytics"
+          />
+        </Frame>
+      </Section>
+
+      <Section id="skills">
+        <Col>
+          <h2>Skills and Stack</h2>
+          <p>
+            Most of my work on Coopalytics was relational database design and SQL: multi-table
+            joins with grouped aggregates, written behind REST routes and turned into pages built
+            around the decision each role is trying to make. The app runs as three containers under
+            Docker Compose.
+          </p>
+          <Chips
+            items={[
+              'Python',
+              'SQL',
+              'MySQL',
+              'Flask REST API',
+              'Streamlit',
+              'Docker Compose',
+              'DataGrip',
+              'Relational database design',
+              'Normalization',
+              'Data visualization',
+            ]}
+          />
+          <div className="cp-links">
+            <GameLinks links={LINKS} />
           </div>
-        </div>
-
-        <div className="coop-feature cg-after">
-          <div className="cg-split">
-            <div className="cg-prose">
-              <h3>Admin Analytics</h3>
-              <p>
-                A dashboard of platform users by role. I added count routes for students,
-                advisors, employers and all users, and the page that shows them with a system
-                summary. I also wrote the routes that let an employer create and update their
-                company profile.
-              </p>
-            </div>
-            {shot('coop-admin-analytics.jpg', 'Admin Analytics dashboard with user counts by role', 'Admin Analytics')}
-          </div>
-        </div>
-      </section>
-
-      <section className="cg-section">
-        <h2>Links</h2>
-        <GameLinks links={LINKS} />
-      </section>
-
-      <ImageLightbox isOpen={lightbox.isOpen} currentImage={lightbox.currentImage} onClose={lightbox.close} />
-    </CodeGameLayout>
+        </Col>
+      </Section>
+    </CaseStudy>
   );
 }

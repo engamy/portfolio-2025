@@ -1,3 +1,12 @@
+/* The nav colours are registered as colours so they can be faded. Fading
+   the variables themselves, once on :root, keeps every part of the nav in
+   step, including the tab's curved feet, which are gradients and cannot be
+   faded any other way. */
+@property --nav-bg { syntax: '<color>'; inherits: true; initial-value: #F0EDE659; }
+@property --nav-bg-solid { syntax: '<color>'; inherits: true; initial-value: #F0EDE6; }
+@property --nav-fg { syntax: '<color>'; inherits: true; initial-value: #101010; }
+@property --nav-chip-fg { syntax: '<color>'; inherits: true; initial-value: #F0EDE6; }
+
 /* Brand tokens. Defined once here; every stylesheet references these.
    Values are ported verbatim from the landing reference. */
 :root {
@@ -26,8 +35,13 @@
   --pad: clamp(1.25rem, 4vw, 3.5rem);
   --slant: 6vw;
   --radius: 12px;
-  --nav-bg: var(--ink);
-  --nav-fg: var(--cream);
+  /* Nav colours before the first measurement; useNavBackground sets them
+     inline from the page beneath the bar. */
+  --nav-bg: rgba(240, 237, 230, 0.35);
+  --nav-bg-solid: var(--cream);
+  --nav-fg: var(--ink);
+  --nav-chip-fg: var(--cream);
+  transition: --nav-bg 0.25s, --nav-bg-solid 0.25s, --nav-fg 0.25s, --nav-chip-fg 0.25s;
   /* Height of the sticky site header (.site in navbar-style.css): the
      2.5rem minimum of its row, padding included, plus the 1px bottom border.
      Anything else sticky sits below this. */
@@ -81,12 +95,6 @@
   --lab-top: var(--gray);
 }
 
-/* The nav bar reads light or dark from this class on the document element.
-   Navbar sets it from DarkModeContext. */
-:root.nav-light {
-  --nav-bg: var(--cream);
-  --nav-fg: var(--ink);
-}
 
 *, *::before, *::after { box-sizing: border-box; }
 
@@ -119,7 +127,6 @@ body::before {
   height: env(safe-area-inset-top, 0px);
   background: var(--nav-bg);
   z-index: 10;
-  transition: background-color 0.2s;
 }
 
 img, svg { max-width: 100%; }
@@ -159,6 +166,29 @@ p, li, blockquote, dd { font-family: var(--font-body); letter-spacing: normal; }
 .btn:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
 .btn.pending { cursor: not-allowed; opacity: 0.55; }
 .btn.pending:hover { background: transparent; color: inherit; }
+
+/* The close button shared by every lightbox (LightboxClose.tsx). */
+.lightbox-x {
+  position: fixed;
+  top: 1.25rem;
+  right: 1.5rem;
+  z-index: 10001;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 3rem;
+  height: 3rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(16, 16, 16, 0.75);
+  color: var(--cream);
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+.lightbox-x svg { width: 1.4rem; height: 1.4rem; }
+.lightbox-x:hover { background: var(--red); }
+.lightbox-x:focus-visible { outline: 3px solid var(--cream); outline-offset: 3px; }
 
 /* Icons. Shared by the header and the footer, so they live here rather than
    in either component's stylesheet. */

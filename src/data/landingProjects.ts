@@ -65,17 +65,6 @@ export const projectPath = (project: LandingProject) =>
 
 export const PROJECTS: LandingProject[] = [
   {
-    slug: 'via-separations',
-    title: 'Harbor v2.0',
-    ctx: 'Internal operations & Warehouse/Inventory management system',
-    focus: 'Internal operations & Warehouse/Inventory management system',
-    tags: ['pd', 'se'],
-    img: 'Via Separations logo in a circle over rows of separation pipes',
-    featured: true,
-    to: '/design-next-casestudy',
-    image: DESIGN + '/02_NEXT/thumbnail-via-logo.jpg'
-  },
-  {
     slug: 'sightline',
     title: 'Sightline',
     ctx: 'Citizen science reporting app for natural disasters',
@@ -85,6 +74,17 @@ export const PROJECTS: LandingProject[] = [
     featured: true,
     to: '/sightline',
     image: DESIGN + '/04_SIGHTLINE/thumbnail-sightline-v4.jpg'
+  },
+  {
+    slug: 'via-separations',
+    title: 'Harbor v2.0',
+    ctx: 'Internal operations & Warehouse/Inventory management system',
+    focus: 'Internal operations & Warehouse/Inventory management system',
+    tags: ['pd', 'se'],
+    img: 'Via Separations logo in a circle over rows of separation pipes',
+    featured: true,
+    to: '/design-next-casestudy',
+    image: DESIGN + '/02_NEXT/thumbnail-via-logo.jpg'
   },
   {
     slug: 'marshalls-trend-shop',

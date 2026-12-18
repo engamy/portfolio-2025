@@ -1,0 +1,79 @@
+/* Djoda: the frame around the live 3D spine. The page itself uses the
+   shared case study layout (CaseStudy.css). The spine's own styles are in
+   djoda/3dvis.css; its two halves were 50vw each on the Djoda site, and
+   here they split the frame. */
+
+.dj-casestudy .dj-viewer {
+  overflow: hidden;
+  border: 1.5px solid #232323;
+  border-radius: var(--radius);
+}
+
+.dj-casestudy .dj-viewer .djoda-spine .sidePanel {
+  width: 50%;
+  height: 90vh;
+  padding-left: 3vw;
+  padding-right: 3vw;
+}
+
+.dj-casestudy .dj-viewer .djoda-spine > div:last-child {
+  width: 50% !important;
+  height: 90vh !important;
+}
+
+.dj-casestudy .dj-wait {
+  display: grid;
+  place-items: center;
+  height: 90vh;
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  color: var(--ink);
+}
+
+.dj-casestudy .dj-credit {
+  margin: 0.9rem 0 0;
+  text-align: center;
+  font-family: var(--font-body);
+  font-size: var(--text-caption);
+  font-style: italic;
+  color: #6f6d69;
+}
+
+.dj-casestudy .dj-credit a {
+  color: inherit;
+}
+
+.dj-casestudy .cs-col code {
+  white-space: nowrap;
+}
+
+.dj-links {
+  margin-top: 2.4vw;
+}
+
+@media (max-width: 768px) {
+  .dj-casestudy .dj-viewer .djoda-spine .sidePanel {
+    width: 100%;
+    height: auto;
+    padding: 8vw 6vw 12vw;
+  }
+
+  .dj-casestudy .dj-viewer .djoda-spine > div:last-child {
+    width: 100% !important;
+    height: 80vh !important;
+  }
+
+  .dj-casestudy .dj-wait { height: 80vh; }
+  .dj-links { margin-top: 6vw; }
+}
+
+/* The site recording is square with the page letterboxed in the middle;
+   crop to the page itself. */
+.dj-casestudy .cs-split-media video {
+  aspect-ratio: 1000 / 491;
+  object-fit: cover;
+}
+
+.dj-links .cg-links {
+  padding-left: 0;
+}

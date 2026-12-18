@@ -44,23 +44,6 @@
   justify-content: center;
 }
 
-.lightbox-close {
-  position: fixed;
-  top: 20px;
-  right: 30px;
-  background: none;
-  border: none;
-  color: var(--cream);
-  font-size: 3rem;
-  cursor: pointer;
-  z-index: 10001;
-  transition: color 0.3s ease;
-}
-
-.lightbox-close:hover {
-  color: var(--red);
-}
-
 .lightbox-image-container {
   position: relative;
   display: flex;

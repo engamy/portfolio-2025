@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import LightboxClose from './LightboxClose';
 import './EmailAssetsLightbox.css';
 import { activateProps } from '../../hooks/useLightbox';
 import { useFadePresence } from '../../hooks/useFadePresence';
@@ -67,9 +68,7 @@ const EmailAssetsLightbox: React.FC<EmailAssetsLightboxProps> = ({
     >
       <div className="email-lightbox-content" onClick={(e) => e.stopPropagation()}>
         {/* Close button */}
-        <button className="email-lightbox-close" onClick={onClose} aria-label="Close lightbox">
-          ×
-        </button>
+        <LightboxClose onClose={onClose} label="Close lightbox" />
         
         <div className={`email-lightbox-grid ${selectedFolder.allImages.length === 1 ? 'single-image' : ''}`}>
           {/* All images on the left - only show if there are multiple images */}

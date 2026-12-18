@@ -279,13 +279,15 @@ export default function DesignSightlineCasestudy() {
     document.head.appendChild(link);
   }, []);
 
-  // One scroll listener for the navbar mode and the reading-progress line:
-  // dark navbar over the hero, light once the content reaches the top. The
-  // line is written straight to the DOM so scrolling never re-renders.
+  // One scroll listener for the page mode and the reading-progress line.
+  // The line is written straight to the DOM so
+  // scrolling never re-renders.
   useEffect(() => {
     const handleScroll = () => {
       const content = document.querySelector('.sl-content');
-      if (content) setDarkMode(content.getBoundingClientRect().top > 0);
+      if (content) {
+        setDarkMode(content.getBoundingClientRect().top > 0);
+      }
 
       const doc = document.documentElement;
       const max = doc.scrollHeight - window.innerHeight;

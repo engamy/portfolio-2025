@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import LightboxClose from './LightboxClose';
 import './ImageLightbox.css';
 import { LightboxImage } from '../../hooks/useLightbox';
 import { useFadePresence } from '../../hooks/useFadePresence';
@@ -103,9 +104,7 @@ const ImageLightbox: React.FC<ImageLightboxProps> = ({
       aria-modal="true"
     >
       <div className="lightbox-content" onClick={(e) => e.stopPropagation()}>
-        <button className="lightbox-close" onClick={onClose} aria-label="Close image">
-          ×
-        </button>
+        <LightboxClose onClose={onClose} label="Close image" />
 
         {onPrevious && (
           <button

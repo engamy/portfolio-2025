@@ -8,6 +8,8 @@ interface SectionLinkProps {
   className?: string;
   /** Called on click regardless of route, so the mobile menu can close itself. */
   onNavigate?: () => void;
+  /** Marks the link as the current page, for the nav's active tab. */
+  current?: boolean;
 }
 
 /**
@@ -17,7 +19,13 @@ interface SectionLinkProps {
  * route it falls through to the router, which loads the landing page; App then
  * scrolls to the hash once the sections have mounted.
  */
-const SectionLink: React.FC<SectionLinkProps> = ({ id, children, className, onNavigate }) => {
+const SectionLink: React.FC<SectionLinkProps> = ({
+  id,
+  children,
+  className,
+  onNavigate,
+  current
+}) => {
   const location = useLocation();
 
   const handleClick = (event: React.MouseEvent<HTMLAnchorElement>) => {
@@ -31,7 +39,12 @@ const SectionLink: React.FC<SectionLinkProps> = ({ id, children, className, onNa
   };
 
   return (
-    <Link to={sectionPath(id)} className={className} onClick={handleClick}>
+    <Link
+      to={sectionPath(id)}
+      className={className}
+      onClick={handleClick}
+      aria-current={current ? 'page' : undefined}
+    >
       {children}
     </Link>
   );

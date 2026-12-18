@@ -1,0 +1,519 @@
+/* Shared case study layout (CaseStudy.tsx), taken from the featured
+   studies: a solid colour hero band with an oversized title, a narrow
+   reading column for prose and a wider frame for images. Each study sets
+   the colours through --cs-accent, --cs-hero, --cs-tint, --cs-hero-text,
+   --cs-deep and --cs-panel.
+
+   Widths at desktop: the frame is 70vw, the reading column 42vw. */
+
+.cs {
+  --cs-frame: 70vw;
+  --cs-col: 42vw;
+  background-color: var(--cream);
+}
+
+/* ---------- Reading progress ---------- */
+
+.cs-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  z-index: 30;
+  pointer-events: none;
+}
+
+.cs-progress-fill {
+  height: 100%;
+  background-color: var(--cs-accent);
+  transform: scaleX(0);
+  transform-origin: left center;
+  will-change: transform;
+}
+
+/* ---------- Hero ---------- */
+
+.cs-hero {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--cs-hero);
+  color: var(--cs-hero-text);
+  padding: 7vw 0 0;
+}
+
+.cs-hero-head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 0 6vw;
+}
+
+/* The descriptor sits above the name, which is the large type. */
+.cs-hero-sub {
+  order: -1;
+  margin: 0 0 1.4vw;
+  font-family: var(--font-display);
+  font-size: 1.35vw;
+  font-style: italic;
+  opacity: 0.8;
+}
+
+.cs-hero-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 11vw;
+  font-style: italic;
+  font-weight: 700;
+  line-height: 0.92;
+  letter-spacing: -0.035em;
+  color: var(--cs-tint);
+}
+
+/* The proposed header, pulled up so it overlaps the bottom of the title. */
+.cs-hero-media {
+  position: relative;
+  z-index: 1;
+  width: var(--cs-frame);
+  margin: -2.6vw auto 0;
+  cursor: zoom-in;
+}
+
+.cs-hero-media img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius);
+}
+
+.cs-hero-band {
+  width: var(--cs-frame);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2.1fr);
+  gap: 4vw;
+  padding: 3.6vw 0 4vw;
+}
+
+.cs-meta {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1.3vw;
+}
+
+.cs-meta dt {
+  font-family: var(--font-display);
+  font-size: var(--text-small);
+  opacity: 0.65;
+  margin-bottom: 0.2vw;
+}
+
+.cs-meta dd {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: var(--text-meta);
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.cs-hero-outcome {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.cs-outcome {
+  margin: 0 0 1.4vw;
+  font-family: var(--font-display);
+  font-size: 2.1vw;
+  font-style: italic;
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--cs-tint);
+}
+
+.cs-impact {
+  margin: 0 0 2.2vw;
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  line-height: 1.65;
+  opacity: 0.8;
+}
+
+.cs-skip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6em;
+  padding: 0.85vw 1.6vw;
+  border-radius: 999px;
+  background-color: var(--cs-hero-text);
+  color: var(--cs-hero);
+  font-family: var(--font-display);
+  font-size: var(--text-meta);
+  font-weight: 600;
+  text-decoration: none;
+  transition: opacity 0.2s ease;
+}
+
+.cs-skip:hover { opacity: 0.85; }
+
+.cs-skip:focus-visible {
+  outline: 2px solid var(--cs-hero-text);
+  outline-offset: 3px;
+}
+
+/* ---------- Content ---------- */
+
+.cs-content {
+  padding: 7vw 0 6vw;
+  background-color: var(--cream);
+  color: #101010;
+}
+
+.cs-section {
+  margin-bottom: 8vw;
+  scroll-margin-top: 4rem;
+}
+
+.cs-section:last-child { margin-bottom: 0; }
+
+.cs-col {
+  width: var(--cs-col);
+  margin: 0 auto;
+}
+
+.cs-content h2 {
+  margin: 0 0 1.8vw;
+  font-family: var(--font-display);
+  font-size: 2.4vw;
+  font-style: italic;
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--cs-accent);
+}
+
+.cs-content h3.cs-subhead {
+  margin: 3vw 0 1.2vw;
+  font-family: var(--font-display);
+  font-size: 1.6vw;
+  font-style: italic;
+  font-weight: 600;
+  color: var(--cs-accent);
+}
+
+.cs-split-text h3.cs-subhead { margin-top: 0; }
+
+.cs-col p,
+.cs-split-text p {
+  margin: 0 0 1.4vw;
+  text-wrap: pretty;
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  line-height: 1.8;
+  color: rgba(16, 16, 16, 0.82);
+}
+
+.cs-col p:last-child,
+.cs-split-text p:last-child { margin-bottom: 0; }
+
+.cs-col .cs-note {
+  margin-top: 1.6vw;
+  font-size: var(--text-meta);
+  font-style: italic;
+  color: #6f6d69;
+}
+
+/* Term and description pairs: the term on the left, set in the display
+   face, the description beside it. */
+.cs-terms {
+  margin: 1.8vw 0 0;
+  display: grid;
+  gap: 1.2vw;
+}
+
+.cs-terms > div {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 2fr);
+  gap: 2vw;
+}
+
+.cs-terms dt {
+  font-family: var(--font-display);
+  font-size: var(--text-body);
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--cs-deep);
+}
+
+.cs-terms dd {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  line-height: 1.7;
+  color: rgba(16, 16, 16, 0.82);
+}
+
+/* Wider frame for boards, layouts and galleries. */
+.cs-frame {
+  width: var(--cs-frame);
+  margin: 3.6vw auto;
+  box-sizing: border-box;
+}
+
+.cs-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2vw;
+  align-items: start;
+}
+
+/* ---------- Pull quote ---------- */
+
+.cs-pull {
+  text-wrap: balance;
+  width: var(--cs-frame);
+  margin: 5.5vw auto;
+  padding: 4vw 8vw;
+  box-sizing: border-box;
+  border-radius: var(--radius);
+  background-color: var(--cs-panel);
+  text-align: center;
+  font-family: var(--font-display);
+  font-size: 2.5vw;
+  font-style: italic;
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  color: var(--cs-accent);
+}
+
+/* ---------- Prose beside a figure ---------- */
+
+.cs-split {
+  display: flow-root;
+  width: var(--cs-frame);
+  margin: 3.6vw auto 0;
+}
+
+/* The figure floats to one side and the text wraps around it, then runs
+   the full width of the frame once it passes the figure, so a short figure
+   never leaves an empty column beside long text. The figure comes first in
+   the markup so the text can wrap it. */
+.cs-split-media {
+  float: right;
+  width: 58%;
+  margin: 0 0 2vw 4vw;
+}
+.cs-split--flip .cs-split-media {
+  float: left;
+  margin: 0 4vw 2vw 0;
+}
+
+/* ---------- Figures ---------- */
+
+.cs-figure {
+  margin: 0;
+  cursor: zoom-in;
+}
+
+.cs-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+  border: 1px solid rgba(16, 16, 16, 0.1);
+}
+
+.cs-figure figcaption,
+.cs-caption {
+  margin: 0.9rem 0 0;
+  text-align: center;
+  font-family: var(--font-body);
+  font-size: var(--text-caption);
+  font-style: italic;
+  color: #6f6d69;
+}
+
+/* ---------- Tablet and small laptop ---------- */
+
+@media (max-width: 1152px) {
+  .cs {
+    --cs-frame: 84vw;
+    --cs-col: 64vw;
+  }
+
+  .cs-hero-sub { font-size: 2vw; }
+  .cs-outcome { font-size: 2.7vw; }
+  .cs-skip { padding: 1.2vw 2.2vw; }
+  .cs-content h2 { font-size: 3.4vw; }
+  .cs-content h3.cs-subhead { font-size: 2.4vw; }
+  .cs-pull { font-size: 3.2vw; }
+
+  /* Stacked: the text first, the figure under it. */
+  .cs-split {
+    display: flex;
+    flex-direction: column;
+    gap: 4vw;
+  }
+  .cs-split-media,
+  .cs-split--flip .cs-split-media {
+    float: none;
+    width: auto;
+    margin: 0;
+    order: 2;
+  }
+}
+
+/* ---------- Phones ---------- */
+
+@media (max-width: 768px) {
+  .cs {
+    --cs-frame: 90vw;
+    --cs-col: 90vw;
+  }
+
+  .cs-hero { padding-top: 18vw; }
+
+  .cs-hero-sub {
+    font-size: 4vw;
+    margin-bottom: 3vw;
+  }
+
+  .cs-hero-title { font-size: 19vw; }
+
+  /* Long titles wrap on phones, so the picture sits below them. */
+  .cs-hero-media { margin-top: 5vw; }
+
+  .cs-hero-band {
+    grid-template-columns: 1fr;
+    gap: 8vw;
+    padding: 10vw 0;
+  }
+
+  .cs-meta { gap: 4vw; }
+  .cs-meta dt { margin-bottom: 1vw; }
+
+  .cs-outcome {
+    font-size: 5.6vw;
+    margin-bottom: 4vw;
+  }
+
+  .cs-impact { margin-bottom: 6vw; }
+  .cs-skip { padding: 3vw 5.5vw; }
+
+  .cs-content { padding: 14vw 0 12vw; }
+  .cs-section { margin-bottom: 16vw; }
+
+  .cs-content h2 {
+    font-size: 7vw;
+    margin-bottom: 5vw;
+  }
+
+  .cs-content h3.cs-subhead {
+    font-size: 5.4vw;
+    margin: 8vw 0 4vw;
+  }
+
+  .cs-col p,
+  .cs-split-text p { margin-bottom: 4vw; }
+
+  .cs-col .cs-note { margin-top: 4vw; }
+
+  .cs-terms { gap: 5vw; margin-top: 5vw; }
+
+  .cs-terms > div {
+    grid-template-columns: 1fr;
+    gap: 1vw;
+  }
+
+  .cs-frame { margin: 8vw auto; }
+
+  .cs-split {
+    gap: 6vw;
+    margin-top: 10vw;
+  }
+
+  .cs-pull {
+    margin: 12vw auto;
+    padding: 9vw 7vw;
+    font-size: 6vw;
+  }
+
+  .cs-grid,
+  .cs-grid-3 {
+    grid-template-columns: 1fr;
+    gap: 6vw;
+  }
+}
+
+/* ---------- Additions to the featured layout ---------- */
+
+.cs-grid-3 { grid-template-columns: repeat(3, 1fr); }
+
+
+.cs-hero-media .cs-figure img { border: 0; border-radius: var(--radius); }
+
+.cs-figure--still { cursor: auto; }
+.cs-figure video {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+}
+
+.cs-content h4 {
+  margin: 2vw 0 0.6vw;
+  font-family: var(--font-display);
+  font-size: var(--text-body);
+  font-weight: 700;
+  color: #101010;
+}
+
+.cs-col ul,
+.cs-col ol {
+  margin: 0 0 1.4vw;
+  padding-left: 1.2em;
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  line-height: 1.8;
+  color: rgba(16, 16, 16, 0.82);
+}
+
+.cs-col code {
+  font-size: 0.92em;
+  padding: 0.05em 0.35em;
+  border-radius: 4px;
+  background: rgba(16, 16, 16, 0.07);
+}
+
+/* Short labelled values such as a tech stack. */
+.cs-col .cs-chips,
+.cs-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 1.2vw 0 0;
+  padding: 0;
+  list-style: none;
+}
+.cs-chips li {
+  padding: 0.3rem 0.85rem;
+  border: 1px solid rgba(16, 16, 16, 0.3);
+  border-radius: 999px;
+  font-family: var(--font-display);
+  font-size: var(--text-meta);
+  line-height: 1.4;
+  color: #101010;
+}
+
+@media (max-width: 1152px) {
+  .cs-grid-3 { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 768px) {
+  .cs-col ul, .cs-col ol { margin-bottom: 4vw; }
+  .cs-content h4 { margin: 6vw 0 2vw; }
+  .cs-chips { margin-top: 4vw; }
+}
