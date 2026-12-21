@@ -156,6 +156,16 @@ export const PROJECTS: LandingProject[] = [
     image: DESIGN + '/08_CUPNEWS/thumbnail-cup-news-v2.png'
   },
   {
+    slug: 'pack-tasks',
+    title: 'PackTasks',
+    ctx: 'Mobile app for doing everyday errands with other students',
+    focus: 'UX research and mobile app design',
+    tags: ['pd'],
+    img: 'Three PackTasks screens: the welcome screen, the home feed and a Trader Joe’s run event page',
+    to: '/pack-tasks',
+    image: DESIGN + '/09_PACKTASKS/thumbnail-packtasks-v2.jpg'
+  },
+  {
     slug: 'iot-dishwasher',
     hidden: true,
     title: 'IoT Dishwasher',
@@ -330,6 +340,7 @@ export const ALL_PROJECTS_ORDER = [
   'marshalls-trend-shop',
   'via-separations',
   'mentor-matcher',
+  'pack-tasks',
   'kahsay',
   'sinsear',
   'mooni',

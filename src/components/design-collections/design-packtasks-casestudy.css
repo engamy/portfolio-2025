@@ -1,0 +1,425 @@
+/* PackTasks case study. Colors come from the app: a red hero behind its charcoal screens and
+   coral buttons, with a deeper red for headings so they read on cream. The
+   page uses the site's own faces. Text stays in the reading column; only
+   images use the wider frame. No rules as separators: space does that. */
+
+.pt-casestudy {
+  --pt-red: #C2362F;
+  --pt-ink: #2B292A;
+  --pt-muted: rgba(43, 41, 42, 0.6);
+  --pt-box: #F8F6F1;
+}
+
+.pt-casestudy p,
+.pt-casestudy li {
+  text-wrap: pretty;
+}
+
+/* Scans of paper multiply into the cream page. */
+.pt-casestudy .pt-multiply img {
+  mix-blend-mode: multiply;
+  border: none;
+}
+
+/* ---------- Assumptions against findings ---------- */
+
+.pt-casestudy .pt-assume {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  column-gap: 2.4vw;
+  row-gap: 1.6vw;
+  margin: 2vw 0 0;
+}
+
+.pt-casestudy .cs-col .pt-assume p {
+  margin: 0;
+}
+
+/* Each assumption and finding carries its own small numbered label. */
+.pt-casestudy .cs-col .pt-assume .pt-assume-head {
+  margin-bottom: 0.35rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--pt-red);
+}
+
+.pt-casestudy .cs-col .pt-assume-was {
+  font-family: var(--font-display);
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--pt-ink);
+}
+
+.pt-casestudy .cs-col .pt-assume-found {
+  line-height: 1.7;
+}
+
+/* ---------- The Snell count ---------- */
+
+.pt-casestudy .pt-stat {
+  display: flex;
+  gap: 5vw;
+  margin: 1.4vw 0 0.6vw;
+}
+
+.pt-casestudy .cs-col .pt-stat p {
+  margin: 0;
+}
+
+.pt-casestudy .cs-col .pt-stat-num {
+  font-family: var(--font-display);
+  font-size: 6vw;
+  font-weight: 700;
+  line-height: 0.95;
+  letter-spacing: -0.06em;
+  color: var(--pt-red);
+}
+
+.pt-casestudy .cs-col .pt-stat-label {
+  margin-top: 0.4rem;
+  color: var(--pt-ink);
+}
+
+/* ---------- Synthesis ---------- */
+
+.pt-casestudy .pt-affinity {
+  max-width: 34vw;
+}
+
+.pt-casestudy .pt-box {
+  padding: 1.6vw 1.8vw;
+  border-radius: var(--radius);
+  background-color: var(--pt-box);
+}
+
+.pt-casestudy .cs-col .pt-box-head {
+  margin: 0 0 0.5rem;
+  font-family: var(--font-display);
+  font-weight: 600;
+  color: var(--pt-ink);
+}
+
+.pt-casestudy .cs-col .pt-box ul {
+  margin: 0;
+  padding-left: 1.1rem;
+}
+
+.pt-casestudy .cs-col .pt-box li {
+  margin: 0.25rem 0;
+  line-height: 1.5;
+}
+
+/* The hangout task analysis as a tree: the goal on top, three steps joined
+   to it by one bar, and each step's sub-steps hanging off a spine. */
+.pt-casestudy .pt-tree {
+  --pt-line: #979591;
+  --pt-drop: 1.6vw;
+  margin: 2vw 0 0;
+}
+
+.pt-casestudy .cs-col .pt-tree :where(p, ol, li) {
+  margin: 0;
+}
+
+.pt-casestudy .cs-col .pt-tree-root,
+.pt-casestudy .cs-col .pt-tree-node,
+.pt-casestudy .cs-col .pt-tree-subs li {
+  position: relative;
+  display: flex;
+  gap: 0.55rem;
+  padding: 0.75rem 0.9rem;
+  border: 1.5px solid var(--pt-line);
+  border-radius: 10px;
+  background-color: var(--pt-box);
+  line-height: 1.4;
+}
+
+.pt-casestudy .cs-col .pt-tree-root {
+  width: fit-content;
+  margin: 0 auto;
+  border-color: var(--pt-red);
+  font-family: var(--font-display);
+  font-weight: 600;
+  color: var(--pt-ink);
+}
+
+.pt-casestudy .pt-tree-root::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  height: var(--pt-drop);
+  border-left: 1.5px solid var(--pt-line);
+}
+
+.pt-casestudy .cs-col .pt-tree-steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: 1.6vw;
+  padding: 0;
+  list-style: none;
+}
+
+/* Each step gets a slice of the bar above it and a drop down to its box. */
+.pt-casestudy .cs-col .pt-tree-steps > li {
+  position: relative;
+  padding-top: var(--pt-drop);
+}
+
+.pt-casestudy .pt-tree-steps > li::before {
+  content: '';
+  position: absolute;
+  top: var(--pt-drop);
+  left: -0.8vw;
+  right: -0.8vw;
+  border-top: 1.5px solid var(--pt-line);
+}
+
+.pt-casestudy .pt-tree-steps > li:first-child::before { left: 50%; }
+.pt-casestudy .pt-tree-steps > li:last-child::before { right: 50%; }
+
+.pt-casestudy .pt-tree-steps > li::after {
+  content: '';
+  position: absolute;
+  top: var(--pt-drop);
+  left: 50%;
+  height: var(--pt-drop);
+  border-left: 1.5px solid var(--pt-line);
+}
+
+.pt-casestudy .cs-col .pt-tree-node {
+  margin-top: var(--pt-drop);
+  font-family: var(--font-display);
+  font-weight: 600;
+  color: var(--pt-ink);
+}
+
+.pt-casestudy .pt-tree-root span,
+.pt-casestudy .pt-tree-node span {
+  color: var(--pt-red);
+}
+
+.pt-casestudy .cs-col .pt-tree-subs {
+  display: grid;
+  gap: 0.7rem;
+  margin: 0.7rem 0 0 1.2rem;
+  padding: 0 0 0 1.2rem;
+  list-style: none;
+}
+
+.pt-casestudy .cs-col .pt-tree-subs li {
+  font-size: 0.92rem;
+}
+
+/* An elbow from the spine into each sub-step, and the spine carried on to
+   the next one. */
+.pt-casestudy .pt-tree-subs li::before {
+  content: '';
+  position: absolute;
+  top: -0.7rem;
+  left: calc(-1.2rem - 1.5px);
+  width: 1.2rem;
+  height: calc(0.7rem + 50%);
+  border-left: 1.5px solid var(--pt-line);
+  border-bottom: 1.5px solid var(--pt-line);
+}
+
+.pt-casestudy .pt-tree-subs li:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  bottom: -0.7rem;
+  left: calc(-1.2rem - 1.5px);
+  border-left: 1.5px solid var(--pt-line);
+}
+
+.pt-casestudy .pt-tree-subs span {
+  flex: none;
+  color: var(--pt-muted);
+}
+
+.pt-casestudy .cs-col .pt-tree-plan {
+  margin-top: 1.4vw;
+  font-size: 0.92rem;
+  text-align: center;
+  color: var(--pt-muted);
+}
+
+/* ---------- Storyboards ---------- */
+
+/* Supporting sketches: smaller than the final screens, two to a row so the
+   handwriting stays readable, the last panel centred. */
+.pt-casestudy .pt-story {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 2vw;
+  max-width: 64vw;
+}
+
+.pt-casestudy .pt-story .cs-figure {
+  width: calc((100% - 2vw) / 2);
+}
+
+.pt-casestudy .pt-paper {
+  max-width: 52vw;
+}
+
+/* ---------- Screens ---------- */
+
+.pt-casestudy .pt-screens {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 2.4vw;
+}
+
+.pt-casestudy .pt-screen {
+  width: 16vw;
+}
+
+/* Every screen sits in a phone outline, a black bezel inside a silver edge, cut to one phone height so a
+   row stays level. Drawers are shown over the screen they open from. */
+.pt-casestudy .pt-screen {
+  position: relative;
+}
+
+.pt-casestudy .pt-screen img {
+  box-sizing: border-box;
+  aspect-ratio: 416 / 884;
+  object-fit: cover;
+  object-position: top;
+  border: 0.5vw solid #100F0F;
+  border-radius: 2.4vw;
+  outline: 0.18vw solid #A8A49D;
+  background-color: #100F0F;
+}
+
+.pt-casestudy .pt-screen::before {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  top: 1.15vw;
+  left: 50%;
+  width: 24%;
+  height: 0.95vw;
+  border-radius: 1vw;
+  background-color: #100F0F;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.pt-casestudy .pt-screen figcaption {
+  text-align: center;
+}
+
+.pt-casestudy .cs-content h3.pt-final-head {
+  text-align: center;
+}
+
+.pt-casestudy .cs-col .pt-cta {
+  margin-top: 2vw;
+}
+
+/* ---------- Numbered lists ---------- */
+
+.pt-numbered {
+  display: grid;
+  gap: 1.6vw;
+  margin: 1.6vw 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pt-numbered li {
+  display: grid;
+  grid-template-columns: 2.6rem minmax(0, 1fr);
+  column-gap: 1.2rem;
+  align-items: start;
+}
+
+.pt-numbered-num {
+  display: grid;
+  place-items: center;
+  width: 2.6rem;
+  height: 2.6rem;
+  border: 1.5px solid var(--pt-red);
+  border-radius: 50%;
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--pt-red);
+}
+
+.pt-casestudy .cs-col .pt-numbered-term {
+  margin: 0.3rem 0;
+  font-family: var(--font-display);
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--pt-ink);
+}
+
+.pt-casestudy .cs-col .pt-numbered-text {
+  margin: 0;
+  line-height: 1.7;
+}
+
+/* ---------- Tablet ---------- */
+
+@media (max-width: 1152px) {
+  .pt-casestudy .pt-affinity { max-width: 46vw; }
+  .pt-casestudy .pt-story { max-width: 84vw; }
+  .pt-casestudy .pt-paper { max-width: 70vw; }
+  .pt-casestudy .pt-screen { width: 22vw; }
+  .pt-casestudy .cs-col .pt-stat-num { font-size: 8vw; }
+}
+
+/* ---------- Mobile ---------- */
+
+@media (max-width: 768px) {
+  .pt-casestudy .pt-assume {
+    grid-template-columns: 1fr;
+    row-gap: 1.5vw;
+    margin-top: 5vw;
+  }
+
+  /* One column: a little space between an assumption and its finding, and
+     more before the next pair. */
+  .pt-casestudy .pt-assume > div:nth-child(odd) { margin-bottom: 1vw; }
+  .pt-casestudy .pt-assume > div:nth-child(even) { margin-bottom: 6vw; }
+
+  .pt-casestudy .pt-stat { gap: 10vw; margin: 4vw 0 2vw; }
+  .pt-casestudy .cs-col .pt-stat-num { font-size: 18vw; }
+
+  .pt-casestudy .pt-affinity { max-width: 80vw; }
+  .pt-casestudy .pt-box { padding: 5vw; }
+
+  /* One column: the steps stack, joined by a spine down the left. */
+  .pt-casestudy .pt-tree { --pt-drop: 5vw; margin-top: 5vw; }
+  .pt-casestudy .cs-col .pt-tree-root { margin: 0; }
+  .pt-casestudy .pt-tree-root::after { left: 1.2rem; }
+  .pt-casestudy .cs-col .pt-tree-steps { grid-template-columns: 1fr; }
+  .pt-casestudy .pt-tree-steps > li::before { display: none; }
+  .pt-casestudy .pt-tree-steps > li::after { left: 1.2rem; top: 0; height: calc(var(--pt-drop) + 1.4rem); }
+  .pt-casestudy .pt-tree-steps > li:not(:last-child)::after { height: 100%; }
+  .pt-casestudy .cs-col .pt-tree-steps > li { padding-top: 0; }
+  .pt-casestudy .cs-col .pt-tree-node { z-index: 1; margin-top: var(--pt-drop); }
+  .pt-casestudy .cs-col .pt-tree-subs { margin-left: 2.4rem; }
+  .pt-casestudy .cs-col .pt-tree-plan { margin-top: 5vw; text-align: left; }
+
+  .pt-casestudy .pt-story { max-width: none; gap: 3vw; }
+  .pt-casestudy .pt-story .cs-figure { width: 100%; }
+  .pt-casestudy .pt-paper { max-width: none; }
+
+  /* Three screens side by side, smaller. */
+  .pt-casestudy .pt-screens { gap: 2.5vw; }
+  .pt-casestudy .pt-screen { width: calc((100% - 5vw) / 3); }
+  .pt-casestudy .pt-screen img { border-width: 1.2vw; border-radius: 4.4vw; outline-width: 0.45vw; }
+  .pt-casestudy .pt-screen::before { top: 2.4vw; height: 1.8vw; }
+  .pt-casestudy .pt-screen figcaption { font-size: 0.78rem; }
+
+  .pt-casestudy .cs-col .pt-cta { margin-top: 6vw; }
+
+  .pt-numbered { gap: 6vw; margin-top: 5vw; }
+}
