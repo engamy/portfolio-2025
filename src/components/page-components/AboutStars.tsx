@@ -11,12 +11,30 @@ import './AboutStars.css';
  * to row 305 at the right. The photo of Amy is baked into the same image, so
  * stars keep out of the area she covers (columns 140 to 540, from row 70).
  * Recheck these numbers if the background is re-exported.
+ *
+ * Phones have no background image. There the band is drawn in CSS
+ * (.about-band-m, same 9.8 degree slant) and the photo sits on top of the
+ * canvas, so no stars need to keep out of it. A touch pushes the stars like
+ * the cursor does, and tapping the photo sends a burst out from it (see
+ * burstAboutStars).
  */
 
 const IMG_W = 1920;
-const EDGE_LEFT = 635 / IMG_W;
-const EDGE_RIGHT = 305 / IMG_W;
-const FIGURE = { left: 140 / IMG_W, right: 540 / IMG_W, top: 70 / IMG_W };
+const DESKTOP = {
+  left: 635 / IMG_W,
+  right: 305 / IMG_W,
+  figure: { left: 140 / IMG_W, right: 540 / IMG_W, top: 70 / IMG_W } as
+    | { left: number; right: number; top: number }
+    | null
+};
+/** Must match the clip-path on .about-band-m (96vw at the left, 79vw at the right). */
+const PHONE = { left: 0.96, right: 0.79, figure: null };
+const PHONE_QUERY = '(max-width: 768px)';
+const BURST_EVENT = 'about-stars-burst';
+
+/** Pushes the stars away from a point on screen, in client coordinates. */
+export const burstAboutStars = (x: number, y: number) =>
+  window.dispatchEvent(new CustomEvent(BURST_EVENT, { detail: { x, y } }));
 
 /** Stars per million square pixels of band. */
 const DENSITY = 260;
@@ -40,13 +58,6 @@ interface Star {
   dy: number;
 }
 
-/** Bottom edge of the band at a given x, both as fractions of the width. */
-const edgeAt = (x: number) => EDGE_LEFT + (EDGE_RIGHT - EDGE_LEFT) * x;
-
-const inBand = (x: number, y: number) => y < edgeAt(x) - 0.006;
-const onFigure = (x: number, y: number) =>
-  x > FIGURE.left && x < FIGURE.right && y > FIGURE.top;
-
 const AboutStars: React.FC = () => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
@@ -56,6 +67,15 @@ const AboutStars: React.FC = () => {
     if (!canvas || !ctx) return;
 
     const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const phone = window.matchMedia(PHONE_QUERY);
+    let geo = phone.matches ? PHONE : DESKTOP;
+    let EDGE_LEFT = geo.left;
+
+    /** Bottom edge of the band at a given x, both as fractions of the width. */
+    const edgeAt = (x: number) => geo.left + (geo.right - geo.left) * x;
+    const inBand = (x: number, y: number) => y < edgeAt(x) - 0.006;
+    const onFigure = (x: number, y: number) =>
+      !!geo.figure && x > geo.figure.left && x < geo.figure.right && y > geo.figure.top;
     let stars: Star[] = [];
     let width = 0;
     let height = 0;
@@ -65,7 +85,7 @@ const AboutStars: React.FC = () => {
     let mouse: { x: number; y: number } | null = null;
 
     const seed = () => {
-      const band = width * width * ((EDGE_LEFT + EDGE_RIGHT) / 2);
+      const band = width * width * ((geo.left + geo.right) / 2);
       const count = Math.round((band / 1e6) * DENSITY);
       stars = [];
       while (stars.length < count) {
@@ -90,6 +110,8 @@ const AboutStars: React.FC = () => {
     };
 
     const resize = () => {
+      geo = phone.matches ? PHONE : DESKTOP;
+      EDGE_LEFT = geo.left;
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       width = canvas.clientWidth;
       height = canvas.clientHeight;
@@ -139,8 +161,9 @@ const AboutStars: React.FC = () => {
         // Fade out near the band's edge and the figure, so a drifting star
         // dims away there instead of vanishing.
         const edgeFade = Math.min(1, (edgeAt(x) - 0.006 - y) / 0.02);
-        const figGap = Math.min(Math.abs(x - FIGURE.left), Math.abs(x - FIGURE.right));
-        const figFade = y > FIGURE.top ? Math.min(1, figGap / 0.015) : 1;
+        const fig = geo.figure;
+        const figGap = fig ? Math.min(Math.abs(x - fig.left), Math.abs(x - fig.right)) : 1;
+        const figFade = fig && y > fig.top ? Math.min(1, figGap / 0.015) : 1;
         const alpha = Math.min(1, s.base * twinkle + s.glow * 0.7) * edgeFade * figFade;
         const r = s.r * (1 + s.glow * 0.9);
 
@@ -173,6 +196,32 @@ const AboutStars: React.FC = () => {
     const onLeave = () => {
       mouse = null;
     };
+    // A finger lifts instead of leaving, so let go of the stars then.
+    const onUp = (e: PointerEvent) => {
+      if (e.pointerType !== 'mouse') mouse = null;
+    };
+
+    // A kick away from a point: each star near it is thrown outward and
+    // brightens, and the easing in draw() brings it home again.
+    const onBurst = (e: Event) => {
+      if (still) return;
+      const { x, y } = (e as CustomEvent<{ x: number; y: number }>).detail;
+      const rect = canvas.getBoundingClientRect();
+      const cx = x - rect.left;
+      const cy = y - rect.top;
+      const reach = Math.max(260, width * 0.75);
+      for (const s of stars) {
+        const ddx = s.hx * width + s.ox - cx;
+        const ddy = s.hy * width + s.oy - cy;
+        const dist = Math.hypot(ddx, ddy);
+        if (dist > reach || dist < 0.01) continue;
+        const force = (1 - dist / reach) * 90;
+        s.ox += (ddx / dist) * force;
+        s.oy += (ddy / dist) * force;
+        s.glow = 1;
+      }
+      start();
+    };
 
     // Stop drawing while the band is scrolled out of view.
     const observer = new IntersectionObserver(([entry]) => {
@@ -185,6 +234,10 @@ const AboutStars: React.FC = () => {
     observer.observe(canvas);
     window.addEventListener('resize', resize);
     window.addEventListener('pointermove', onMove, { passive: true });
+    window.addEventListener('pointerdown', onMove, { passive: true });
+    window.addEventListener('pointerup', onUp);
+    window.addEventListener('pointercancel', onUp);
+    window.addEventListener(BURST_EVENT, onBurst);
     document.documentElement.addEventListener('pointerleave', onLeave);
 
     return () => {
@@ -192,6 +245,10 @@ const AboutStars: React.FC = () => {
       observer.disconnect();
       window.removeEventListener('resize', resize);
       window.removeEventListener('pointermove', onMove);
+      window.removeEventListener('pointerdown', onMove);
+      window.removeEventListener('pointerup', onUp);
+      window.removeEventListener('pointercancel', onUp);
+      window.removeEventListener(BURST_EVENT, onBurst);
       document.documentElement.removeEventListener('pointerleave', onLeave);
     };
   }, []);

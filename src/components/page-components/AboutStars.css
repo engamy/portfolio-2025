@@ -10,7 +10,10 @@
   pointer-events: none;
 }
 
-/* The phone layout has no dark band. */
+/* On phones the band is .about-band-m, 96vw tall at its deepest. */
 @media (max-width: 768px) {
-  .about-stars { display: none; }
+  .about-stars {
+    aspect-ratio: auto;
+    height: 96vw;
+  }
 }

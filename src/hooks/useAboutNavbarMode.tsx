@@ -14,10 +14,16 @@ const MOBILE_BREAKPOINT = 768;
 const DARK_BAND_END = 470 / 1920;
 
 /**
+ * The same point on phones, where the band is .about-band-m in CSS (96vw deep
+ * at the left, 79vw at the right): its edge crosses the middle at 87.5vw.
+ */
+const DARK_BAND_END_MOBILE = 0.875;
+
+/**
  * Whether the About page counts as dark right now, for the navbar. The page
  * is dark while the background's dark band is under the bar and light once
- * the cream reaches it, both ways as you scroll. On mobile the background
- * image is off and the page is cream throughout.
+ * the cream reaches it, both ways as you scroll. Phones have no background
+ * image but draw their own band in CSS, measured the same way.
  */
 export const useAboutNavbarMode = () => {
   const [pageDark, setPageDark] = useState(false);
@@ -28,16 +34,12 @@ export const useAboutNavbarMode = () => {
   const update = useCallback(() => {
     // Read the viewport width directly rather than holding it in state, so a
     // resize does not tear down and re-register the scroll listener.
-    if (window.innerWidth <= MOBILE_BREAKPOINT) {
-      setPageDark(false);
-      return;
-    }
-
+    const mobile = window.innerWidth <= MOBILE_BREAKPOINT;
     const page = document.querySelector('.about-container');
     const bar = document.querySelector('.site');
     if (!page || !bar) return;
 
-    const bandEnd = page.getBoundingClientRect().top + window.innerWidth * DARK_BAND_END;
+    const bandEnd = page.getBoundingClientRect().top + window.innerWidth * (mobile ? DARK_BAND_END_MOBILE : DARK_BAND_END);
     setPageDark(bandEnd > bar.getBoundingClientRect().bottom);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [pathname]);

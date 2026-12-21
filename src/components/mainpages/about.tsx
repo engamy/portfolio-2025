@@ -1,12 +1,41 @@
-import React from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import './about-style.css';
 import { useScrollVisibility } from '../../hooks/useScrollVisibility';
 import { getAssetPath } from '../../utils/assetUtils';
 import { usePageMode } from '../../hooks/usePageMode';
 import ExternalLink from '../page-components/ExternalLink';
 import ContactButtons from '../page-components/ContactButtons';
-import AboutStars from '../page-components/AboutStars';
+import AboutStars, { burstAboutStars } from '../page-components/AboutStars';
+import { Icon } from '../page-components/IconSprite';
+import { useScrollReveal } from '../../hooks/useScrollReveal';
+
 import { ICONS, socials } from '../../data/socials';
+
+const ABOUT = '/pictures/portfolio-content_spring2026/05_ABOUT';
+const CAPE_COD = { src: `${ABOUT}/capecod2026_pfp.jpg`, alt: 'Amy smiling on the rocks at Cape Cod at sunset' };
+// The phone Polaroid's other shots, one per tap, in a fresh order each visit.
+const SHOTS = [
+  { file: 'bled', alt: 'Amy above Lake Bled, with the island church and mountains behind her' },
+  { file: 'brooklynbridge', alt: 'Amy on the Brooklyn Bridge at night, the Manhattan skyline behind her' },
+  { file: 'dafam', alt: 'Amy and her family in sunglasses in Santorini' },
+  { file: 'ellie', alt: 'Amy hugging an orange and white cat' },
+  { file: 'ferriswheel', alt: 'Amy in a red jacket on a Ferris wheel at night' },
+  { file: 'gifford', alt: 'Amy taking a selfie with a calico cat at the Gifford Cat Shelter' },
+  { file: 'grad', alt: "Amy in a graduation cap and gown holding a 'Go Huskies' chalkboard" },
+  { file: 'greece', alt: 'Amy smiling beside bright pink bougainvillea' },
+  { file: 'joehisashi', alt: 'Amy in front of posters for a Joe Hisaishi concert' },
+  { file: 'mfa-v2', alt: 'Amy sitting in a patch of rainbow light on a gallery floor' },
+  { file: 'sparkler', alt: 'Amy holding a lit sparkler' },
+  { file: 'tjx', alt: 'Amy under silver TJX balloons' },
+  { file: 'via', alt: 'Amy in front of the Via Separations sign' },
+  { file: 'yosemite', alt: 'Amy at Tunnel View in Yosemite, with El Capitan behind her' }
+].map(s => ({ src: `${ABOUT}/polaroid/${s.file}.jpg`, alt: s.alt }));
+
+/** What fades in on scroll on phones. */
+const REVEAL_PHONE = '.about-intro > p, .about-contacticon, .experience-title, .experience, .testimony';
+const REVEAL_DESKTOP = '.about-intro > p, .about-contacticon, .experience-title, .experience';
+const PHONE = '(max-width: 768px)';
+const DESKTOP = '(min-width: 769px)';
 
 
 export default function About() {
@@ -14,22 +43,91 @@ export default function About() {
 
   // The heading stays pinned and fades out once the page scrolls.
   const isH1Visible = useScrollVisibility(20);
+  const containerRef = useRef<HTMLElement>(null);
+  useScrollReveal(containerRef, REVEAL_PHONE, { query: PHONE });
+  // On desktop the text rises in, each job's two sides slide together, and
+  // the testimonies draw in one after another, left to right.
+  useScrollReveal(containerRef, REVEAL_DESKTOP, { query: DESKTOP, stagger: 110, maxSteps: 5 });
+  useScrollReveal(containerRef, '.testimony', { query: DESKTOP, stagger: 350 });
+
+  // Phones only (the button is hidden on desktop). The photo is a Polaroid. It
+  // develops slowly out of the dark when the page loads. A tap fires a flash
+  // over the screen, swaps in the next shot, which develops the same way while
+  // the print gives a shake, and throws the stars around it outward.
+  const photoRef = useRef<HTMLButtonElement>(null);
+  const shots = useMemo(() => {
+    const rest = [...SHOTS];
+    for (let i = rest.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [rest[i], rest[j]] = [rest[j], rest[i]];
+    }
+    return [CAPE_COD, ...rest];
+  }, []);
+  // Taps so far. It keys the image and the flash so each tap remounts them
+  // and their animations start over from the first frame.
+  const [takes, setTakes] = useState(0);
+  const shot = takes % shots.length;
+  // Load the next shot ahead of time so it is ready under the flash.
+  useEffect(() => {
+    new Image().src = getAssetPath(shots[(shot + 1) % shots.length].src);
+  }, [shot, shots]);
+  const flash = () => {
+    setTakes(n => n + 1);
+    const el = photoRef.current;
+    if (!el) return;
+    const r = el.getBoundingClientRect();
+    burstAboutStars(r.left + r.width / 2, r.top + r.height / 2);
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    el.animate(
+      [
+        { rotate: '0deg' },
+        { rotate: '-3deg', offset: 0.15 },
+        { rotate: '2.5deg', offset: 0.35 },
+        { rotate: '-1.5deg', offset: 0.55 },
+        { rotate: '1deg', offset: 0.75 },
+        { rotate: '0deg' }
+      ],
+      { duration: 1100, delay: 250, easing: 'ease-in-out' }
+    );
+    el.querySelector('.about-photo-star')?.animate(
+      [{ rotate: '0deg', scale: 1 }, { rotate: '540deg', scale: 1.35, offset: 0.5 }, { rotate: '720deg', scale: 1 }],
+      { duration: 850, easing: 'cubic-bezier(0.3, 0, 0.3, 1)', composite: 'add' }
+    );
+  };
 
   return (
     <main
+      ref={containerRef}
       className="about-container"
       style={{
         backgroundImage: `url(${getAssetPath('/pictures/portfolio-content_spring2026/05_ABOUT/about-background-blank-v2.jpg')})`
       }}
     >
+      <div className="about-band-m" aria-hidden="true" />
       <AboutStars />
 
       <div className="about-intro">
-        <img 
-          src={getAssetPath('/pictures/portfolio-content_spring2026/05_ABOUT/capecod2026_pfp.jpg')} 
-          alt="Amy Eng profile" 
-          className="about-profile-image"
-        />
+        <button
+          type="button"
+          ref={photoRef}
+          className="about-photo-m"
+          onClick={flash}
+          aria-label="Take another photo of Amy"
+        >
+          <span className="about-photo-pic">
+            <img
+              key={takes}
+              src={getAssetPath(shots[shot].src)}
+              alt={shots[shot].alt}
+              className="about-profile-image"
+            />
+          </span>
+          <Icon id="i-star" className="about-photo-star" />
+        </button>
+        {takes > 0 && <span key={takes} className="about-flash-screen" aria-hidden="true" />}
+        <p className="about-photo-hint" aria-hidden="true">
+          Tap the photo to take another
+        </p>
         <h1 style={{ opacity: isH1Visible ? 1 : 0 }}>Hello, I'm Amy!</h1>
         <p>
           I'm a <strong>Computer Science and Interaction Design</strong> major at{' '}
@@ -76,12 +174,23 @@ export default function About() {
 
             <div className="experience">
               <div className="experience-details">
+                <h3>Code4Community</h3>
+                <p>Product Designer</p>
+              </div>
+              <div className="experience-time-place">
+                <p>Boston, MA</p>
+                <p>January 2027 - Present</p>
+              </div>
+            </div>
+
+            <div className="experience">
+              <div className="experience-details">
                 <h3>Sandbox NU</h3>
                 <p>UX Designer for Sightline</p>
               </div>
               <div className="experience-time-place">
                 <p>Boston, MA</p>
-                <p>September 2026 - December 2026</p>
+                <p>December 2026 - Present</p>
               </div>
             </div>
 
@@ -142,7 +251,7 @@ export default function About() {
 
             <div className="experience">
               <div className="experience-details">
-                <h3>The TJX Companies, Inc. | Marshalls</h3>
+                <h3>The TJX Companies, Inc. (Marshalls)</h3>
                 <p>Graphic Design Co-op/Intern</p>
               </div>
               <div className="experience-time-place">

@@ -6,8 +6,11 @@
        Recheck where the artwork ends if the image is re-exported.
        The intro is shifted down with relative offsets, which do not add to the
        flow height, so the extra 3vw keeps the testimony credits at the bottom
-       from being clipped by overflow. */
-    min-height: calc(224.427vw + 3vw);
+       from being clipped by overflow. The 8vw is breathing room in
+       cream between the testimonies and the footer, and the last 5vw makes
+       room for the jobs added after the background was drawn. */
+    min-height: calc(224.427vw + 3vw + 8vw + 5vw);
+    background-color: var(--cream);
     background-size: 100% auto;
     background-position: top center;
     background-repeat: no-repeat;
@@ -68,12 +71,15 @@
     --focus: var(--ink);
 }
 
-.about-buttons .btn,
-.about-buttons .btn:visited {
+/* Secondary only: the primary resume button keeps its cream-on-red from
+   index.css, which these rules would otherwise override (same specificity,
+   loaded later). */
+.about-buttons .btn:not(.btn--primary),
+.about-buttons .btn:not(.btn--primary):visited {
     color: var(--ink);
 }
 
-.about-buttons .btn:hover {
+.about-buttons .btn:not(.btn--primary):hover {
     color: var(--cream);
 }
 
@@ -272,8 +278,11 @@
     margin-top: 2.4vw;
 }
 
-/* Hide profile image on desktop */
-.about-profile-image {
+/* Phone only: the desktop layout has the band and the portrait in its
+   background image. */
+.about-band-m,
+.about-photo-m,
+.about-intro .about-photo-hint {
     display: none;
 }
 
@@ -286,29 +295,117 @@
         
         background-image: none !important;
         background-color: var(--cream) !important;
+        padding-bottom: 64px;
     }
 
-    /* Shown only at this breakpoint; the desktop layout has the portrait in
-       the background image instead. */
+    /* The desktop's dark band, drawn in CSS at the same 9.8 degree slant
+       (17vw of drop across the width). AboutStars reads these two numbers
+       (96vw and 79vw); change them together. */
+    .about-band-m {
+        display: block;
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 96vw;
+        background: var(--ink);
+        clip-path: polygon(0 0, 100% 0, 100% 79vw, 0 96vw);
+    }
+
+    /* The photo is a Polaroid, sitting level on the band, its lower edge
+       crossing the slant. Each shot develops slowly out of the print's dark
+       ground, on load and after every tap; a tap also fires a flash over the
+       screen and shakes the print (about.tsx). A hint under the print says it
+       can be tapped. */
+    .about-photo-m {
+        display: block;
+        position: relative;
+        z-index: 1;
+        width: 74vw;
+        margin: 20vw auto 0;
+        padding: 4vw 4vw 0;
+        border: 1px solid rgba(43, 41, 42, 0.1);
+        border-radius: 3px;
+        background: #FAF8F2;
+        font: inherit;
+        cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    /* The undeveloped film: a dark, slightly warm ground the picture
+       surfaces from. */
+    .about-photo-pic {
+        display: block;
+        position: relative;
+        background: #26241F;
+    }
+
+    /* The flash: the whole screen goes bright and fades straight off. */
+    .about-flash-screen {
+        position: fixed;
+        inset: 0;
+        z-index: 2000;
+        background: #FFFDF7;
+        pointer-events: none;
+        animation: about-flash 0.55s ease-out both;
+    }
+
+    /* The hint sits on the page under the print, which keeps its blank
+       Polaroid strip. */
+    .about-photo-m {
+        padding-bottom: 15vw;
+    }
+
+    /* Centred under the print, at the print's width: the intro's paragraph
+       rules would otherwise give it their width and side padding. */
+    .about-intro .about-photo-hint {
+        display: block;
+        width: 74vw;
+        margin: 3.5vw auto 0;
+        padding: 0;
+        font-family: var(--font-display);
+        font-size: 3.2vw;
+        line-height: 1.2;
+        text-align: center;
+        color: rgba(43, 41, 42, 0.62);
+    }
+
+    .about-photo-m:focus-visible {
+        outline: 2px solid var(--cream);
+        outline-offset: 6px;
+    }
+
     .about-profile-image {
         display: block;
-        width: 90vw;
-        height: 90vw;
-        border-radius: 10px;
+        width: 100%;
+        height: auto;
+        aspect-ratio: 1;
+        border-radius: 0;
         object-fit: cover;
-        margin: 5vw auto 30px auto;
+        animation: about-develop 4.5s cubic-bezier(0.35, 0.1, 0.3, 1) 0.3s both;
+    }
+
+    .about-photo-star {
+        position: absolute;
+        top: -6vw;
+        right: -6vw;
+        width: 15vw;
+        height: 15vw;
+        color: var(--red);
+        animation: about-spin 14s linear infinite;
     }
 
     .about-intro h1 {
         position: static;
         transform: none;
-        font-size: 8vw;
+        font-size: 10vw;
         text-align: left;
-        margin: 20px 0;
-        padding-left: 3vw;
+        margin: 12vw 0 4vw;
+        padding-left: 6vw;
         padding-right: 3vw;
         color: var(--ink);
         opacity: 1 !important;
+        animation: about-fade-up 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) 0.35s both;
     }
 
     .about-intro p {
@@ -455,5 +552,161 @@
         font-size: 4vw;
         margin-top: 10vw;
         text-align: right;
+    }
+}
+
+/* A print coming up out of the dark: shadows first, then colour. */
+/* Instant film: the picture comes up out of the dark as a faint, milky,
+   blue-green ghost, then gains its contrast and its warm colour last. */
+@keyframes about-develop {
+    0% { opacity: 0; filter: saturate(0) contrast(0.5) brightness(1.2) hue-rotate(-25deg) blur(1.5px); }
+    35% { opacity: 0.45; filter: saturate(0.25) contrast(0.6) brightness(1.25) hue-rotate(-20deg) blur(1px); }
+    70% { opacity: 0.85; filter: saturate(0.7) contrast(0.85) brightness(1.08) hue-rotate(-8deg) blur(0.3px); }
+    100% { opacity: 1; filter: none; }
+}
+
+@keyframes about-flash {
+    0% { opacity: 0.95; }
+    100% { opacity: 0; }
+}
+
+@keyframes about-spin {
+    to { transform: rotate(360deg); }
+}
+
+@keyframes about-fade-up {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: none; }
+}
+
+/* Scroll reveals, set up by useScrollReveal. On phones text lifts in and
+   the jobs slide in from the left. */
+@media (max-width: 768px) and (prefers-reduced-motion: no-preference) {
+    .reveal {
+        opacity: 0;
+        translate: 0 28px;
+        transition:
+            opacity 0.7s ease var(--reveal-delay, 0ms),
+            translate 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) var(--reveal-delay, 0ms);
+    }
+
+    .experience.reveal {
+        translate: -32px 0;
+    }
+
+    .reveal.is-in {
+        opacity: 1;
+        translate: 0 0;
+    }
+
+}
+
+/* Desktop: paragraphs rise in. Each section title wipes in from the left,
+   and each job's name and its dates slide in from opposite sides to meet,
+   one row after another down the list. */
+@media (min-width: 769px) and (prefers-reduced-motion: no-preference) {
+    .about-intro > p.reveal,
+    .about-contacticon.reveal {
+        opacity: 0;
+        translate: 0 24px;
+        transition:
+            opacity 0.8s ease var(--reveal-delay, 0ms),
+            translate 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) var(--reveal-delay, 0ms);
+    }
+
+    .about-intro > p.reveal.is-in,
+    .about-contacticon.reveal.is-in {
+        opacity: 1;
+        translate: 0 0;
+    }
+
+    .experience-title.reveal h2 {
+        clip-path: inset(0 100% 0 0);
+        transition: clip-path 0.9s cubic-bezier(0.5, 0, 0.2, 1) var(--reveal-delay, 0ms);
+    }
+
+    .experience-title.reveal.is-in h2 {
+        clip-path: inset(0 -0.2em 0 0);
+    }
+
+    .experience.reveal .experience-details,
+    .experience.reveal .experience-time-place {
+        opacity: 0;
+        transition:
+            opacity 0.7s ease calc(var(--reveal-delay, 0ms) + 150ms),
+            translate 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) calc(var(--reveal-delay, 0ms) + 150ms);
+    }
+
+    .experience.reveal .experience-details { translate: -40px 0; }
+    .experience.reveal .experience-time-place { translate: 40px 0; }
+
+    .experience.reveal.is-in .experience-details,
+    .experience.reveal.is-in .experience-time-place {
+        opacity: 1;
+        translate: 0 0;
+    }
+}
+
+/* Testimonies, at every width: the red frame draws itself in, then the quote
+   marks pop in. On phones each frame grows out of its two corners. On
+   desktop the three run one after another, left to right (the stagger comes
+   from about.tsx), and each frame wipes in from the left, its words
+   following. */
+@media (prefers-reduced-motion: no-preference) {
+    .testimony.reveal .testimony-quote::before,
+    .testimony.reveal .testimony-quote::after {
+        transition: clip-path 0.9s cubic-bezier(0.5, 0, 0.2, 1) calc(var(--reveal-delay, 0ms) + 200ms);
+    }
+
+    .testimony.reveal .testimony-quote::before { clip-path: inset(0 0 100% 100%); }
+    .testimony.reveal .testimony-quote::after { clip-path: inset(100% 100% 0 0); }
+
+    .testimony.reveal.is-in .testimony-quote::before,
+    .testimony.reveal.is-in .testimony-quote::after {
+        clip-path: inset(0 0 0 0);
+    }
+
+    .testimony.reveal .quote-mark {
+        scale: 0;
+        transition: scale 0.5s cubic-bezier(0.3, 1.6, 0.5, 1) calc(var(--reveal-delay, 0ms) + 700ms);
+    }
+
+    .testimony.reveal.is-in .quote-mark {
+        scale: 1;
+    }
+}
+
+@media (min-width: 769px) and (prefers-reduced-motion: no-preference) {
+    .testimony.reveal .testimony-quote::before,
+    .testimony.reveal .testimony-quote::after {
+        clip-path: inset(0 100% 0 0);
+        transition-duration: 1.1s;
+    }
+
+    .testimony.reveal .testimony-quote p,
+    .testimony.reveal .testimony-name {
+        opacity: 0;
+        transition: opacity 0.8s ease calc(var(--reveal-delay, 0ms) + 600ms);
+    }
+
+    .testimony.reveal.is-in .testimony-quote p,
+    .testimony.reveal.is-in .testimony-name {
+        opacity: 1;
+    }
+
+    .testimony.reveal .quote-mark {
+        transition-delay: calc(var(--reveal-delay, 0ms) + 1000ms);
+    }
+}
+
+@media (max-width: 768px) and (prefers-reduced-motion: reduce) {
+    .about-profile-image,
+    .about-photo-star,
+    .about-intro h1 {
+        animation: none;
+    }
+
+    .about-flash-screen {
+        display: none;
     }
 }
