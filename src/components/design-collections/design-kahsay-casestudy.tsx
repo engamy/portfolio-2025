@@ -347,11 +347,11 @@ export default function DesignKahsayCasestudy() {
       theme={{ accent: '#0F5C46', hero: '#0A4133', tint: '#D9C08A', deep: '#0F5C46' }}
       sections={SECTIONS}
       title="Kahsay"
-      subtitle="Designing a brand identity for a foodtech startup"
       heroMedia={
         <HeroImage src={k('tongue-logo.png')} alt="The Kahsay logo, a smiling face with a red tongue" />
       }
       meta={meta}
+      outcome="Designing a brand identity for a foodtech startup"
     >
       <Section id="overview">
         <Col>

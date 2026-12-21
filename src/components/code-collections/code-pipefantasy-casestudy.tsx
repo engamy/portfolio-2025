@@ -113,7 +113,6 @@ export default function CodePipeFantasyCasestudy() {
       theme={{ accent: '#2b7a3a', hero: '#1c271f', tint: '#b9ecba', deep: '#2b7a3a' }}
       sections={SECTIONS}
       title="Pipe Fantasy"
-      subtitle="Implementing a timed puzzle game in Racket"
       heroMedia={<Video src={`${CODE}/pipefantasy-loop.mp4`} label="Pipe Fantasy gameplay: green goo flowing through placed pipes" />}
       meta={[
         { label: 'Timeline', value: 'Fall 2023' },
@@ -122,8 +121,8 @@ export default function CodePipeFantasyCasestudy() {
         { label: 'Stack', value: 'Racket (Intermediate Student Language with lambda), 2htdp/image, 2htdp/universe' },
         { label: 'Code', value: <ExternalLink href={REPO}>GitHub repo</ExternalLink> }
       ]}
-      outcome="A timed pipe-laying game with a live score, covered by 68 check-expect tests."
-      impact="My lab partner and I built the whole game as pure functions over a handful of data definitions, written as recursion over lists and higher-order functions."
+      outcome="Building a timed pipe-laying puzzle game in Racket"
+      impact="My lab partner and I wrote the whole game, live score included, as pure functions over a handful of data definitions, using recursion over lists and higher-order functions, and covered it with 68 check-expect tests."
       skip={{ id: 'skills', label: 'Skip to the skills' }}
     >
       <Section id="overview">

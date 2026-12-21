@@ -1,4 +1,5 @@
 import React, { useEffect, useRef } from 'react';
+import HeroTags from '../page-components/HeroTags';
 import '../mainpages/design-style.css';
 import './design-sightline-casestudy.css';
 import { useDarkMode } from '../../contexts/DarkModeContext';
@@ -355,17 +356,7 @@ export default function DesignSightlineCasestudy() {
       <header className="sl-hero">
         <div className="sl-hero-head">
           <h1 className="sl-hero-title">Sightline</h1>
-          <p className="sl-hero-sub">
-            Designing a citizen science app for disaster reporting
-          </p>
-          {/* Decorative: the title already names the app. */}
-          <img
-            className="sl-hero-logo"
-            src={getAssetPath(`${SIGHTLINE}/sightline-logo.png`)}
-            alt=""
-            width={192}
-            height={192}
-          />
+          <HeroTags slug="sightline" />
         </div>
 
         {/* The four overview screens, pulled up over the bottom of the title. */}
@@ -412,7 +403,7 @@ export default function DesignSightlineCasestudy() {
               whether a report starts with evidence or with photos.
             </p>
             <a href="#final-flow" className="sl-skip" onClick={scrollToId('final-flow')}>
-              Skip to the final flow <span aria-hidden="true">→</span>
+              Skip to the final flow <span aria-hidden="true">↓</span>
             </a>
           </div>
         </div>

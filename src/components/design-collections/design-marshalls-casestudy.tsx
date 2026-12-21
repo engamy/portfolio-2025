@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import HeroTags from '../page-components/HeroTags';
 import '../mainpages/design-style.css';
 import './design-marshalls-casestudy.css';
 import { useDarkMode } from '../../contexts/DarkModeContext';
@@ -232,9 +233,7 @@ export default function DesignMarshallsCasestudy() {
       <header className="mx-hero">
         <div className="mx-hero-head">
           <h1 className="mx-hero-title">Marshalls</h1>
-          <p className="mx-hero-sub">
-            Retail design for marshalls.com and 1,200+ stores
-          </p>
+          <HeroTags slug="marshalls-trend-shop" />
         </div>
 
         {/* The proposed Trend Shop header, pulled up over the bottom of the title. */}
@@ -295,7 +294,7 @@ export default function DesignMarshallsCasestudy() {
               </li>
             </ul>
             <a href="#trend-shop" className="mx-skip" onClick={scrollToId('trend-shop')}>
-              Skip to the Trend Shop <span aria-hidden="true">→</span>
+              Skip to the Trend Shop <span aria-hidden="true">↓</span>
             </a>
           </div>
         </div>

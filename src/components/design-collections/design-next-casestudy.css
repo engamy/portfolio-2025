@@ -54,16 +54,6 @@
   padding: 0 6vw;
 }
 
-/* The descriptor sits above the name, which is the large type. */
-.vx-hero-sub {
-  order: -1;
-  margin: 0 0 1.4vw;
-  font-family: var(--font-display);
-  font-size: 1.35vw;
-  font-style: italic;
-  opacity: 0.8;
-}
-
 .vx-hero-title {
   margin: 0;
   font-family: var(--font-display);
@@ -418,7 +408,6 @@
     --vx-col: 64vw;
   }
 
-  .vx-hero-sub { font-size: 2vw; }
   .vx-outcome { font-size: 2.7vw; }
   .vx-skip { padding: 1.2vw 2.2vw; }
   .next-content h2 { font-size: 3.4vw; }
@@ -437,11 +426,6 @@
 
   .vx-hero {
     padding-top: 18vw;
-  }
-
-  .vx-hero-sub {
-    font-size: 4vw;
-    margin-bottom: 3vw;
   }
 
   .vx-hero-title {

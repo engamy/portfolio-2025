@@ -106,7 +106,6 @@ export default function CodeMinesweeperCasestudy() {
       theme={{ accent: '#2a4fa8', hero: '#24242a', tint: '#f5c58c', deep: '#2a4fa8' }}
       sections={SECTIONS}
       title="Minesweeper"
-      subtitle="Rebuilding a classic with a recursive flood fill"
       heroMedia={<Video src={`${CODE}/minesweeper.mp4`} label="Minesweeper gameplay: cells uncovering and flags being placed" />}
       meta={[
         { label: 'Timeline', value: 'Fall 2024' },
@@ -114,7 +113,7 @@ export default function CodeMinesweeperCasestudy() {
         { label: 'Stack', value: 'Java SE 11, javalib world library, Tester library, Eclipse' },
         { label: 'Code', value: <ExternalLink href={REPO}>GitHub repo</ExternalLink> }
       ]}
-      outcome="A playable Minesweeper in Java, with flagging, a recursive flood fill, and win and loss screens."
+      outcome="Rebuilding a classic game with a recursive flood fill in Java"
       impact="The board is a grid of cells that each hold links to their neighbours. That turns counting nearby mines and opening empty areas into short methods on a single cell."
       skip={{ id: 'skills', label: 'Skip to the skills' }}
     >

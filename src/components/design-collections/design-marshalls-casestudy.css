@@ -64,16 +64,6 @@
   padding: 0 6vw;
 }
 
-/* The descriptor sits above the name, which is the large type. */
-.mx-hero-sub {
-  order: -1;
-  margin: 0 0 1.4vw;
-  font-family: var(--font-display);
-  font-size: 1.35vw;
-  font-style: italic;
-  opacity: 0.8;
-}
-
 .mx-hero-title {
   margin: 0;
   font-family: var(--font-display);
@@ -532,7 +522,6 @@
     --mx-col: 64vw;
   }
 
-  .mx-hero-sub { font-size: 2vw; }
   .mx-outcome { font-size: 2.7vw; }
   .mx-skip { padding: 1.2vw 2.2vw; }
   .mx-content h2 { font-size: 3.4vw; }
@@ -554,11 +543,6 @@
   }
 
   .mx-hero { padding-top: 18vw; }
-
-  .mx-hero-sub {
-    font-size: 4vw;
-    margin-bottom: 3vw;
-  }
 
   .mx-hero-title { font-size: 19vw; }
 

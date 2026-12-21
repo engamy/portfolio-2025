@@ -1,0 +1,29 @@
+/* Outlined chips above a case study title, in the hero's own text colour,
+   at the size of the tags on the Projects page cards. The hero heads are flex
+   columns with the title as the large type, so the chips take the slot above
+   it. */
+.hero-tags {
+  order: -1;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.4rem;
+  margin: 0 0 1.4vw;
+  padding: 0;
+  list-style: none;
+}
+
+.hero-tags li {
+  padding: 0.15rem 0.75rem;
+  border: 1.5px solid currentColor;
+  border-radius: var(--pill-radius);
+  font-family: var(--font-body);
+  font-size: 0.82rem;
+  font-weight: var(--pill-weight);
+  line-height: 1.4;
+  opacity: 0.85;
+}
+
+@media (max-width: 768px) {
+  .hero-tags { margin-bottom: 3vw; }
+}

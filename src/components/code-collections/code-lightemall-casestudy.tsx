@@ -151,7 +151,6 @@ export default function CodeLightEmAllCasestudy() {
       theme={{ accent: '#7d6300', hero: '#26241f', tint: '#ffe27a', deep: '#7d6300' }}
       sections={SECTIONS}
       title="LightEmAll"
-      subtitle="Generating solvable puzzles with Kruskal's algorithm"
       heroMedia={<Video src={`${CODE}/lightemall.mp4`} label="LightEmAll gameplay: tiles rotating and wires lighting up yellow" />}
       meta={[
         { label: 'Timeline', value: 'Spring 2024' },
@@ -159,8 +158,8 @@ export default function CodeLightEmAllCasestudy() {
         { label: 'Stack', value: 'Java SE 11, javalib world library, Tester library, Eclipse' },
         { label: 'Code', value: <ExternalLink href={REPO}>GitHub repo</ExternalLink> }
       ]}
-      outcome="Randomly generated puzzle boards that can always be solved."
-      impact="Every board is a minimum spanning tree built with Kruskal’s algorithm over random edge weights, so each game is new and every tile can be connected. A depth-first search relights the board after every move."
+      outcome="Generating solvable puzzles with Kruskal’s algorithm"
+      impact="Every board is a minimum spanning tree over random edge weights, so each game is new and every tile can be connected. A depth-first search relights the board after every move."
       skip={{ id: 'skills', label: 'Skip to the skills' }}
     >
       <Section id="overview">

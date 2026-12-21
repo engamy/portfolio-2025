@@ -540,3 +540,11 @@
   .cs-content h4 { margin: 6vw 0 2vw; }
   .cs-chips { margin-top: 4vw; }
 }
+
+/* A headline with no byline or skip link beside it: centred across the band,
+   above the meta columns. */
+.cs-hero-band--meta .cs-outcome--center {
+  margin: 0 0 1vw;
+  text-align: center;
+  text-wrap: balance;
+}

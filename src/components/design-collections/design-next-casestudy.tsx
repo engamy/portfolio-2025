@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import HeroTags from '../page-components/HeroTags';
 import '../mainpages/design-style.css';
 import './design-next-casestudy.css';
 import { useDarkMode } from '../../contexts/DarkModeContext';
@@ -97,9 +98,7 @@ export default function DesignNextCasestudy() {
       <header className="vx-hero">
         <div className="vx-hero-head">
           <h1 className="vx-hero-title">Harbor v2.0</h1>
-          <p className="vx-hero-sub">
-            Software consulting for membrane filtration production
-          </p>
+          <HeroTags slug="via-separations" />
         </div>
 
         <figure className="vx-hero-media">
@@ -150,7 +149,7 @@ export default function DesignNextCasestudy() {
               </li>
             </ul>
             <a href="#reflection" className="vx-skip" onClick={scrollToId('reflection')}>
-              Skip to reflection <span aria-hidden="true">→</span>
+              Skip to reflection <span aria-hidden="true">↓</span>
             </a>
           </div>
         </div>

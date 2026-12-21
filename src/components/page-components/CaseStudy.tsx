@@ -5,6 +5,7 @@ import { useDarkMode } from '../../contexts/DarkModeContext';
 import { usePageMode } from '../../hooks/usePageMode';
 import { useSingleImageLightbox } from '../../hooks/useLightbox';
 import { getAssetPath } from '../../utils/assetUtils';
+import HeroTags from './HeroTags';
 import ImageLightbox from './ImageLightbox';
 import SectionTicks, { scrollToId, TickSection } from './SectionTicks';
 
@@ -128,12 +129,16 @@ export default function CaseStudy({
         <header className="cs-hero">
           <div className="cs-hero-head">
             <h1 className="cs-hero-title">{title}</h1>
+            {/* Above the title (order -1), then the subtitle. */}
+            <HeroTags />
             {subtitle && <p className="cs-hero-sub">{subtitle}</p>}
           </div>
 
           {heroMedia && <div className="cs-hero-media">{heroMedia}</div>}
 
-          <div className={`cs-hero-band${outcome || impact || skip ? '' : ' cs-hero-band--meta'}`}>
+          <div className={`cs-hero-band${impact || skip ? '' : ' cs-hero-band--meta'}`}>
+            {/* A headline with nothing beside it centres over the meta. */}
+            {outcome && !impact && !skip && <p className="cs-outcome cs-outcome--center">{outcome}</p>}
             <dl className="cs-meta">
               {meta.map(m => (
                 <div key={m.label}>
@@ -143,13 +148,13 @@ export default function CaseStudy({
               ))}
             </dl>
 
-            {(outcome || impact || skip) && (
+            {(impact || skip) && (
               <div className="cs-hero-outcome">
                 {outcome && <p className="cs-outcome">{outcome}</p>}
                 {impact && <p className="cs-impact">{impact}</p>}
                 {skip && (
                   <a href={`#${skip.id}`} className="cs-skip" onClick={scrollToId(skip.id)}>
-                    {skip.label} <span aria-hidden="true">→</span>
+                    {skip.label} <span aria-hidden="true">↓</span>
                   </a>
                 )}
               </div>

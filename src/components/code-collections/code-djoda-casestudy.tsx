@@ -70,7 +70,6 @@ export default function CodeDjodaCasestudy() {
       theme={{ accent: '#3340c4', hero: '#1d1d20', tint: '#ecf170', deep: '#3340c4' }}
       sections={SECTIONS}
       title="Djoda"
-      subtitle="An interactive 3D spine for a wellness startup"
       heroMedia={
         <HeroImage
           src={`${SHOTS}/djoda-hero.jpg`}
@@ -86,8 +85,8 @@ export default function CodeDjodaCasestudy() {
         },
         { label: 'Stack', value: 'React, Three.js with React Three Fiber and Drei, CSS' },
       ]}
-      outcome="A marketing site for Corsey, Djoda’s posture-tracking seat cover, built around a 3D spine visitors can explore."
-      impact="We built the site in React from the designers’ Figma files, meeting with the client weekly to review progress and fold in feedback."
+      outcome="Building an interactive 3D spine for a wellness startup’s site"
+      impact="On a team of four, we built the marketing site for Corsey, Djoda’s posture-tracking seat cover, in React from the designers’ Figma files, meeting with the client weekly to review progress and fold in feedback."
       skip={{ id: 'spine', label: 'Try the 3D spine' }}
     >
       <Section id="overview">

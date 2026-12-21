@@ -121,6 +121,45 @@ This is a designer's portfolio. Avoid the visual clichés that make a site read 
 - All-caps labels with wide letter-spacing (eyebrows, kickers, field labels, small
   captions). Never set `text-transform: uppercase` together with a large
   `letter-spacing`. If a label needs to recede, use size, weight, or opacity.
+- Horizontal lines as separators (rules between list items, borders above
+  blocks, dividers between sections). Leave the space blank unless a line is
+  genuinely needed.
+
+## Case study styling
+
+Case studies are built on `src/components/page-components/CaseStudy.tsx`. The
+Mooni, Sinsear and Cup News pages are the current reference. Follow these rules
+when writing or restyling one:
+
+- **Margins.** Anything made of text (paragraphs, lists, statements, term
+  pairs, small boxes of bullets) sits inside `<Col>`, the reading column, so its
+  edges line up with the heading and prose above it. `<Frame>` is for images,
+  galleries and carousels only. A text block that breaks out of the column at
+  random reads as out of place.
+- **Insight boxes.** `<Pull>` holds an insight only: something the designer
+  realized from research, critique or the process. Never put a tagline, a
+  slogan, a pitch line or ad copy in it. Use the default panel style.
+- **Lists.** For skimmable lists of points, pillars, pain points or next
+  steps, use the numbered-circle list (`NumberedTerms` on each page, e.g.
+  `mn-numbered` / `cn-numbered`). Short groups of facts can go in plain bullets,
+  in a small soft-colored box if two groups need to sit side by side.
+- **Fewer words, more visuals.** When a point comes from research, show the
+  evidence (photos, screenshots, the designer's own boards) and cut the prose
+  to what the image cannot say.
+- **Image scale.** Finished work runs at full frame width. Sketches, mind maps,
+  references and supporting images run smaller (a `max-width` on the frame),
+  so they don't compete with the final pieces.
+- **Scans and white grounds.** Photos of paper and art on white get
+  `mix-blend-mode: multiply` so they sit on the cream page. Clean scans up first
+  (crop, brighten, remove binder holes and shadows).
+- **Raw research pages.** Don't drop in the designer's research or process
+  documents as-is. Write the points out and design them on the page.
+- **Outside images.** Credit anything that isn't the designer's own work in its
+  caption, with a link to the source.
+- **Skip link.** Point the hero's skip button at the final work, and label it
+  plainly ("Skip to the final presentation").
+- **Fonts.** Use the site's own faces for everything. A brand's fonts appear
+  only in its type specimen.
 
 ## Writing style
 

@@ -232,7 +232,6 @@ export default function CodeThreeTriosCasestudy() {
       theme={{ accent: '#2f6fb8', hero: '#1b1b2b', tint: '#faa0a0', deep: '#1b1b2b' }}
       sections={SECTIONS}
       title="Three Trios"
-      subtitle="Architecting a two-player card game with AI opponents"
       heroMedia={<Video src={`${CODE}/threetrios-loop.mp4`} label="Three Trios game board mid-play" />}
       meta={[
         { label: 'Timeline', value: 'Fall 2024, Object-Oriented Design' },
@@ -251,8 +250,8 @@ export default function CodeThreeTriosCasestudy() {
           )
         }
       ]}
-      outcome="A playable Red vs. Blue card game for human or AI players on configurable boards, covered by 98 JUnit tests."
-      impact="The game is split into a model, views and controllers, with two AI strategies behind one interface. In the last assignment, another team's view ran on top of our model through a set of adapters."
+      outcome="Architecting a two-player card game with AI opponents"
+      impact="With a partner, I split a Red vs. Blue card game into a model, views and controllers, with two AI strategies behind one interface and 98 JUnit tests. In the last assignment, another team's view ran on top of our model through a set of adapters."
       skip={{ id: 'architecture', label: 'Skip to the architecture' }}
     >
       <Section id="overview">

@@ -74,25 +74,6 @@
   padding: 0 6vw;
 }
 
-/* The app icon and the descriptor sit above the name, which is the large
-   type. */
-.sl-hero-logo {
-  order: -2;
-  display: block;
-  width: 4rem;
-  height: 4rem;
-  margin-bottom: 1.4vw;
-}
-
-.sl-hero-sub {
-  order: -1;
-  margin: 0 0 1.4vw;
-  font-family: var(--font-display);
-  font-size: 1.35vw;
-  font-style: italic;
-  opacity: 0.8;
-}
-
 .sl-hero-title {
   margin: 0;
   font-family: var(--font-display);
@@ -971,7 +952,6 @@
     --sl-col: 64vw;
   }
 
-  .sl-hero-sub { font-size: 2vw; }
   .sl-outcome { font-size: 2.7vw; }
   .sl-skip { padding: 1.2vw 2.2vw; }
   .sl-content h2 { font-size: 3.4vw; }
@@ -1071,17 +1051,6 @@
 
   .sl-hero {
     padding-top: 18vw;
-  }
-
-  .sl-hero-logo {
-    width: 3rem;
-    height: 3rem;
-    margin-bottom: 3vw;
-  }
-
-  .sl-hero-sub {
-    font-size: 4vw;
-    margin-bottom: 3vw;
   }
 
   .sl-hero-title {

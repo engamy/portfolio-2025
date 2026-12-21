@@ -1,0 +1,394 @@
+/* Cup News case study. Colors are sampled from the presentation pages: the
+   Cup Noodles red, the orange page ground and the gold rim pattern. The page
+   uses the site's own faces. Text components stay inside the reading column;
+   only images use the wider frame. No rules as separators: space does that. */
+
+.cn-casestudy {
+  --cn-red: #D92128;
+  --cn-orange: #C2532F;
+  --cn-gold: #DCA763;
+  --cn-ink: #3A1A12;
+  --cn-muted: rgba(58, 26, 18, 0.62);
+  --cn-box: #F8F6F1;
+}
+
+/* Fewer one-word last lines. */
+.cn-casestudy p,
+.cn-casestudy li {
+  text-wrap: pretty;
+}
+
+/* White multiplies away into the cream page. */
+.cn-casestudy .cn-multiply img {
+  mix-blend-mode: multiply;
+  border: none;
+}
+
+/* ---------- Mind map ---------- */
+
+.cn-casestudy .cn-mindmap {
+  max-width: 30vw;
+}
+
+/* ---------- Touchpoints ---------- */
+
+.cn-casestudy .cn-touch {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.2vw;
+  margin-top: 1.6vw;
+}
+
+.cn-casestudy .cn-touch-box {
+  padding: 1.6vw 1.8vw;
+  border-radius: var(--radius);
+  background-color: var(--cn-box);
+}
+
+.cn-casestudy .cn-touch-head {
+  margin: 0 0 0.6rem;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--cn-ink);
+}
+
+.cn-casestudy .cs-col .cn-touch-box ul {
+  margin: 0;
+  padding-left: 1.1rem;
+}
+
+.cn-casestudy .cs-col .cn-touch-box li {
+  margin: 0.3rem 0;
+  font-size: 0.92rem;
+  line-height: 1.45;
+  color: var(--cn-ink);
+}
+
+/* ---------- Research images ---------- */
+
+.cn-casestudy .cn-proof {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr;
+  gap: 1.2vw;
+}
+
+.cn-casestudy .cn-proof figure {
+  margin: 0;
+}
+
+.cn-casestudy .cn-proof img {
+  width: 100%;
+  height: 17vw;
+  object-fit: cover;
+}
+
+/* The product page and the ad share one height. */
+.cn-casestudy .cn-proof-pair {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 2vw;
+}
+
+.cn-casestudy .cn-proof-pair figure {
+  margin: 0;
+}
+
+.cn-casestudy .cn-proof-pair img {
+  height: 32vw;
+  width: auto;
+}
+
+/* The final pages, stacked in order. */
+.cn-casestudy .cn-pages {
+  display: grid;
+  gap: 3vw;
+}
+
+.cn-casestudy .cn-pages figure {
+  margin: 0;
+}
+
+/* ---------- The ritual ----------
+   Two rows of gold bars like the cup's rim, around the one number every cup
+   is built on. */
+
+.cn-casestudy .cn-ritual {
+  margin: 4vw 0;
+}
+
+.cn-rim {
+  height: 1.8vw;
+  min-height: 14px;
+  background:
+    repeating-linear-gradient(90deg, var(--cn-gold) 0 0.9vw, transparent 0.9vw 1.5vw) top / 100% 58% no-repeat,
+    repeating-linear-gradient(90deg, var(--cn-gold) 0 0.9vw, transparent 0.9vw 1.5vw) bottom / 100% 28% no-repeat;
+}
+
+.cn-ritual-body {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 2.5vw;
+  padding: 2.4vw 0.5vw;
+}
+
+.cn-casestudy .cs-col .cn-ritual-figure {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 8vw;
+  font-weight: 700;
+  line-height: 0.85;
+  letter-spacing: -0.06em;
+  color: var(--cn-red);
+}
+
+.cn-casestudy .cn-ritual-figure span {
+  margin-left: 0.4vw;
+  font-size: 2.2vw;
+  letter-spacing: -0.03em;
+}
+
+.cn-casestudy .cs-col .cn-ritual-text {
+  margin: 0;
+  line-height: 1.6;
+  color: var(--cn-ink);
+}
+
+/* ---------- Voice ---------- */
+
+.cn-casestudy .cn-voice {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3vw;
+  margin: 1.4vw 0 1.6vw;
+}
+
+.cn-casestudy .cs-col .cn-voice-setting {
+  margin: 0;
+  font-size: 0.95rem;
+  color: var(--cn-muted);
+}
+
+.cn-casestudy .cs-col .cn-voice-word {
+  margin: 0.2rem 0 0.5rem;
+  font-family: var(--font-display);
+  font-size: 3.4vw;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.05em;
+  color: var(--cn-ink);
+}
+
+.cn-casestudy .cs-col .cn-voice-text {
+  margin: 0;
+  line-height: 1.5;
+  color: var(--cn-ink);
+}
+
+/* ---------- Drawings ---------- */
+
+/* The Cuphead reference and my sketches at one height. */
+.cn-casestudy .cn-start {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 2vw;
+}
+
+.cn-casestudy .cn-start figure {
+  margin: 0;
+}
+
+.cn-casestudy .cn-start img {
+  height: 20vw;
+  width: auto;
+}
+
+.cn-casestudy .cn-ways {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.2vw;
+  max-width: 56vw;
+}
+
+.cn-casestudy .cn-way,
+.cn-casestudy .cn-piece,
+.cn-casestudy .cn-logo {
+  margin: 0;
+}
+
+.cn-casestudy .cn-way img,
+.cn-casestudy .cn-piece img,
+.cn-casestudy .cn-logo img {
+  border: none;
+  border-radius: 0;
+}
+
+.cn-casestudy .cn-way img {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 1.4vw;
+  border-radius: var(--radius);
+  background-color: var(--cn-box);
+}
+
+.cn-casestudy .cn-way--dark img {
+  background-color: var(--cn-orange);
+}
+
+.cn-casestudy .cn-pieces {
+  max-width: 56vw;
+  align-items: center;
+}
+
+.cn-casestudy .cn-pieces .cn-piece:last-child img {
+  display: block;
+  max-width: 62%;
+  margin: 0 auto;
+}
+
+.cn-casestudy .cn-logos {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 8vw;
+}
+
+.cn-casestudy .cn-logo {
+  text-align: center;
+}
+
+.cn-casestudy .cn-logo img {
+  height: 7vw;
+  width: auto;
+}
+
+/* ---------- Numbered lists ---------- */
+
+.cn-numbered {
+  display: grid;
+  gap: 1.6vw;
+  margin: 1.6vw 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cn-numbered li {
+  display: grid;
+  grid-template-columns: 2.6rem minmax(0, 1fr);
+  column-gap: 1.2rem;
+  align-items: start;
+}
+
+.cn-numbered-num {
+  display: grid;
+  place-items: center;
+  width: 2.6rem;
+  height: 2.6rem;
+  border: 1.5px solid var(--cn-red);
+  border-radius: 50%;
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--cn-red);
+}
+
+.cn-casestudy .cs-col .cn-numbered-term {
+  margin: 0.3rem 0;
+  font-family: var(--font-display);
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--cn-ink);
+}
+
+.cn-casestudy .cs-col .cn-numbered-text {
+  margin: 0;
+  line-height: 1.7;
+}
+
+/* ---------- Tablet ---------- */
+
+@media (max-width: 1152px) {
+  .cn-casestudy .cn-mindmap { max-width: 40vw; }
+  .cn-casestudy .cs-col .cn-voice-word { font-size: 4.4vw; }
+  .cn-casestudy .cn-start img { height: 26vw; }
+  .cn-casestudy .cn-proof-pair img { height: 40vw; }
+  .cn-casestudy .cn-ways,
+  .cn-casestudy .cn-pieces { max-width: 72vw; }
+}
+
+/* ---------- Mobile ---------- */
+
+@media (max-width: 768px) {
+  .cn-casestudy .cn-mindmap { max-width: 70vw; }
+
+  .cn-casestudy .cn-touch {
+    grid-template-columns: 1fr;
+    gap: 3vw;
+    margin-top: 4vw;
+  }
+
+  .cn-casestudy .cn-touch-box { padding: 5vw; }
+
+  .cn-casestudy .cn-proof {
+    grid-template-columns: 1fr 1fr;
+    gap: 3vw;
+  }
+
+  .cn-casestudy .cn-proof-wide { grid-column: 1 / -1; }
+  .cn-casestudy .cn-proof img { height: 40vw; }
+
+  .cn-rim { height: 4vw; }
+  .cn-ritual-body { gap: 4vw; padding: 5vw 1vw; }
+  .cn-casestudy .cs-col .cn-ritual-figure { font-size: 20vw; }
+  .cn-casestudy .cn-ritual-figure span { font-size: 6vw; }
+
+
+  .cn-casestudy .cn-voice { gap: 5vw; margin: 4vw 0 5vw; }
+  .cn-casestudy .cs-col .cn-voice-word { font-size: 9vw; }
+
+  .cn-casestudy .cn-start { gap: 3vw; }
+  .cn-casestudy .cn-start img { height: 48vw; }
+  .cn-casestudy .cn-proof-pair { gap: 3vw; }
+  .cn-casestudy .cn-proof-pair img { height: 60vw; }
+  .cn-casestudy .cn-pages { gap: 5vw; }
+
+  .cn-casestudy .cn-ways,
+  .cn-casestudy .cn-pieces { max-width: none; }
+
+  .cn-casestudy .cn-ways { grid-template-columns: 1fr 1fr; gap: 3vw; }
+  .cn-casestudy .cn-way img { padding: 3vw; }
+
+  .cn-casestudy .cn-logos { gap: 10vw; }
+  .cn-casestudy .cn-logo img { height: 16vw; }
+
+  .cn-numbered { gap: 6vw; margin-top: 5vw; }
+}
+
+/* ---------- Additions ---------- */
+
+.cn-casestudy .cs-col .cn-mission {
+  margin-top: 2.4vw;
+}
+
+/* The Instagram ad in a phone bezel, like the Sightline screens. The
+   screenshot already has its status bar, so the frame is a bezel only.
+   border-box keeps it the same total height as the product page. */
+.cn-casestudy .cn-proof-pair .cn-phone img {
+  box-sizing: border-box;
+  border: 0.35vw solid #1c1f1d;
+  border-radius: 2.6vw;
+  background-color: #1c1f1d;
+}
+
+@media (max-width: 1152px) {
+  .cn-casestudy .cn-proof-pair .cn-phone img { border-width: 0.45vw; border-radius: 3.3vw; }
+}
+
+@media (max-width: 768px) {
+  .cn-casestudy .cs-col .cn-mission { margin-top: 6vw; }
+  .cn-casestudy .cn-proof-pair .cn-phone img { border-width: 0.8vw; border-radius: 5vw; }
+}

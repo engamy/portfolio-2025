@@ -18,6 +18,7 @@ import DesignNextCasestudy from './components/design-collections/design-next-cas
 import DesignKahsayCasestudy from './components/design-collections/design-kahsay-casestudy';
 import DesignSinsearCasestudy from './components/design-collections/design-sinsear-casestudy';
 import DesignMooniCasestudy from './components/design-collections/design-mooni-casestudy';
+import DesignCupnewsCasestudy from './components/design-collections/design-cupnews-casestudy';
 import DesignSightlineCasestudy from './components/design-collections/design-sightline-casestudy';
 import DesignMentorMatcherCasestudy from './components/design-collections/design-mentormatcher-casestudy';
 import CodeThreeTriosCasestudy from './components/code-collections/code-threetrios-casestudy';
@@ -105,6 +106,7 @@ const AppContent: React.FC = () => {
         <Route path="/kahsay" element={<DesignKahsayCasestudy />} />
         <Route path="/sinsear" element={<DesignSinsearCasestudy />} />
         <Route path="/mooni" element={<DesignMooniCasestudy />} />
+        <Route path="/cup-news" element={<DesignCupnewsCasestudy />} />
         <Route path="/sightline" element={<DesignSightlineCasestudy />} />
         <Route path="/mentor-matcher" element={<DesignMentorMatcherCasestudy />} />
         <Route path="/three-trios" element={<CodeThreeTriosCasestudy />} />

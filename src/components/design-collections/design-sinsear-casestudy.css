@@ -256,3 +256,13 @@
     scroll-snap-align: start;
   }
 }
+
+/* The name tests sit narrower than a full frame, so the type reads at about
+   the size it was set. */
+.ss-casestudy .ss-names {
+  max-width: 46vw;
+}
+
+@media (max-width: 768px) {
+  .ss-casestudy .ss-names { max-width: none; }
+}

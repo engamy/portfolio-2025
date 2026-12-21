@@ -152,7 +152,6 @@ export default function DesignMentorMatcherCasestudy() {
       theme={{ accent: '#0b2266', hero: '#031c45', tint: '#cfe8d4', deep: '#0b2266' }}
       sections={SECTIONS}
       title="Mentor Matcher"
-      subtitle="Designing and building transparent, capacity-aware matching"
       heroMedia={
         <HeroImage
           src={`${MM}/mm-mentee-round2.jpg`}
@@ -165,8 +164,8 @@ export default function DesignMentorMatcherCasestudy() {
         { label: 'Client', value: 'Khoury Staff Council, Northeastern University' },
         { label: 'Tools', value: 'Figma, TypeScript, React, Material UI' }
       ]}
-      outcome="Mentor Matcher v2.0, with mentor capacity and match reasoning shown to mentors, mentees and admins."
-      impact="I designed the match screens for all three roles in Figma, then built them in React. The second round of wireframes shipped nearly unchanged."
+      outcome="Designing and building transparent, capacity-aware mentor matching"
+      impact="For Mentor Matcher v2.0, I designed the match screens for mentors, mentees and admins in Figma, showing each mentor’s capacity and the reasoning behind every match, then built them in React. The second round of wireframes shipped nearly unchanged."
       skip={{ id: 'build', label: 'Skip to the build' }}
     >
       <Section id="overview">

@@ -116,7 +116,8 @@ const MULTIPLY = new Set([
   'sketch-mood-drink-v2.jpg',
   'sketch-mouth-on-fire-v2.jpg',
   'logo-sketch-v2.jpg',
-  'moodboard-amy.jpg'
+  'moodboard-amy.jpg',
+  'name-tests.png'
 ]);
 
 // Display and body faces from the brand, loaded only on this page.
@@ -153,7 +154,6 @@ export default function DesignSinsearCasestudy() {
       theme={{ accent: '#E42828', hero: '#101814', tint: '#F4EC30', deep: '#101814', panel: '#F4EC30' }}
       sections={SECTIONS}
       title="Sinsear"
-      subtitle="Creating a brand for a fictional party drink"
       heroMedia={
         <HeroImage
           src={img('final-launch.jpg')}
@@ -167,15 +167,8 @@ export default function DesignSinsearCasestudy() {
         { label: 'Tools', value: 'Adobe Illustrator, Photoshop' },
         { label: 'Deliverable', value: 'Six-page 11x17 brand launch presentation' }
       ]}
-      // One sentence per line, so neither half breaks or leaves a word alone.
-      outcome={
-        <>
-          Sweet when you're honest.
-          <br />
-          Sweat when you're{'\u00a0'}lying.
-        </>
-      }
-      impact="With a partner, I branded a fictional party drink whose taste changes with every sip."
+      outcome="Creating a brand for a fictional party drink"
+      impact="With a design partner, I branded a drink that tastes like its label when you tell the truth and like hot sauce when you lie."
       skip={{ id: 'touchpoints', label: 'Skip to the touchpoints' }}
     >
       <Section id="overview">
@@ -284,10 +277,25 @@ export default function DesignSinsearCasestudy() {
           </div>
         </Split>
 
+        <Col>
+          <p>
+            We chose the name by setting our ideas in the display face we had picked, each in title
+            case and in capitals, so we could see how it looked and say it out loud: HeatWave,
+            Hellbound, Firecracker, Smoker, Pyro and Sinsear.
+          </p>
+        </Col>
+        <Frame className="ss-names">
+          <Fig
+            file="name-tests.png"
+            alt="Name ideas set in the display face: HeatWave, Hellbound, Firecracker, Smoker, Pyro and Sinsear, each in title case and capitals"
+            caption="Testing name ideas in our display face"
+          />
+        </Frame>
+
         <Frame cols={3}>
           <Fig file="wordmark-draft-v2.jpg" alt='First wordmark: lowercase black "sin" with red "SEAR" above the logo' caption="First wordmark" />
           <Fig file="wordmark-outlined.jpg" alt='Presentation wordmark: outlined red "SIN" with solid red "SEAR" above the logo' caption="Presented at critique" />
-          <Fig file="wordmark-final-v2.jpg" alt='Final wordmark: solid black "SIN" with red "SEAR" above the logo' caption="Final, after critique" />
+          <Fig file="wordmark-final-v3.jpg" alt='Final wordmark: solid black "SIN" with red "SEAR" above the logo' caption="Final, after critique" />
         </Frame>
 
         <Frame className="ss-spec">

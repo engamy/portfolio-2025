@@ -115,7 +115,6 @@ export default function CodeCoopalyticsCasestudy() {
       theme={{ accent: '#1f3a8a', hero: '#121a33', tint: '#d9e1fb', deep: '#1f3a8a' }}
       sections={SECTIONS}
       title="Coopalytics"
-      subtitle="Data-driven analytics for a co-op platform"
       heroMedia={
         <HeroImage
           src={`${SHOTS}/coop-student-analytics.jpg`}
@@ -131,8 +130,8 @@ export default function CodeCoopalyticsCasestudy() {
         },
         { label: 'Stack', value: 'Python, Streamlit, Flask REST API, MySQL, Docker Compose' },
       ]}
-      outcome="A co-op platform with tailored portals for students, advisors, employers and admins."
-      impact="I owned the analytics: the pages that turn the database into numbers people can act on, and the Flask routes and SQL queries that feed them."
+      outcome="Building the analytics behind a co-op platform’s portals"
+      impact="On a team building portals for students, advisors, employers and admins, I owned the pages that turn the database into numbers people can act on, plus the Flask routes and SQL queries behind them."
       skip={{ id: 'analytics', label: 'Skip to what I built' }}
     >
       <Section id="overview">

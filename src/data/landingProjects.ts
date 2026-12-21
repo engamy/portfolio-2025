@@ -86,8 +86,8 @@ export const PROJECTS: LandingProject[] = [
     slug: 'via-separations',
     // Non-breaking space: the title should never wrap.
     title: 'Harbor\u00a0v2.0',
-    ctx: 'Internal operations & Warehouse/Inventory management system',
-    focus: 'Internal operations & Warehouse/Inventory management system',
+    ctx: 'Software consulting for membrane filtration production',
+    focus: 'Software consulting for membrane filtration production',
     tags: ['pd', 'se'],
     img: 'Via Separations logo in a circle over rows of separation pipes',
     featured: true,
@@ -127,13 +127,13 @@ export const PROJECTS: LandingProject[] = [
   },
   {
     slug: 'sinsear',
-    title: 'Sinsear',
+    title: 'SINSEAR',
     ctx: 'Brand identity and touchpoints for a party drink',
     focus: 'Brand identity and touchpoints for a party drink',
     tags: ['ds'],
     img: 'Sinsear wordmark and fanged mouth logo on yellow',
     to: '/sinsear',
-    image: DESIGN + '/06_SINSEAR/thumbnail-sinsear-v3.jpg'
+    image: DESIGN + '/06_SINSEAR/thumbnail-sinsear-v4.jpg'
   },
   {
     slug: 'mooni',
@@ -144,6 +144,16 @@ export const PROJECTS: LandingProject[] = [
     img: 'A dark purple Mooni fitting room with a jellyfish lamp and a glowing mirror',
     to: '/mooni',
     image: DESIGN + '/07_MOONI/final-09.jpg'
+  },
+  {
+    slug: 'cup-news',
+    title: 'Cup News',
+    ctx: 'Brand extension for Nissin Cup Noodles',
+    focus: 'Brand extension for Nissin Cup Noodles',
+    tags: ['ds'],
+    img: 'The Cup News logo above the two cup-noodle anchors cheering in red linework',
+    to: '/cup-news',
+    image: DESIGN + '/08_CUPNEWS/thumbnail-cup-news-v2.png'
   },
   {
     slug: 'iot-dishwasher',
@@ -323,6 +333,7 @@ export const ALL_PROJECTS_ORDER = [
   'kahsay',
   'sinsear',
   'mooni',
+  'cup-news',
   // Software and engineering only.
   'three-trios',
   'lightemall',
