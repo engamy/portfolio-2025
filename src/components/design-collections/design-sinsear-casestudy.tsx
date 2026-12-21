@@ -1,6 +1,8 @@
 import React, { useEffect } from 'react';
 import './design-sinsear-casestudy.css';
 import CaseStudy, { Col, Figure, Frame, HeroImage, Pull, Section, Split } from '../page-components/CaseStudy';
+import ImageCarousel, { CarouselImage } from '../page-components/ImageCarousel';
+import { getAssetPath } from '../../utils/assetUtils';
 
 const SINSEAR = '/pictures/portfolio-content_spring2026/02_DESIGN/06_SINSEAR';
 const img = (file: string) => `${SINSEAR}/${file}`;
@@ -10,8 +12,8 @@ const SECTIONS = [
   { id: 'concept', label: 'Finding the concept' },
   { id: 'identity', label: 'Identity' },
   { id: 'packaging', label: 'Packaging' },
-  { id: 'campaign', label: 'Launch campaign' },
-  { id: 'iterations', label: 'Iterations' }
+  { id: 'touchpoints', label: 'Brand touchpoints' },
+  { id: 'final', label: 'Final touchpoints' }
 ];
 
 // Sampled from the final logo and label artwork.
@@ -25,13 +27,88 @@ const palette = [
 
 const flavors = ['Glacier Cherry', 'Verdict Blue', 'Sworn Grape', 'Flashpoint Lime', 'Confession Punch'];
 
-// First round and final presentation versions of each touchpoint.
-const revisions = [
-  { name: 'Wall Ad', draft: 'draft-wallad.jpg', final: 'final-wallad.jpg' },
-  { name: 'Storefront', draft: 'draft-liquorstore.jpg', final: 'final-liquorstore.jpg' },
-  { name: 'Social', draft: 'draft-social.jpg', final: 'final-social.jpg' },
-  { name: 'Six-Pack', draft: 'draft-sixpack.jpg', final: 'final-sixpack.jpg' }
+// Each touchpoint as a row, like the email rows on the Marshalls page: the
+// original photo where there is one, the first round, then the final.
+const touchpoints: {
+  name: string;
+  original?: { file: string; alt: string };
+  draft: string;
+  final: string;
+  finalAlt: string;
+}[] = [
+  {
+    name: 'Wall Ad',
+    original: {
+      file: 'tdgarden-photo.jpg',
+      alt: 'The wall outside TD Garden as photographed, with a White Claw ad'
+    },
+    draft: 'draft-wallad.jpg',
+    final: 'final-wallad.jpg',
+    finalAlt: 'The same wall with the Sinsear ad: a giant bottle with a horned shadow and the line "We won\'t say a word."'
+  },
+  {
+    name: 'Storefront',
+    original: {
+      file: 'liquorstore-photo.jpg',
+      alt: 'The liquor store front before, with whiskey ads on the windows'
+    },
+    draft: 'draft-liquorstore.jpg',
+    final: 'final-liquorstore.jpg',
+    finalAlt: 'The liquor store front with Sinsear ads on the doors and lower window'
+  },
+  // The social post and six-pack were my design partner's, so they appear
+  // only in the final touchpoints slideshow, credited to them.
 ];
+
+const BY_ME = 'by me';
+const BY_PARTNER = 'by my design partner';
+
+// The final presentation, one piece per slide, each credited to whoever made
+// it.
+const finalSlides: CarouselImage[] = [
+  {
+    file: 'final-launch.jpg',
+    name: 'Launch page',
+    by: BY_ME,
+    alt: 'Sinsear launch page: the headline "Liar, liar, mouth on fire." beside a bottle bursting through a burnt hole in yellow paper'
+  },
+  {
+    file: 'final-wallad.jpg',
+    name: 'Wall ad',
+    by: BY_ME,
+    alt: 'The wall outside TD Garden with the Sinsear ad: a giant bottle with a horned shadow and the line "We won\'t say a word."'
+  },
+  {
+    file: 'final-liquorstore.jpg',
+    name: 'Storefront',
+    by: BY_ME,
+    alt: 'The liquor store front with Sinsear ads on the doors and lower window'
+  },
+  {
+    file: 'final-social-phone.jpg',
+    name: 'Social post',
+    by: BY_PARTNER,
+    alt: 'A hand holding a phone showing the Sinsear social post: "Are you brave enough to play the game?" over a gloved hand gripping the bottle'
+  },
+  {
+    file: 'final-sixpack.jpg',
+    name: 'Six-pack',
+    by: BY_PARTNER,
+    alt: 'The final Sinsear six-pack'
+  },
+  {
+    file: 'final-party-photo.jpg',
+    name: 'Packaging page',
+    by: BY_PARTNER,
+    alt: 'Two people at a party, one holding Sinsear bottles behind their back'
+  }
+].map((slide, i) => ({
+  id: i,
+  src: getAssetPath(img(slide.file)),
+  alt: slide.alt,
+  title: `${slide.name}, ${slide.by}`,
+  caption: `${slide.name}, ${slide.by}`
+}));
 
 // Images on a white background or with white margins. They are multiplied
 // onto the page so the white takes on the cream behind it.
@@ -39,11 +116,7 @@ const MULTIPLY = new Set([
   'sketch-mood-drink-v2.jpg',
   'sketch-mouth-on-fire-v2.jpg',
   'logo-sketch-v2.jpg',
-  'moodboard-amy.jpg',
-  'draft-social.jpg',
-  'draft-sixpack.jpg',
-  'final-social.jpg',
-  'final-sixpack.jpg'
+  'moodboard-amy.jpg'
 ]);
 
 // Display and body faces from the brand, loaded only on this page.
@@ -80,7 +153,7 @@ export default function DesignSinsearCasestudy() {
       theme={{ accent: '#E42828', hero: '#101814', tint: '#F4EC30', deep: '#101814', panel: '#F4EC30' }}
       sections={SECTIONS}
       title="Sinsear"
-      subtitle="Branding a party drink that knows when you're lying"
+      subtitle="Creating a brand for a fictional party drink"
       heroMedia={
         <HeroImage
           src={img('final-launch.jpg')}
@@ -94,9 +167,16 @@ export default function DesignSinsearCasestudy() {
         { label: 'Tools', value: 'Adobe Illustrator, Photoshop' },
         { label: 'Deliverable', value: 'Six-page 11x17 brand launch presentation' }
       ]}
-      outcome="A beverage brand and launch campaign, from the first drink idea to the logo, label, bottle, ads and social post."
-      impact="Sinsear tastes like the flavor on the label when you tell the truth and like hot sauce when you lie. My design partner and I built the brand around my fanged mouth direction, then revised every touchpoint after the first round."
-      skip={{ id: 'campaign', label: 'Skip to the campaign' }}
+      // One sentence per line, so neither half breaks or leaves a word alone.
+      outcome={
+        <>
+          Sweet when you're honest.
+          <br />
+          Sweat when you're{'\u00a0'}lying.
+        </>
+      }
+      impact="With a partner, I branded a fictional party drink whose taste changes with every sip."
+      skip={{ id: 'touchpoints', label: 'Skip to the touchpoints' }}
     >
       <Section id="overview">
         <Col>
@@ -284,68 +364,36 @@ export default function DesignSinsearCasestudy() {
             caption="Final label"
           />
         </Frame>
-        <Frame>
-          <Fig
-            file="final-party-photo.jpg"
-            alt="Two people at a party, one holding Sinsear bottles behind their back"
-            caption="Packaging page from the final presentation"
-          />
-        </Frame>
       </Section>
 
-      <Section id="campaign">
+      <Section id="touchpoints">
         <Col>
-          <h2>Launch Campaign</h2>
-          <p>
-            The campaign leans on the idea that the drink keeps your secrets. For the wall ad, I
-            photographed a wall outside TD Garden by North Station that runs large format ads, then
-            replaced the White Claw ad with ours. The bottle casts a devil's shadow, and the copy
-            reads "Go ahead, tell them it's sweet. We won't say a word."
-          </p>
-          <p>
-            The campaign also covers a liquor store front, with Sinsear ads on the doors and lower
-            window, and a social post.
-          </p>
+          <h2>Brand Touchpoints</h2>
         </Col>
-        <Frame cols={2} className="ss-wall">
-          <Fig file="tdgarden-photo.jpg" alt="The wall outside TD Garden as photographed, with a White Claw ad" caption="The wall as I photographed it" />
-          <Fig
-            file="final-wallad.jpg"
-            alt={'The same wall with the Sinsear ad: a giant bottle with a horned shadow and the line "We won\'t say a word."'}
-            caption="With the Sinsear ad"
-          />
-        </Frame>
-        <Frame cols={2}>
-          <Fig file="liquorstore-photo.jpg" alt="The liquor store front before, with whiskey ads on the windows" caption="The storefront before" />
-          <Fig file="final-liquorstore.jpg" alt="The liquor store front with Sinsear ads on the doors and lower window" caption="With the Sinsear wrap" />
-        </Frame>
-        <Frame className="ss-social">
-          <Fig
-            file="final-social-phone.jpg"
-            alt='A hand holding a phone showing the Sinsear social post: "Are you brave enough to play the game?" over a gloved hand gripping the bottle'
-            caption="Social post"
-          />
-        </Frame>
-      </Section>
-
-      <Section id="iterations">
-        <Col>
-          <h2>Iterations</h2>
-          <p>
-            We presented a first round of every touchpoint, plus a set of subway posters, then
-            revised. The posters were cut, and each piece that stayed got simpler.
-          </p>
-        </Col>
-        <Frame className="ss-revisions">
-          {revisions.map(rev => (
-            <div key={rev.name} className="ss-revision">
-              <h3 className="cs-subhead">{rev.name}</h3>
-              <div className="ss-revision-pair">
-                <Fig file={rev.draft} alt={`${rev.name}, first round`} caption="First round" />
-                <Fig file={rev.final} alt={`${rev.name}, final`} caption="Final" />
+        <Frame className="ss-touchpoints">
+          {touchpoints.map(t => (
+            <div key={t.name} className="ss-touchpoint">
+              <h3 className="ss-touchpoint-name">{t.name}</h3>
+              <div className="ss-touchpoint-row">
+                {t.original && <Fig file={t.original.file} alt={t.original.alt} caption="Original" />}
+                <Fig file={t.draft} alt={`${t.name}, first round`} caption="Iteration" />
+                <Fig file={t.final} alt={t.finalAlt} caption="Final" className="ss-final" />
               </div>
             </div>
           ))}
+        </Frame>
+      </Section>
+
+      <Section id="final">
+        <Col>
+          <h2>Final Brand Touchpoints</h2>
+          <p>
+            The final presentation, one page at a time. Each piece is credited to whichever of
+            us made it.
+          </p>
+        </Col>
+        <Frame className="ss-final-show">
+          <ImageCarousel images={finalSlides} label="Final brand touchpoints" />
         </Frame>
       </Section>
     </CaseStudy>

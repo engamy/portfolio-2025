@@ -103,6 +103,17 @@
   gap: 1.3vw;
 }
 
+/* No outcome line: the meta runs across the whole band in columns of two,
+   filled top to bottom, so pairs listed next to each other stack. */
+.cs-hero-band--meta { grid-template-columns: minmax(0, 1fr); }
+.cs-hero-band--meta .cs-meta {
+  display: grid;
+  grid-template-rows: auto auto;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 2vw 4vw;
+}
+
 .cs-meta dt {
   font-family: var(--font-display);
   font-size: var(--text-small);
@@ -142,22 +153,27 @@
   opacity: 0.8;
 }
 
+/* A secondary button from the shared system in index.css, drawn in the
+   hero's own text colour so it reads on the band. */
 .cs-skip {
   display: inline-flex;
   align-items: center;
   gap: 0.6em;
   padding: 0.85vw 1.6vw;
-  border-radius: 999px;
-  background-color: var(--cs-hero-text);
-  color: var(--cs-hero);
-  font-family: var(--font-display);
+  border: 1.5px solid var(--cs-hero-text);
+  border-radius: var(--pill-radius);
+  background-color: transparent;
+  color: var(--cs-hero-text);
   font-size: var(--text-meta);
-  font-weight: 600;
+  font-weight: var(--pill-weight);
   text-decoration: none;
-  transition: opacity 0.2s ease;
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
-.cs-skip:hover { opacity: 0.85; }
+.cs-skip:hover {
+  background-color: var(--cs-hero-text);
+  color: var(--cs-hero);
+}
 
 .cs-skip:focus-visible {
   outline: 2px solid var(--cs-hero-text);
@@ -393,6 +409,12 @@
   }
 
   .cs-meta { gap: 4vw; }
+  .cs-hero-band--meta .cs-meta {
+    grid-auto-flow: row;
+    grid-template-rows: none;
+    grid-template-columns: 1fr 1fr;
+    gap: 5vw 6vw;
+  }
   .cs-meta dt { margin-bottom: 1vw; }
 
   .cs-outcome {
@@ -498,11 +520,12 @@
   padding: 0;
   list-style: none;
 }
+/* Tags in the shared system (index.css): static, thin outline, not bold. */
 .cs-chips li {
   padding: 0.3rem 0.85rem;
   border: 1px solid rgba(16, 16, 16, 0.3);
-  border-radius: 999px;
-  font-family: var(--font-display);
+  border-radius: var(--pill-radius);
+  font-weight: var(--pill-weight);
   font-size: var(--text-meta);
   line-height: 1.4;
   color: #101010;

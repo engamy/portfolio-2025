@@ -48,6 +48,7 @@
 /* ---------- Hero ---------- */
 
 .mx-hero {
+  --hero-stat-color: var(--mx-tint);
   display: flex;
   flex-direction: column;
   background-color: var(--mx-navy);
@@ -147,30 +148,27 @@
   color: var(--mx-tint);
 }
 
-.mx-impact {
-  margin: 0 0 2.2vw;
-  font-family: var(--font-body);
-  font-size: var(--text-body);
-  line-height: 1.65;
-  opacity: 0.8;
-}
-
+/* A secondary button from the shared system in index.css, drawn in the
+   hero's own text colour so it reads on the band. */
 .mx-skip {
   display: inline-flex;
   align-items: center;
   gap: 0.6em;
   padding: 0.85vw 1.6vw;
-  border-radius: 999px;
-  background-color: var(--mx-ivory);
-  color: var(--mx-navy);
-  font-family: var(--font-display);
+  border: 1.5px solid var(--mx-ivory);
+  border-radius: var(--pill-radius);
+  background-color: transparent;
+  color: var(--mx-ivory);
   font-size: var(--text-meta);
-  font-weight: 600;
+  font-weight: var(--pill-weight);
   text-decoration: none;
-  transition: opacity 0.2s ease;
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
-.mx-skip:hover { opacity: 0.85; }
+.mx-skip:hover {
+  background-color: var(--mx-ivory);
+  color: var(--mx-navy);
+}
 
 .mx-skip:focus-visible {
   outline: 2px solid var(--mx-ivory);
@@ -191,6 +189,13 @@
 }
 
 .mx-section:last-child { margin-bottom: 0; }
+
+/* The three Trend Shop sections share one wrapper (and one section tick),
+   which takes over the spacing its last section gives up. */
+.mx-trend {
+  margin-bottom: 8vw;
+  scroll-margin-top: 4rem;
+}
 
 .mx-col {
   width: var(--mx-col);
@@ -218,6 +223,53 @@
 
 .mx-split-text h3.mx-subhead { margin-top: 0; }
 
+/* Headings that introduce a gallery sit centred over it. */
+.mx-content h3.mx-subhead--center { text-align: center; }
+
+/* The brief's numbered list: an outlined circle per number, with the term
+   and its description stacked to its right. */
+.mx-numbered {
+  display: grid;
+  gap: 1.8vw;
+  margin: 2vw 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mx-numbered li {
+  display: grid;
+  grid-template-columns: 2.6rem minmax(0, 1fr);
+  column-gap: 1.2rem;
+  align-items: start;
+}
+
+.mx-numbered-num {
+  display: grid;
+  place-items: center;
+  width: 2.6rem;
+  height: 2.6rem;
+  border: 1.5px solid var(--mx-blue);
+  border-radius: 50%;
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--mx-blue);
+}
+
+.mx-col .mx-numbered-term {
+  margin: 0.3rem 0 0.3rem;
+  font-family: var(--font-display);
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--mx-navy);
+}
+
+.mx-col .mx-numbered-text {
+  margin: 0;
+  line-height: 1.7;
+}
+
 .mx-col p,
 .mx-split-text p {
   margin: 0 0 1.4vw;
@@ -226,6 +278,11 @@
   font-size: var(--text-body);
   line-height: 1.8;
   color: var(--mx-text);
+}
+
+.mx-col p a {
+  color: var(--mx-blue);
+  text-underline-offset: 3px;
 }
 
 .mx-col p:last-child,
@@ -328,11 +385,6 @@
   align-items: start;
 }
 
-/* The text stays in view while the taller figure scrolls past. */
-.mx-split-text {
-  position: sticky;
-  top: 20vh;
-}
 
 /* ---------- Figures ---------- */
 
@@ -387,6 +439,104 @@
   width: auto;
 }
 
+/* ---------- Email rows ----------
+   Each campaign's options side by side, the approved email last, so the
+   iteration reads left to right. */
+
+.mx-email-rows {
+  display: grid;
+  gap: 4vw;
+}
+
+.mx-email-name {
+  margin: 0 0 1vw;
+  font-family: var(--font-display);
+  font-size: var(--text-body);
+  font-style: italic;
+  font-weight: 600;
+  text-align: center;
+  color: var(--mx-navy);
+}
+
+/* Every email in a row at one size, the row centred in the frame. */
+.mx-email-strip {
+  display: flex;
+  justify-content: center;
+  gap: 1.2vw;
+  align-items: flex-start;
+}
+
+.mx-email-strip .mx-email {
+  flex: 0 1 15vw;
+  min-width: 0;
+}
+
+/* The approved email is marked by a blue outline and a blue caption. */
+.mx-email--approved img,
+.mx-email--approved video {
+  outline: 3px solid var(--mx-blue);
+  outline-offset: 4px;
+}
+
+/* All iterations / Approved only, using the shared .chip. */
+.mx-email-view {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+  margin: 2.4vw 0 0;
+  --fg: var(--mx-ink);
+  --bg: var(--cream);
+}
+
+/* Approved only: the masonry the section used before. */
+.mx-email-masonry {
+  column-count: 3;
+  column-gap: 1.4vw;
+}
+
+.mx-email-masonry .mx-figure {
+  break-inside: avoid;
+  margin-bottom: 1.4vw;
+}
+
+.mx-email video {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+  border: 1px solid rgba(16, 16, 16, 0.1);
+}
+
+.mx-email figcaption {
+  margin-top: 0.6rem;
+}
+
+.mx-email--approved figcaption {
+  color: var(--mx-blue);
+  font-style: normal;
+}
+
+/* Content blocks: a plain grid. */
+.mx-blocks {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.2vw;
+  align-items: start;
+}
+
+/* ---------- Summerween banners ----------
+   Each column grows in proportion to its image's aspect ratio (desktop
+   2000x1091, mobile 560x1212), so both render at the same height. */
+
+.mx-banners {
+  display: flex;
+  gap: 1.5vw;
+  align-items: flex-start;
+}
+
+.mx-banners .mx-figure:first-child { flex: 1.833 1 0; min-width: 0; }
+.mx-banners .mx-figure:last-child { flex: 0.462 1 0; min-width: 0; }
+
 /* ---------- Before and after mockups ---------- */
 
 .mx-mockup-labels {
@@ -420,7 +570,6 @@
   .mx-pull { font-size: 3.2vw; }
 
   .mx-split { grid-template-columns: 1fr; }
-  .mx-split-text { position: static; }
 
   .mx-brands img { width: 14vw; }
   .mx-pair--signage .mx-figure img { height: 26vw; }
@@ -459,11 +608,12 @@
     margin-bottom: 4vw;
   }
 
-  .mx-impact { margin-bottom: 6vw; }
+
   .mx-skip { padding: 3vw 5.5vw; }
 
   .mx-content { padding: 14vw 0 12vw; }
-  .mx-section { margin-bottom: 16vw; }
+  .mx-section,
+  .mx-trend { margin-bottom: 16vw; }
 
   .mx-content h2 {
     font-size: 7vw;
@@ -481,6 +631,7 @@
   .mx-col .mx-note { margin-top: 4vw; }
 
   .mx-terms { gap: 5vw; margin-top: 5vw; }
+  .mx-numbered { gap: 6vw; margin-top: 6vw; }
 
   .mx-terms > div {
     grid-template-columns: 1fr;
@@ -510,6 +661,31 @@
   }
 
   .mx-pair { gap: 2vw; }
+
+  /* Emails scroll sideways on a phone instead of shrinking to slivers. */
+  .mx-email-strip {
+    display: flex;
+    gap: 3vw;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding-bottom: 2vw;
+  }
+
+  /* Padding keeps the approved outline clear of the scroll box's edge. */
+  .mx-email-strip { justify-content: flex-start; padding: 7px 7px 2vw; }
+
+  .mx-email-strip .mx-email {
+    flex: 0 0 58vw;
+    scroll-snap-align: start;
+  }
+
+  .mx-email-view { margin-top: 6vw; }
+  .mx-email-masonry { column-count: 2; column-gap: 3vw; }
+  .mx-email-masonry .mx-figure { margin-bottom: 3vw; }
+
+  .mx-email-rows { gap: 10vw; }
+  .mx-email-name { margin-bottom: 3vw; }
+  .mx-blocks { grid-template-columns: 1fr 1fr; gap: 3vw; }
   .mx-pair--signage .mx-figure img { height: 44vw; }
 
   .mx-mockup-row {

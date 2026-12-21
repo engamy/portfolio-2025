@@ -8,13 +8,15 @@ import CaseStudy, { Col, Figure, Frame, HeroImage, Section, Split } from '../pag
 
 const KAHSAY = '/pictures/portfolio-content_spring2026/02_DESIGN/03_KAHSAY';
 
+// The hero lays these out in three columns of two, filled top to bottom:
+// client and site, type and role, tools and timeline.
 const summary = [
   { label: 'Client', value: 'Kahsay' },
+  { label: 'Live site', value: 'kahsay.app', href: 'https://kahsay.app' },
   { label: 'Type', value: 'Freelance brand and web design' },
   { label: 'Role', value: 'Independent brand and web designer, contracted by Kahsay LLC' },
   { label: 'Tools', value: 'Figma, Adobe Illustrator, Photoshop, Wix' },
   { label: 'Timeline', value: 'May 2025 to September 2026' },
-  { label: 'Live site', value: 'kahsay.app', href: 'https://kahsay.app' },
 ];
 
 const fMarks = [14, 15, 16, 18, 19, 20, 21, 24, 25];
@@ -224,11 +226,7 @@ const SECTIONS = [
   { id: 'looking-back', label: 'Looking Back' },
 ];
 
-// The summary's Role line is the large line in the hero band; the rest are
-// the meta list beside it.
-const role = summary.find(item => item.label === 'Role')!;
 const meta = summary
-  .filter(item => item !== role)
   .map(item => ({
     label: item.label,
     value: item.href ? (
@@ -354,7 +352,6 @@ export default function DesignKahsayCasestudy() {
         <HeroImage src={k('tongue-logo.png')} alt="The Kahsay logo, a smiling face with a red tongue" />
       }
       meta={meta}
-      outcome={role.value}
     >
       <Section id="overview">
         <Col>

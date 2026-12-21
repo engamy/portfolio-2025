@@ -138,31 +138,29 @@
   color: #e3ecd9;
 }
 
-.vx-impact {
-  margin: 0 0 2.2vw;
-  font-family: var(--font-body);
-  font-size: var(--text-body);
-  line-height: 1.65;
-  opacity: 0.8;
-}
+/* The figures under the outcome (.hero-stats in index.css). */
+.vx-hero-outcome { --hero-stat-color: #e3ecd9; }
 
+/* A secondary button from the shared system in index.css, drawn in the
+   hero's own text colour so it reads on the band. */
 .vx-skip {
   display: inline-flex;
   align-items: center;
   gap: 0.6em;
   padding: 0.85vw 1.6vw;
-  border-radius: 999px;
-  background-color: var(--cream);
-  color: var(--green);
-  font-family: var(--font-display);
+  border: 1.5px solid var(--cream);
+  border-radius: var(--pill-radius);
+  background-color: transparent;
+  color: var(--cream);
   font-size: var(--text-meta);
-  font-weight: 600;
+  font-weight: var(--pill-weight);
   text-decoration: none;
-  transition: opacity 0.2s ease;
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 .vx-skip:hover {
-  opacity: 0.85;
+  background-color: var(--cream);
+  color: var(--green);
 }
 
 .vx-skip:focus-visible {
@@ -174,7 +172,6 @@
   width: var(--vx-frame);
   margin: 0 auto;
   padding: 1.6vw 0 3.6vw;
-  border-top: 1px solid rgba(240, 237, 230, 0.25);
   font-family: var(--font-body);
   font-size: var(--text-small);
   font-style: italic;
@@ -475,8 +472,6 @@
     font-size: 5.6vw;
     margin-bottom: 4vw;
   }
-
-  .vx-impact { margin-bottom: 6vw; }
 
   .vx-skip { padding: 3vw 5.5vw; }
 

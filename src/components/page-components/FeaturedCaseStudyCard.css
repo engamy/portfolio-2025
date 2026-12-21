@@ -69,55 +69,40 @@
   margin-top: 0.5vw;
 }
 
+/* Tags in the shared system (index.css): static, thin outline, not bold. */
 .home-featured-tags p {
   background-color: transparent;
   color: var(--ink);
   padding: 0.5vw 1vw;
-  border-radius: 20px;
+  border-radius: var(--pill-radius);
   font-size: 0.75vw !important;
-  font-weight: 500;
+  font-weight: var(--pill-weight);
   margin: 0 !important;
   border: 1px solid var(--ink);
-  transition: all 0.2s ease;
 }
 
-.home-featured-tags p:hover {
-  background-color: var(--red);
-  color: var(--cream);
-  border-color: var(--red);
-}
-
+/* A secondary button from the shared system. */
 .home-featured-cta {
   align-self: flex-start;
   display: inline-block;
   font-size: 1vw !important;
   margin-top: 1vw !important;
   padding: 0.7vw 2vw;
-  color: var(--blue) !important;
-  font-weight: 400;
+  color: var(--ink) !important;
+  font-weight: var(--pill-weight);
   background-color: transparent;
-  border: 1.5px solid var(--blue);
-  border-radius: 999px;
+  border: 1.5px solid var(--ink);
+  border-radius: var(--pill-radius);
   transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 .home-featured-cta:hover {
-  background-color: var(--blue);
+  background-color: var(--ink);
   color: var(--cream) !important;
 }
 
 .home-featured-card--next .home-featured-info h3 {
   color: var(--green);
-}
-
-.home-featured-card--next .home-featured-cta {
-  color: var(--green) !important;
-  border-color: var(--green);
-}
-
-.home-featured-card--next .home-featured-cta:hover {
-  background-color: var(--green);
-  color: var(--cream) !important;
 }
 
 @media (max-width: 768px) {

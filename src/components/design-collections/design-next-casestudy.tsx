@@ -135,11 +135,20 @@ export default function DesignNextCasestudy() {
               Moved Via’s material planning off spreadsheets and into one
               warehouse system.
             </p>
-            <p className="vx-impact">
-              I designed and built the reservation, material planner, and mBOM
-              flows in React and MUI, and kept releases on schedule through a
-              mid-project system rebuild.
-            </p>
+            <ul className="hero-stats">
+              <li>
+                <span className="hero-stat-num">67.7%</span>
+                <span className="hero-stat-label">less time on planning tasks</span>
+              </li>
+              <li>
+                <span className="hero-stat-num">12</span>
+                <span className="hero-stat-label">production releases in 4 months</span>
+              </li>
+              <li>
+                <span className="hero-stat-num">250+</span>
+                <span className="hero-stat-label">managers, engineers and scientists supported</span>
+              </li>
+            </ul>
             <a href="#reflection" className="vx-skip" onClick={scrollToId('reflection')}>
               Skip to reflection <span aria-hidden="true">→</span>
             </a>

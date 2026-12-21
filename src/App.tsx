@@ -33,11 +33,21 @@ import { IconSprite } from './components/page-components/IconSprite';
 import { MOVED_SECTIONS, isSectionId, scrollToSection } from './utils/sectionScroll';
 import ProjectPlaceholder from './components/mainpages/project-placeholder';
 import CodeProject from './components/mainpages/code-project';
-import { PLACEHOLDER_PROJECTS, placeholderPath } from './data/landingProjects';
+import SeeAllProjects from './components/page-components/SeeAllProjects';
+import { PLACEHOLDER_PROJECTS, PROJECTS, placeholderPath, projectPath } from './data/landingProjects';
 import { projects } from './data/projects';
 
 // Engineering projects whose case study replaces the generic project page.
 const CASE_STUDY_SLUGS = ['three-trios', 'lightemall', 'minesweeper', 'pipe-fantasy', 'coopalytics', 'scout-djoda'];
+
+// Every project page, which ends with a "See all projects" button: each
+// listed project's route (real page or placeholder), the engineering project
+// pages, and the older Marshalls page.
+const PROJECT_PATHS = new Set([
+  ...PROJECTS.map(projectPath),
+  ...projects.filter(p => p.slug).map(p => `/${p.slug}`),
+  '/design-marshalls'
+]);
 
 const AppContent: React.FC = () => {
   const location = useLocation();
@@ -128,6 +138,7 @@ const AppContent: React.FC = () => {
           />
         ))}
       </Routes>
+      {PROJECT_PATHS.has(location.pathname) && <SeeAllProjects />}
       <Footer />
     </div>
   );

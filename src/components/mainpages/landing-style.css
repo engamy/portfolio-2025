@@ -321,13 +321,12 @@ video.thumb {
 
 .featured .tags li { letter-spacing: 0.05em; }
 
-/* The pill .btn from index.css, like Resume (PDF). The whole row is the
-   link, so hovering anywhere on it fills the pill, in red. */
+/* A secondary .btn from index.css. The whole row is the link, so hovering
+   anywhere on it fills the pill, the same as hovering the pill itself. */
 .feat-cta { margin-top: 1.3rem; }
 .fv-host:is(:hover, :focus-visible) .btn {
-  border-color: var(--red);
-  background: var(--red);
-  color: var(--cream);
+  background: var(--fg);
+  color: var(--bg);
 }
 
 .feat-row:focus-visible {
@@ -367,27 +366,11 @@ video.thumb {
   text-align: center;
 }
 
+/* A primary .btn from index.css, a little larger. */
 .see-all-link {
-  display: inline-block;
   padding: 0.7rem 1.6rem;
-  border-radius: 999px;
-  background-color: var(--red);
-  color: var(--cream);
   font-size: 1.05rem;
-  font-weight: 400;
   letter-spacing: normal;
-  text-decoration: none;
-  transition: background-color 0.2s ease;
-}
-
-.see-all-link:hover,
-.see-all-link:focus-visible {
-  background-color: #c4271d;
-}
-
-.see-all-link:focus-visible {
-  outline: 3px solid var(--focus);
-  outline-offset: 4px;
 }
 
 .see-all-sub {
@@ -442,7 +425,8 @@ video.thumb {
 }
 .tags li {
   border: 1.5px solid var(--pill-border);
-  border-radius: 999px;
+  border-radius: var(--pill-radius);
+  font-weight: var(--pill-weight);
   padding: 0.15rem 0.75rem;
   font-size: 0.82rem;
 }
@@ -467,19 +451,7 @@ video.thumb {
 .count { margin: 0; font-weight: 300; }
 
 .chips { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-bottom: 2.5rem; }
-.chip {
-  font: inherit;
-  font-size: 0.95rem;
-  font-weight: 500;
-  padding: 0.5rem 1.15rem;
-  border: 1.5px solid var(--fg);
-  border-radius: 999px;
-  background: transparent;
-  color: var(--fg);
-  cursor: pointer;
-}
-.chip[aria-pressed="true"] { background: var(--fg); color: var(--bg); }
-.chip:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+/* .chip itself lives in index.css with the other buttons. */
 
 .grid {
   display: grid;

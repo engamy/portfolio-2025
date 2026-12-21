@@ -125,7 +125,7 @@ export default function Landing() {
         </div>
 
         <div className="wrap see-all">
-          <Link className="see-all-link" to="/projects">
+          <Link className="btn btn--primary see-all-link" to="/projects">
             See all projects <span aria-hidden="true">→</span>
           </Link>
           <p className="see-all-sub">

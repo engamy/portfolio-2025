@@ -66,18 +66,6 @@
 }
 
 /* The two wall photos are tall; keep them from running off the screen. */
-.ss-casestudy .ss-wall {
-  width: 50vw;
-  align-items: end;
-}
-
-/* The social post matches the height of a storefront photo above it: a
-   storefront column is half the frame less the gap, and the two images'
-   aspect ratios (1.539 storefront, 1.151 phone) scale that to this width. */
-.ss-casestudy .ss-social {
-  width: calc((var(--cs-frame) - 2vw) / 2 * 1.151 / 1.539);
-}
-
 /* ---------- Color and type ---------- */
 
 .ss-palette {
@@ -173,39 +161,50 @@
 
 /* ---------- First round to final ---------- */
 
-.ss-casestudy .ss-revisions {
+/* ---------- Brand touchpoints ----------
+   One row per touchpoint: original photo, first round, final. Every image
+   takes a third of the frame. The final carries a red outline. */
+
+.ss-casestudy .ss-touchpoints {
   display: grid;
   gap: 4vw;
 }
 
-.ss-casestudy .ss-revision .cs-subhead {
-  margin-top: 0;
+.ss-casestudy .ss-touchpoint-name {
+  margin: 0 0 1vw;
+  font-family: var(--font-display);
+  font-size: var(--text-body);
+  font-style: italic;
+  font-weight: 600;
+  text-align: center;
 }
 
-/* The Iterations section is centred: heading, intro, subheads and each
-   pair of images. */
-.ss-casestudy #iterations { text-align: center; }
-.ss-casestudy #iterations .ss-revision-pair { justify-content: center; }
-
-/* Drafts and finals come in different shapes, so each pair shares a height
-   and keeps its own width. */
-.ss-revision-pair {
+.ss-touchpoint-row {
   display: flex;
-  gap: 2vw;
+  justify-content: center;
   align-items: flex-start;
+  gap: 1.5vw;
 }
 
-.ss-revision-pair .cs-figure img {
-  width: auto;
-  height: 24vw;
-  max-width: 100%;
+.ss-touchpoint-row .cs-figure {
+  flex: 0 1 calc((100% - 3vw) / 3);
+  min-width: 0;
+}
+
+.ss-touchpoint-row .ss-final img {
+  outline: 3px solid #E42828;
+  outline-offset: 4px;
+}
+
+.ss-touchpoint-row .ss-final figcaption {
+  color: #E42828;
+  font-style: normal;
 }
 
 /* ---------- Tablet ---------- */
 
 @media (max-width: 1152px) {
   .ss-casestudy .ss-sketches { width: 64vw; }
-  .ss-casestudy .ss-wall { width: 64vw; }
   .ss-casestudy .ss-moodboard { width: 60%; }
 
   .ss-palette {
@@ -215,7 +214,6 @@
 
   .ss-type { grid-template-columns: 1fr; }
 
-  .ss-revision-pair .cs-figure img { height: 22vw; }
 }
 
 /* ---------- Mobile ---------- */
@@ -223,9 +221,7 @@
 @media (max-width: 768px) {
   .ss-casestudy .cs-hero-title { font-size: 15vw; }
 
-  .ss-casestudy .ss-sketches,
-  .ss-casestudy .ss-wall,
-  .ss-casestudy .ss-social {
+  .ss-casestudy .ss-sketches {
     width: var(--cs-frame);
   }
 
@@ -243,16 +239,20 @@
 
   .ss-type { gap: 8vw; }
 
-  .ss-casestudy .ss-revisions { gap: 10vw; }
+  .ss-casestudy .ss-touchpoints { gap: 10vw; }
+  .ss-casestudy .ss-touchpoint-name { margin-bottom: 3vw; }
 
-  /* Too narrow to sit side by side; stack each pair at full width. */
-  .ss-revision-pair {
-    flex-direction: column;
-    gap: 4vw;
+  /* Too narrow for three across; the row scrolls sideways. */
+  .ss-touchpoint-row {
+    justify-content: flex-start;
+    gap: 3vw;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding: 7px 7px 2vw;
   }
 
-  .ss-revision-pair .cs-figure img {
-    width: 100%;
-    height: auto;
+  .ss-touchpoint-row .cs-figure {
+    flex: 0 0 72vw;
+    scroll-snap-align: start;
   }
 }

@@ -1,15 +1,20 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import '../mainpages/design-style.css';
 import './design-marshalls-casestudy.css';
 import { useDarkMode } from '../../contexts/DarkModeContext';
 import { usePageMode } from '../../hooks/usePageMode';
 import { getAssetPath } from '../../utils/assetUtils';
 import ImageLightbox from '../page-components/ImageLightbox';
-import EmailAssetsGrid from '../page-components/EmailAssetsGrid';
-import WebsiteAssetsGrid from '../page-components/WebsiteAssetsGrid';
+import {
+  APPROVED_ONLY,
+  CONTENT_BLOCKS,
+  EmailFrame,
+  emailCampaigns
+} from '../../data/marshallsEmailAssets';
 import InstagramPosts from '../page-components/InstagramPosts';
 import { useSingleImageLightbox } from '../../hooks/useLightbox';
 import SectionTicks, { scrollToId } from '../page-components/SectionTicks';
+import ExternalLink from '../page-components/ExternalLink';
 
 /*
  * Marshalls case study, in the layout of the Harbor and Sightline studies: a
@@ -21,14 +26,15 @@ import SectionTicks, { scrollToId } from '../page-components/SectionTicks';
 const MARSHALLS = '/pictures/portfolio-content_spring2026/02_DESIGN/01_MARSHALLS';
 const TREND = `${MARSHALLS}/02_ECOMM/trending_shop_casestudy`;
 const RETAIL = `${MARSHALLS}/01_RETAIL`;
+const SITE = `${MARSHALLS}/02_ECOMM/site_assets`;
 
 /* Drives the section ticks on the left edge. The ids match the <section>s. */
 const SECTIONS = [
   { id: 'overview', label: 'Overview' },
-  { id: 'brief', label: 'The Trend Shop brief' },
-  { id: 'explorations', label: 'Layout explorations' },
-  { id: 'final-concept', label: 'Final concept' },
-  { id: 'email', label: 'Email system' },
+  // Wraps the brief, explorations and final concept sections, so one tick
+  // stays lit across all three.
+  { id: 'trend-shop', label: 'Trend Shop' },
+  { id: 'email', label: 'Email' },
   { id: 'web-social', label: 'Web and social' },
   { id: 'in-store', label: 'In store' },
   { id: 'takeaways', label: 'Takeaways' }
@@ -79,7 +85,7 @@ const explorations = [
   {
     title: 'A. Full-screen evergreen imagery',
     text: [
-      'A full-screen hero built on evergreen photography.',
+      'The most editorial option that still stayed inside the constraints: a full-screen hero built on evergreen photography.',
       "Evergreen images rarely need replacing, which kept the creative team's workload low. The full-screen graphic left no products to browse beneath it, though, and full-bleed imagery sat outside Marshalls' usual brand patterns."
     ],
     image: 'landing-largeimg-anim.gif',
@@ -88,7 +94,7 @@ const explorations = [
   {
     title: 'B. Seasonal image header',
     text: [
-      'An image-led header with seasonal photography, sitting above the product listings.',
+      'The most realistic option that still felt creative: an image-led header with seasonal photography, sitting above the product listings.',
       'Seasonal images kept the page current, and the products below the header let shoppers scroll and browse, close to the treasure hunt TJX is known for. The images had to be refreshed every season, though, and the layout could not adapt to fewer than six trend categories.'
     ],
     image: 'header-seasonal-anim.gif',
@@ -97,38 +103,24 @@ const explorations = [
   {
     title: 'C. Pattern background',
     text: [
-      'A full-screen layout set on an evergreen Marshalls pattern in place of photography.',
-      'The pattern never needs updating, so this asked the least of the creative team. It was also the flattest of the three, out of step with the image-led branding across the rest of the site.'
+      'The safest option, with the least commitment: a full-screen layout set on an evergreen Marshalls pattern in place of photography.',
+      'The pattern never needs updating, so this asked the least of the creative team. It was also the flattest of the three, less in step with the image-led branding across the rest of the site.'
     ],
     image: 'landing-bespoke-anim.gif',
     alt: 'Exploration C: a full-screen layout on a Marshalls pattern'
   }
 ];
 
-const emailTerms: Term[] = [
-  {
-    term: 'Header modules',
-    text: 'Flexible mastheads that take a changing promo banner without disturbing the brand lockup.'
-  },
-  {
-    term: 'Body cards',
-    text:
-      'Product and editorial blocks with standard padding and consistent image-to-text proportions.'
-  },
-  {
-    term: 'CTA blocks',
-    text: 'High-contrast buttons with fixed bounding boxes, so a copy change never breaks them.'
-  }
-];
-
 // Each sign as photographed in store, paired with its design file. The page
 // shows the resized copies; the lightbox opens the full files, some of which
 // run to several megabytes.
+// Two columns: opening on the left, closing on the right, before above after.
+// `label` names the sign for alt text; `caption` says when it goes up.
 const grandOpenings = [
-  { label: 'Opening Soon', photo: ['openingsoon-w600.jpg', 'openingsoon.jpg'], graphic: ['3-w1400.jpg', '3.jpg'] },
-  { label: "We're Moving", photo: ['weremoving-w600.jpg', 'weremoving.jpg'], graphic: ['1-w1400.jpg', '1.jpg'] },
-  { label: "We've Moved", photo: ['wemoved-w600.jpg', 'wemoved.jpg'], graphic: ['2-w1400.jpg', '2.jpg'] },
-  { label: "We're Open", photo: ['wereopen-w600.jpg', 'wereopen.jpg'], graphic: ['4-w1400.jpg', '4.png'] }
+  { label: 'Opening Soon', caption: 'Before opening', photo: ['openingsoon-w600.jpg', 'openingsoon.jpg'], graphic: ['3-w1400.jpg', '3.jpg'] },
+  { label: "We're Moving", caption: 'Before closing', photo: ['weremoving-w600.jpg', 'weremoving.jpg'], graphic: ['1-w1400.jpg', '1.jpg'] },
+  { label: "We're Open", caption: 'After opening', photo: ['wereopen-w600.jpg', 'wereopen.jpg'], graphic: ['4-w1400.jpg', '4.png'] },
+  { label: "We've Moved", caption: 'After closing', photo: ['wemoved-w600.jpg', 'wemoved.jpg'], graphic: ['2-w1400.jpg', '2.jpg'] }
 ];
 
 const inStoreSignage = [
@@ -152,6 +144,22 @@ const storeMockups = [
   ['before_washingtonHeights-3.png', 'after_washingtonHeights-3.jpg']
 ];
 
+/** A numbered list for skimming: each number in an outlined circle, the term
+    and its description stacked beside it. */
+const NumberedTerms: React.FC<{ terms: Term[] }> = ({ terms }) => (
+  <ol className="mx-numbered">
+    {terms.map((t, i) => (
+      <li key={t.term}>
+        <span className="mx-numbered-num" aria-hidden="true">{i + 1}</span>
+        <div>
+          <p className="mx-numbered-term">{t.term}</p>
+          <p className="mx-numbered-text">{t.text}</p>
+        </div>
+      </li>
+    ))}
+  </ol>
+);
+
 const Terms: React.FC<{ terms: Term[] }> = ({ terms }) => (
   <dl className="mx-terms">
     {terms.map(t => (
@@ -167,6 +175,9 @@ export default function DesignMarshallsCasestudy() {
   usePageMode({ initial: true });
   const { darkMode, setDarkMode } = useDarkMode();
   const lightbox = useSingleImageLightbox();
+  // The email section shows every iteration by default, or only the
+  // approved emails as a masonry grid.
+  const [emailView, setEmailView] = useState<'all' | 'approved'>('all');
   const progressRef = useRef<HTMLDivElement>(null);
 
   // One scroll listener for the page mode (which the section ticks follow)
@@ -202,6 +213,24 @@ export default function DesignMarshallsCasestudy() {
     </figure>
   );
 
+  // One email in a row of options. Sources from the email data are already
+  // resolved through getAssetPath. Videos play inline and skip the lightbox.
+  const emailFrame = (frame: EmailFrame, alt: string, caption: string, approved = false) =>
+    frame.video ? (
+      <figure className="mx-figure mx-email">
+        <video src={frame.src} autoPlay muted loop playsInline aria-label={alt} />
+        {caption && <figcaption>{caption}</figcaption>}
+      </figure>
+    ) : (
+      <figure
+        className={`mx-figure mx-email${approved ? ' mx-email--approved' : ''}`}
+        {...lightbox.trigger(frame.src, alt)}
+      >
+        <img src={frame.src} alt={alt} loading="lazy" decoding="async" />
+        {caption && <figcaption>{caption}</figcaption>}
+      </figure>
+    );
+
   return (
     <main className="design-container mx-casestudy">
       <div className="mx-progress" aria-hidden="true">
@@ -215,7 +244,7 @@ export default function DesignMarshallsCasestudy() {
         <div className="mx-hero-head">
           <h1 className="mx-hero-title">Marshalls</h1>
           <p className="mx-hero-sub">
-            Designing exploratory web layouts and brand systems at scale
+            Retail design for marshalls.com and 1,200+ stores
           </p>
         </div>
 
@@ -223,12 +252,12 @@ export default function DesignMarshallsCasestudy() {
         <figure
           className="mx-hero-media"
           {...lightbox.trigger(
-            getAssetPath(`${TREND}/hero-live-1-w2096.jpg`),
+            getAssetPath(`${TREND}/hero-live-1-v2.jpg`),
             'The proposed Trend Shop header on marshalls.com'
           )}
         >
           <img
-            src={getAssetPath(`${TREND}/hero-live-1-w2096.jpg`)}
+            src={getAssetPath(`${TREND}/hero-live-1-v2.jpg`)}
             alt="The proposed Trend Shop header on marshalls.com"
           />
         </figure>
@@ -245,7 +274,7 @@ export default function DesignMarshallsCasestudy() {
             </div>
             <div>
               <dt>Scope</dt>
-              <dd>E-commerce layouts, modular email and web components, in-store campaigns</dd>
+              <dd>E-commerce layouts, email, web banners, social, in-store signage</dd>
             </div>
             <div>
               <dt>Tools</dt>
@@ -255,16 +284,28 @@ export default function DesignMarshallsCasestudy() {
 
           <div className="mx-hero-outcome">
             <p className="mx-outcome">
-              Explored layouts for the Trend Shop on marshalls.com and built modular
-              templates for email, web and in-store campaigns.
+              Led concepts for a new Trend Shop on marshalls.com, and designed for
+              email, web, social and in-store signage.
             </p>
-            <p className="mx-impact">
-              I designed three layout directions for the Trend Shop inside Marshalls'
-              brand guidelines, then worked on reusable email, banner and signage
-              layouts that carried one campaign from a shopper's inbox to the store
-              wall.
-            </p>
-            <a href="#brief" className="mx-skip" onClick={scrollToId('brief')}>
+            <ul className="hero-stats">
+              <li>
+                <span className="hero-stat-num">12</span>
+                <span className="hero-stat-label">Trend Shop directions</span>
+              </li>
+              <li>
+                <span className="hero-stat-num">6M+</span>
+                <span className="hero-stat-label">email subscribers</span>
+              </li>
+              <li>
+                <span className="hero-stat-num">1,200+</span>
+                <span className="hero-stat-label">stores with my signage</span>
+              </li>
+              <li>
+                <span className="hero-stat-num">1.5M+</span>
+                <span className="hero-stat-label">Instagram followers</span>
+              </li>
+            </ul>
+            <a href="#trend-shop" className="mx-skip" onClick={scrollToId('trend-shop')}>
               Skip to the Trend Shop <span aria-hidden="true">→</span>
             </a>
           </div>
@@ -278,18 +319,17 @@ export default function DesignMarshallsCasestudy() {
           <div className="mx-col">
             <h2>Overview</h2>
             <p>
-              Marshalls runs on consistency. One brand has to hold across millions of
-              shoppers, on the website, in email, on Instagram and on the walls of
-              every store, while the browsing still feels fresh enough to explore.
+              During my graphic design co-op at Marshalls, part of The TJX Companies, I
+              explored new layouts for the Trend Shop page on marshalls.com and
+              designed campaign assets for email, the website, social and stores.
             </p>
             <p>
-              During my graphic design co-op at Marshalls, part of The TJX Companies, I
-              worked on the layout systems that decide how shoppers meet campaign
-              content online and in store. Everything I made sat inside Marshalls'
-              brand guidelines, so most of my time went to modular grids, type
-              hierarchy and responsive scaling: the structure that lets a small
-              creative team turn out a large volume of assets that still read as one
-              brand.
+              Marshalls has detailed brand guidelines, with rules for type, color,
+              logo placement and promotional badges, and most of the templates I
+              worked in were already set. The interesting part of the job was finding
+              where I had room to try something new, through composition, image
+              choice, cropping and motion, so each piece felt fresh and still
+              unmistakably Marshalls.
             </p>
             {/* File and class names avoid "logo", which some content blockers
                 hide on sight. */}
@@ -300,20 +340,23 @@ export default function DesignMarshallsCasestudy() {
           </div>
 
           <p className="mx-pull" aria-hidden="true">
-            One brand has to hold on a phone, in an inbox and on a store wall.
+            How far can I push this idea while still being Marshalls?
           </p>
         </section>
 
+        <div id="trend-shop" className="mx-trend">
         {/* ---------- The brief ---------- */}
         <section id="brief" className="mx-section">
           <div className="mx-col">
             <h2>The Trend Shop Brief</h2>
             <p>
-              The Trend Shop is a curated page on marshalls.com that gathers what is
+              The Trend Shop is a curated page on{' '}
+              <ExternalLink href="https://www.marshalls.com">marshalls.com</ExternalLink>, a
+              site with about 7.8M visits a month, that gathers what is
               trending into categories shoppers can browse. I was asked to explore
               layouts for it, and the brief pulled in three directions at once.
             </p>
-            <Terms terms={briefTerms} />
+            <NumberedTerms terms={briefTerms} />
           </div>
 
           <div className="mx-frame mx-grid-two">
@@ -333,9 +376,11 @@ export default function DesignMarshallsCasestudy() {
           <div className="mx-col">
             <h2>Three Layout Directions</h2>
             <p>
-              To find out what would scale, I built and compared three layout
-              directions as Photoshop comps. Each one trades the creative team's
-              upkeep against how much the page gives shoppers to browse.
+              Across the project I delivered 7 header and 5 landing-page directions,
+              plus a wordmark. These are the three I presented side by side. Each
+              offered a different balance between how creative
+              and fresh the page felt for shoppers and how much work it would take
+              the creative team to keep up.
             </p>
           </div>
 
@@ -365,7 +410,7 @@ export default function DesignMarshallsCasestudy() {
           </div>
 
           <div className="mx-frame">
-            {figure(`${TREND}/hero-live-1-w2096.jpg`, 'The proposed Trend Shop header')}
+            {figure(`${TREND}/hero-live-1-v2.jpg`, 'The proposed Trend Shop header')}
           </div>
 
           <div className="mx-col">
@@ -379,28 +424,97 @@ export default function DesignMarshallsCasestudy() {
           </div>
 
           <div className="mx-frame">
-            {figure(`${TREND}/where-it-went-live-w2304.jpg`, 'The Trend Shop as it launched on marshalls.com', 'The Trend Shop as it launched')}
+            {figure(`${TREND}/where-it-went-live-v2.jpg`, 'The Trend Shop as it launched on marshalls.com', 'The Trend Shop as it launched')}
           </div>
         </section>
+
+        </div>
 
         {/* ---------- Email ---------- */}
         <section id="email" className="mx-section">
           <div className="mx-col">
-            <h2>A Modular Email System</h2>
+            <h2>Designing Within the Email System</h2>
             <p>
-              Email was the highest-volume channel. To speed up production without
-              losing type and grid integrity, I built a reusable email system from
-              three kinds of block.
-            </p>
-            <Terms terms={emailTerms} />
-            <p className="mx-note">
-              Each campaign shows its approved email above its content block. Open one
-              to see the options that led to it.
+              Marshalls' emails are assembled from an existing set of modules:
+              headers, product and editorial cards, and call-to-action blocks, each
+              with fixed padding and proportions. I designed campaigns inside that
+              system for a list of more than 6 million subscribers. For most of them I made several layouts, from close to the
+              template to more experimental, and one was approved to send.
             </p>
           </div>
 
-          <div className="mx-frame mx-embed">
-            <EmailAssetsGrid />
+          <div className="mx-email-view" role="group" aria-label="Show emails">
+            <button
+              type="button"
+              className="chip"
+              aria-pressed={emailView === 'all'}
+              onClick={() => setEmailView('all')}
+            >
+              All iterations
+            </button>
+            <button
+              type="button"
+              className="chip"
+              aria-pressed={emailView === 'approved'}
+              onClick={() => setEmailView('approved')}
+            >
+              Approved only
+            </button>
+          </div>
+
+          {emailView === 'all' ? (
+            <>
+              <div className="mx-frame mx-email-rows">
+                {emailCampaigns.map(c => (
+                  <div key={c.name} className="mx-email-row">
+                    <h3 className="mx-email-name">{c.name}</h3>
+                    <div className="mx-email-strip">
+                      {c.options.map((frame, i) =>
+                        emailFrame(frame, `${c.name} email, option ${i + 1}`, `Option ${i + 1}`)
+                      )}
+                      {emailFrame(c.approved, `${c.name} email, approved`, 'Approved', true)}
+                    </div>
+                  </div>
+                ))}
+              </div>
+
+              <div className="mx-col">
+                <h3 className="mx-subhead mx-subhead--center">More Approved Emails</h3>
+              </div>
+              <div className="mx-frame mx-email-strip">
+                {APPROVED_ONLY.map((frame, i) => (
+                  <React.Fragment key={frame.src}>
+                    {/* All approved, so no outline or caption to set them apart. */}
+                    {emailFrame(frame, `Approved Marshalls email ${i + 1}`, '')}
+                  </React.Fragment>
+                ))}
+              </div>
+            </>
+          ) : (
+            // Every approved email, in the masonry layout the section used
+            // before the iterations were laid out.
+            <div className="mx-frame mx-email-masonry">
+              {[...emailCampaigns.map(c => c.approved), ...APPROVED_ONLY].map((frame, i) => (
+                <React.Fragment key={frame.src}>
+                  {emailFrame(frame, `Approved Marshalls email ${i + 1}`, '')}
+                </React.Fragment>
+              ))}
+            </div>
+          )}
+
+          <div className="mx-col">
+            <h3 className="mx-subhead mx-subhead--center">Content Blocks</h3>
+          </div>
+          <div className="mx-frame mx-blocks">
+            {CONTENT_BLOCKS.map((src, i) => (
+              <figure
+                key={src}
+                className="mx-figure"
+                {...lightbox.trigger(src, `Marshalls content block ${i + 1}`)}
+              >
+                <img src={src} alt={`Marshalls content block ${i + 1}`} loading="lazy" decoding="async" />
+              </figure>
+            ))}
           </div>
         </section>
 
@@ -409,20 +523,32 @@ export default function DesignMarshallsCasestudy() {
           <div className="mx-col">
             <h2>Web Banners and Social</h2>
             <p>
-              I designed responsive banner variants for marshalls.com, Summerween
-              among them, cropped so the focal point of each lifestyle photo survived
-              on desktop, tablet and mobile.
+              For Summerween I designed the marshalls.com banner in desktop and
+              mobile versions, cropping the studio photos so the subject of each read
+              clearly at its size.
             </p>
           </div>
 
-          <div className="mx-frame mx-embed">
-            <WebsiteAssetsGrid />
+          {/* Desktop and mobile at the same height, side by side. */}
+          <div className="mx-frame mx-banners">
+            {figure(
+              `${SITE}/sitebanner_desktop_live-w2000.jpg`,
+              'Summerween banner live on marshalls.com, desktop',
+              'Desktop',
+              `${SITE}/sitebanner_desktop.jpg`
+            )}
+            {figure(
+              `${SITE}/sitebanner_mobile_live-w560.jpg`,
+              'Summerween banner live on marshalls.com, mobile',
+              'Mobile',
+              `${SITE}/sitebanner_mobile.jpg`
+            )}
           </div>
 
           <div className="mx-col">
             <p>
-              The same campaigns carried over into organic social posts and Instagram
-              reels, with in-feed styling and promotional bundles.
+              I also made posts for Marshalls' Instagram, with more than 1.5 million
+              followers, on topics that were trending at the time.
             </p>
           </div>
 
@@ -436,18 +562,11 @@ export default function DesignMarshallsCasestudy() {
           <div className="mx-col">
             <h2>Carrying Campaigns Into Stores</h2>
             <p>
-              Part of the co-op took those campaigns off the screen. In-store signs,
-              loss-prevention pieces and pin-pad screens are read by people walking
-              through a busy store, so each one had to work at a glance, with strong
-              contrast, large type and a clear hierarchy.
+              I used studio photography to design signage for more than 1,200 stores,
+              including bilingual English and Spanish signs. Shoppers had to
+              understand each one instantly, within Marshalls' brand guidelines.
             </p>
-            <h3 className="mx-subhead">Grand Openings</h3>
-            <p>
-              Bilingual spring grand opening signs, such as Opening Soon, We've Moved
-              and stanchion signage, for stores including Manhasset and Washington
-              Heights in New York. Each photo from the store sits beside its design
-              file.
-            </p>
+            <h3 className="mx-subhead mx-subhead--center">Grand Openings</h3>
           </div>
 
           <div className="mx-frame mx-grid-two mx-pairs">
@@ -457,13 +576,13 @@ export default function DesignMarshallsCasestudy() {
                   {figure(`${RETAIL}/springGO/${s.photo[0]}`, `${s.label} sign in store`, undefined, `${RETAIL}/springGO/${s.photo[1]}`)}
                   {figure(`${RETAIL}/springGO/${s.graphic[0]}`, `${s.label} sign design`, undefined, `${RETAIL}/springGO/${s.graphic[1]}`)}
                 </div>
-                <p className="mx-caption">{s.label}</p>
+                <p className="mx-caption">{s.caption}</p>
               </div>
             ))}
           </div>
 
           <div className="mx-col">
-            <h3 className="mx-subhead">In-Store Signage</h3>
+            <h3 className="mx-subhead mx-subhead--center">In-Store Signage</h3>
           </div>
 
           <div className="mx-frame mx-grid-two mx-pairs">
@@ -479,11 +598,7 @@ export default function DesignMarshallsCasestudy() {
           </div>
 
           <div className="mx-col">
-            <h3 className="mx-subhead">Store Design Mockups</h3>
-            <p>
-              Environmental mockups for the Manhasset and Washington Heights stores,
-              each shown before and after.
-            </p>
+            <h3 className="mx-subhead mx-subhead--center">Store Design Mockups</h3>
           </div>
 
           <div className="mx-frame">
@@ -505,14 +620,14 @@ export default function DesignMarshallsCasestudy() {
           <div className="mx-col">
             <h2>Takeaways</h2>
             <p>
-              Rigid brand rules pushed me toward more careful decisions about type,
-              whitespace and how components scale. With so little room to improvise,
-              every choice had to earn its place in the grid.
+              Marshalls' type, color and badge rules were fixed, so my ideas had to
+              come through in composition, image choice, cropping and motion. Working
+              that way made me more deliberate about every decision I did control.
             </p>
             <p>
-              A single banner is quick to make. A framework that lets a whole team
-              produce consistent, accessible assets across web, email and stores takes
-              far more structural thinking, and that is the work I want to keep doing.
+              Bringing several layouts to each email campaign, and seeing which ones
+              were approved, taught me where Marshalls had room to move and how to
+              use that room.
             </p>
             <p>
               Good e-commerce design balances the fun of discovery with how easily
@@ -522,8 +637,8 @@ export default function DesignMarshallsCasestudy() {
           </div>
 
           <p className="mx-pull" aria-hidden="true">
-            A framework a whole team can build from takes far more structure than one
-            banner.
+            I stopped testing how far I could push the brand and started building
+            my ideas from it.
           </p>
         </section>
       </div>

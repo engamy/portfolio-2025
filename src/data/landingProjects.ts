@@ -14,22 +14,32 @@ export const TAGS: Record<TagId, string> = {
   ct: 'Creative Tech'
 };
 
-/** A filter on the Projects page: the featured case studies, or one category.
-    Creative Tech has no filter; only hidden projects carry it. */
-export type FilterId = 'featured' | Exclude<TagId, 'ct'>;
+/** A filter on the Projects page: everything, the featured case studies, or
+    one category. Exactly one is always selected; "all" is the default. */
+export type FilterId = 'all' | 'featured' | TagId;
 
+// TODO(Amy): Creative Tech projects still need to be added. The filter is
+// back, but until projects are tagged 'ct' and not hidden it shows an empty
+// state. Amy will say which projects go under it.
 export const FILTERS: { id: FilterId; label: string }[] = [
+  { id: 'all', label: 'All Projects' },
   { id: 'featured', label: 'Featured' },
   { id: 'pd', label: TAGS.pd },
   { id: 'se', label: TAGS.se },
-  { id: 'ds', label: TAGS.ds }
+  { id: 'ds', label: TAGS.ds },
+  { id: 'ct', label: TAGS.ct }
 ];
 
 /** Whether a project belongs under a filter. */
 export const matchesFilter = (
   project: { tags: TagId[]; featured?: boolean },
   filter: FilterId
-) => (filter === 'featured' ? Boolean(project.featured) : project.tags.includes(filter));
+) =>
+  filter === 'all'
+    ? true
+    : filter === 'featured'
+      ? Boolean(project.featured)
+      : project.tags.includes(filter);
 
 export interface LandingProject {
   slug: string;
@@ -69,7 +79,7 @@ export const PROJECTS: LandingProject[] = [
     title: 'Sightline',
     ctx: 'Citizen science reporting app for natural disasters',
     focus: 'Citizen science reporting app for natural disasters',
-    tags: ['pd'],
+    tags: ['pd', 'ds'],
     img: 'Sightline eye logo on white',
     featured: true,
     to: '/sightline',
@@ -77,7 +87,8 @@ export const PROJECTS: LandingProject[] = [
   },
   {
     slug: 'via-separations',
-    title: 'Harbor v2.0',
+    // Non-breaking space: the title should never wrap.
+    title: 'Harbor\u00a0v2.0',
     ctx: 'Internal operations & Warehouse/Inventory management system',
     focus: 'Internal operations & Warehouse/Inventory management system',
     tags: ['pd', 'se'],

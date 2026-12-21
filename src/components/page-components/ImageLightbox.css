@@ -47,21 +47,53 @@
 .lightbox-image-container {
   position: relative;
   display: flex;
-  flex-direction: column;
   align-items: center;
   justify-content: center;
 }
 
+/* Width and height are set inline from the image's own proportions (see
+   fitBox in ImageLightbox.tsx), so the image fills the screen as far as it
+   can without cropping. */
 .lightbox-image {
-  object-fit: cover;
-  border-radius: 0;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
   display: block;
-  max-width: 90vw;
-  min-width: 80vw;
-  max-height: 90vh;
-  min-height: 80vh;
+  max-width: none;
+  object-fit: contain;
+  cursor: zoom-in;
+  /* A double tap would zoom the whole page on some phones; the lightbox
+     handles taps itself. */
+  touch-action: manipulation;
 }
+
+/* ---------- Zoomed ---------- */
+
+/* Fills the screen and scrolls both ways, so the enlarged image pans with a
+   finger, a trackpad or the scroll wheel. */
+.lightbox-zoom {
+  position: fixed;
+  inset: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+.lightbox-zoom::-webkit-scrollbar { display: none; }
+
+/* Centres the image along any axis where it is smaller than the screen. */
+.lightbox-zoom-inner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 100%;
+  min-height: 100%;
+  width: max-content;
+}
+
+.lightbox-image.is-zoomed {
+  flex: none;
+  cursor: zoom-out;
+}
+
+
 
 /* Until the new image has loaded and its orientation is known, the base
    rule above would draw it cropped (cover plus min sizes), then it would
@@ -94,27 +126,6 @@
     animation-duration: 2.4s;
   }
 }
-
-/* Orientation-specific hooks */
-.lightbox-image.is-landscape {
-  /* Example defaults; tweak as needed */
-  max-width: 50vw;
-  max-height: 50vh;
-  object-fit: contain;
-}
-
-.lightbox-image.is-portrait {
-  max-width: 80vw;
-  max-height: 95vh;
-  object-fit: contain;
-}
-
-.lightbox-image.is-square {
-  max-width: 80vw;
-  max-height: 80vh;
-  object-fit: contain;
-}
-
 
 /* Step arrows, shown when the gallery has more than one image. */
 .lightbox-arrow {
@@ -158,10 +169,10 @@
   outline: none;
 }
 
-/* Responsive design */
+/* Phones: the image runs edge to edge (fitBox in ImageLightbox.tsx). */
 @media (max-width: 768px) {
   .lightbox-overlay {
-    padding: 10px;
+    padding: 0;
   }
   /* Phones swipe; the arrows stay as a visible cue, pinned low. */
   .lightbox-arrow {
@@ -173,9 +184,4 @@
   }
   .lightbox-arrow--prev { left: calc(50% - 3.4rem); }
   .lightbox-arrow--next { right: calc(50% - 3.4rem); }
-  .lightbox-image {
-    width: 95vw;
-    max-width: 95vw;
-    max-height: 85vh;
-  }
 }

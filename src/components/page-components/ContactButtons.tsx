@@ -7,11 +7,11 @@ import { EMAIL, RESUME_URL } from '../../data/contact';
  */
 export const ResumeButton: React.FC = () =>
   RESUME_URL ? (
-    <a className="btn" href={RESUME_URL} target="_blank" rel="noopener noreferrer">
+    <a className="btn btn--primary" href={RESUME_URL} target="_blank" rel="noopener noreferrer">
       Resume (PDF)
     </a>
   ) : (
-    <span className="btn pending" aria-disabled="true" title="Resume link coming soon">
+    <span className="btn btn--primary pending" aria-disabled="true" title="Resume link coming soon">
       Resume (PDF)
     </span>
   );
@@ -22,7 +22,8 @@ export const EmailButton: React.FC = () => (
   </a>
 );
 
-/** The resume and email pair, used in the hero and the footer. */
+/** The resume and email pair, used in the hero and the footer. The resume
+    is the primary action; email is secondary. */
 const ContactButtons: React.FC = () => (
   <>
     <ResumeButton />

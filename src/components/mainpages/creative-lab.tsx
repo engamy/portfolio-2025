@@ -74,15 +74,16 @@ export default function CreativeLab() {
           </div>
           <div className="cl-writing">
             <p>
-              The theme of this portfolio is the collapsing of boundaries between the ordinary and
-              extraordinary found in everything around us.
+              I made this portfolio for AP Art &amp; Design across 2022 and 2023. Every
+              piece looks at the line between the ordinary and the extraordinary, and
+              at how easily that line falls apart.
             </p>
             <p>
-              While the norms are used as standards for order, goodness, and positivity, their antonyms
-              are grounded with disorder, evil, and negativity. This portfolio aims to unsettle the
-              arbitrary concepts of these qualities and show the beauty of their coexistence in the
-              things, emotions, and ideas around us. Ultimately, I hope to return the visibility and
-              justice to those traditionally suppressed, marginalized elements.
+              We usually treat order, goodness and positivity as the norm, and file
+              disorder, evil and negativity as their opposites. I wanted to unsettle
+              that split. Each piece puts both sides in the same frame, in everyday
+              objects, emotions and ideas, and gives room to the parts that usually get
+              pushed aside.
             </p>
           </div>
         </div>

@@ -50,7 +50,9 @@ interface CaseStudyProps {
   heroMedia?: ReactNode;
   meta: MetaItem[];
   /** The large italic line in the band. */
-  outcome: ReactNode;
+  /** The large line beside the meta. Omit it, with no impact or skip, and
+      the meta runs across the band on its own. */
+  outcome?: ReactNode;
   /** The paragraph under it. */
   impact?: ReactNode;
   /** A pill link that jumps to a section further down. */
@@ -131,7 +133,7 @@ export default function CaseStudy({
 
           {heroMedia && <div className="cs-hero-media">{heroMedia}</div>}
 
-          <div className="cs-hero-band">
+          <div className={`cs-hero-band${outcome || impact || skip ? '' : ' cs-hero-band--meta'}`}>
             <dl className="cs-meta">
               {meta.map(m => (
                 <div key={m.label}>
@@ -141,15 +143,17 @@ export default function CaseStudy({
               ))}
             </dl>
 
-            <div className="cs-hero-outcome">
-              <p className="cs-outcome">{outcome}</p>
-              {impact && <p className="cs-impact">{impact}</p>}
-              {skip && (
-                <a href={`#${skip.id}`} className="cs-skip" onClick={scrollToId(skip.id)}>
-                  {skip.label} <span aria-hidden="true">→</span>
-                </a>
-              )}
-            </div>
+            {(outcome || impact || skip) && (
+              <div className="cs-hero-outcome">
+                {outcome && <p className="cs-outcome">{outcome}</p>}
+                {impact && <p className="cs-impact">{impact}</p>}
+                {skip && (
+                  <a href={`#${skip.id}`} className="cs-skip" onClick={scrollToId(skip.id)}>
+                    {skip.label} <span aria-hidden="true">→</span>
+                  </a>
+                )}
+              </div>
+            )}
           </div>
         </header>
 

@@ -142,22 +142,22 @@
   list-style: none;
 }
 
+/* Secondary buttons from the shared system in index.css. */
 .gm-casestudy .gm-links a {
   display: inline-flex;
   padding: 0.6rem 1.3rem;
-  border: 1px solid var(--cs-accent);
-  border-radius: 999px;
-  font-family: var(--font-display);
+  border: 1.5px solid var(--ink);
+  border-radius: var(--pill-radius);
   font-size: var(--text-meta);
-  font-weight: 600;
-  color: var(--cs-accent);
+  font-weight: var(--pill-weight);
+  color: var(--ink);
   text-decoration: none;
   transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 .gm-casestudy .gm-links a:hover,
 .gm-casestudy .gm-links a:focus-visible {
-  background-color: var(--cs-accent);
+  background-color: var(--ink);
   color: var(--cream);
 }
 

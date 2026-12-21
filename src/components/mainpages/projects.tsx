@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import './landing-style.css';
 import './projects.css';
@@ -17,10 +17,12 @@ import {
 } from '../../data/landingProjects';
 
 /*
- * Every project as a list. The left column holds the heading, the category
- * filters and the count, and stays in view; the projects run down the right,
- * one per row. Featured case studies lead, with the same layered visuals as
- * the homepage; the rest show their thumbnail.
+ * Every project as a list, aligned to the same page margin as the nav. A large
+ * heading opens the page; under it a full-width filter bar sticks below the
+ * nav while the list scrolls. The
+ * projects run down below, one per row. Featured
+ * case studies lead, with the same layered visuals as the homepage; the rest
+ * show their thumbnail.
  */
 
 const rank = (slug: string) => {
@@ -63,50 +65,109 @@ const ProjectRow: React.FC<{ project: LandingProject }> = ({ project }) => {
   );
 };
 
+const smooth = (): ScrollBehavior =>
+  window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+
 export default function Projects() {
   // Light, like the homepage, so the featured visuals sit on the same ground.
   usePageMode({ initial: false });
 
-  const [active, setActive] = useState<FilterId | null>(null);
-  const filters = FILTERS.filter(f => PROJECTS.some(p => matchesFilter(p, f.id)));
-  const visible = active ? ORDERED.filter(p => matchesFilter(p, active)) : ORDERED;
+  // One filter is always selected; choosing the current one again does nothing.
+  const [active, setActive] = useState<FilterId>('all');
+  const visible = ORDERED.filter(p => matchesFilter(p, active));
+  const activeLabel = FILTERS.find(f => f.id === active)?.label ?? '';
+  const barRef = useRef<HTMLDivElement>(null);
+
+  // Whether the filter bar is pinned under the nav, which switches it to the
+  // nav's glass background.
+  const [stuck, setStuck] = useState(false);
+  useEffect(() => {
+    const check = () => {
+      const bar = barRef.current;
+      if (!bar) return;
+      const top = parseFloat(getComputedStyle(bar).top) || 0;
+      setStuck(window.scrollY > 0 && bar.getBoundingClientRect().top <= top + 0.5);
+    };
+    check();
+    window.addEventListener('scroll', check, { passive: true });
+    window.addEventListener('resize', check);
+    return () => {
+      window.removeEventListener('scroll', check);
+      window.removeEventListener('resize', check);
+    };
+  }, []);
+
+  // Picking a filter from the stuck bar, far down the list, brings the new
+  // list's first row back into view instead of leaving the reader mid-page.
+  const choose = (id: FilterId) => {
+    setActive(id);
+    const bar = barRef.current;
+    if (!bar) return;
+    const barTop = bar.getBoundingClientRect().top + window.scrollY;
+    const navH = parseFloat(getComputedStyle(bar).top) || 0;
+    if (window.scrollY > barTop - navH) {
+      window.scrollTo({ top: barTop - navH, behavior: smooth() });
+    }
+  };
 
   return (
     <main className="pj-page">
-      <div className="pj-layout">
-        <aside className="pj-side">
-          <h1>Projects</h1>
+      <header className="pj-head pj-wrap">
+        <h1>Projects</h1>
+      </header>
 
-          <div className="pj-filter">
-            <p className="pj-filter-label" id="pj-filter-label">
-              Filter by category
-            </p>
-            <div className="pj-chips" role="group" aria-labelledby="pj-filter-label">
-              {filters.map(filter => (
+      <div className={`pj-bar${stuck ? ' is-stuck' : ''}`} ref={barRef}>
+        <div className="pj-wrap">
+          <div className="pj-bar-inner">
+            <div className="pj-chips" role="group" aria-label="Filter by category">
+              {FILTERS.map(filter => (
                 <button
                   key={filter.id}
                   type="button"
                   className="chip"
                   aria-pressed={filter.id === active}
-                  onClick={() => setActive(a => (a === filter.id ? null : filter.id))}
+                  onClick={() => choose(filter.id)}
                 >
                   {filter.label}
                 </button>
               ))}
             </div>
             <p className="pj-count" aria-live="polite">
-              Showing {visible.length} of {PROJECTS.length}
+              {active === 'all' ? (
+                <>Showing all {PROJECTS.length}</>
+              ) : (
+                <>
+                  <span className="pj-count-filter">{activeLabel}</span>, {visible.length} of{' '}
+                  {PROJECTS.length}
+                </>
+              )}
             </p>
           </div>
-        </aside>
+        </div>
+      </div>
 
-        <ul className="pj-list" aria-label="Projects">
+      <div className="pj-body pj-wrap">
+        {visible.length === 0 && (
+          <p className="pj-empty">Projects for this category are on their way.</p>
+        )}
+
+        <ul key={active} className="pj-list" aria-label="Projects">
           {visible.map(project => (
             <li key={project.slug}>
               <ProjectRow project={project} />
             </li>
           ))}
         </ul>
+
+        <div className="pj-end">
+          <button
+            type="button"
+            className="btn"
+            onClick={() => window.scrollTo({ top: 0, behavior: smooth() })}
+          >
+            Back to top <span aria-hidden="true">↑</span>
+          </button>
+        </div>
       </div>
     </main>
   );

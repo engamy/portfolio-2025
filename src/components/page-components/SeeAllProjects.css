@@ -1,0 +1,11 @@
+.see-all-projects {
+  display: flex;
+  justify-content: center;
+  padding: clamp(3rem, 6vw, 5rem) var(--pad);
+  background: var(--cream);
+}
+
+.see-all-projects .btn {
+  padding: 0.7rem 1.6rem;
+  font-size: 1.05rem;
+}

@@ -176,23 +176,26 @@
   opacity: 0.8;
 }
 
+/* A secondary button from the shared system in index.css, drawn in the
+   hero's own text colour so it reads on the band. */
 .sl-skip {
   display: inline-flex;
   align-items: center;
   gap: 0.6em;
   padding: 0.85vw 1.6vw;
-  border-radius: 999px;
-  background-color: var(--sl-ivory);
-  color: var(--sl-primary-700);
-  font-family: var(--font-display);
+  border: 1.5px solid var(--sl-ivory);
+  border-radius: var(--pill-radius);
+  background-color: transparent;
+  color: var(--sl-ivory);
   font-size: var(--text-meta);
-  font-weight: 600;
+  font-weight: var(--pill-weight);
   text-decoration: none;
-  transition: opacity 0.2s ease;
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 .sl-skip:hover {
-  opacity: 0.85;
+  background-color: var(--sl-ivory);
+  color: var(--sl-primary-700);
 }
 
 .sl-skip:focus-visible {
