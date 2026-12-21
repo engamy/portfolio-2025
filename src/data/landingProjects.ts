@@ -18,16 +18,13 @@ export const TAGS: Record<TagId, string> = {
     one category. Exactly one is always selected; "all" is the default. */
 export type FilterId = 'all' | 'featured' | TagId;
 
-// TODO(Amy): Creative Tech projects still need to be added. The filter is
-// back, but until projects are tagged 'ct' and not hidden it shows an empty
-// state. Amy will say which projects go under it.
+// Creative Tech has no filter: the only projects tagged 'ct' are hidden.
 export const FILTERS: { id: FilterId; label: string }[] = [
   { id: 'all', label: 'All Projects' },
   { id: 'featured', label: 'Featured' },
   { id: 'pd', label: TAGS.pd },
   { id: 'se', label: TAGS.se },
-  { id: 'ds', label: TAGS.ds },
-  { id: 'ct', label: TAGS.ct }
+  { id: 'ds', label: TAGS.ds }
 ];
 
 /** Whether a project belongs under a filter. */
@@ -137,6 +134,16 @@ export const PROJECTS: LandingProject[] = [
     img: 'Sinsear wordmark and fanged mouth logo on yellow',
     to: '/sinsear',
     image: DESIGN + '/06_SINSEAR/thumbnail-sinsear-v3.jpg'
+  },
+  {
+    slug: 'mooni',
+    title: 'Mooni',
+    ctx: 'Brand experience for a retail tech dressing room',
+    focus: 'Brand experience for a retail tech dressing room',
+    tags: ['ds'],
+    img: 'A dark purple Mooni fitting room with a jellyfish lamp and a glowing mirror',
+    to: '/mooni',
+    image: DESIGN + '/07_MOONI/final-09.jpg'
   },
   {
     slug: 'iot-dishwasher',
@@ -302,28 +309,31 @@ export const LAB: LabItem[] = [
   }
 ];
 
-/** Projects that need a placeholder page generated for them. */
 /**
- * Order of the "All Projects" view: design and engineering work mixed
- * together instead of grouped. Projects not listed here keep their data
- * order after these.
+ * Order of the "All Projects" view after the featured studies: design work
+ * first, then the projects that are only software and engineering, so
+ * visitors reach the design studies before the code ones. Projects not
+ * listed here keep their data order after these.
  */
 export const ALL_PROJECTS_ORDER = [
   'sightline',
-  'three-trios',
   'marshalls-trend-shop',
-  'lightemall',
   'via-separations',
-  'minesweeper',
   'mentor-matcher',
-  'coopalytics',
   'kahsay',
-  'scout-djoda',
   'sinsear',
+  'mooni',
+  // Software and engineering only.
+  'three-trios',
+  'lightemall',
+  'minesweeper',
+  'coopalytics',
+  'scout-djoda',
   'pipe-fantasy',
 ];
 
 /** The projects the landing page lists. */
 export const VISIBLE_PROJECTS = PROJECTS.filter(p => !p.hidden);
 
+/** Projects that need a placeholder page generated for them. */
 export const PLACEHOLDER_PROJECTS = PROJECTS.filter(p => !p.to);

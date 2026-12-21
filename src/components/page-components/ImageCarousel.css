@@ -142,6 +142,76 @@
   font-style: italic;
 }
 
+/* Narrated: each slide fills the width at its own height, so the chips can
+   sit on the image's top-left corner. The narration runs under it at
+   reading size; its minimum height keeps the thumbnails from jumping. */
+.carousel--narrated .carousel-slide {
+  height: auto;
+}
+
+.carousel--narrated .carousel-slide img {
+  width: 100%;
+  height: auto;
+  max-height: none;
+}
+
+.carousel-badge {
+  position: absolute;
+  top: 0.9rem;
+  left: 0.9rem;
+  display: flex;
+  gap: 0.5rem;
+  pointer-events: none;
+}
+
+.carousel-tag {
+  padding: 0.3rem 0.8rem;
+  border: 1.5px solid var(--cs-accent, #222);
+  border-radius: 999px;
+  background: #f7f6f2;
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  letter-spacing: 0.03em;
+  line-height: 1.3;
+  color: var(--cs-accent, #222);
+}
+
+.carousel-tag--strong {
+  background: var(--cs-accent, #222);
+  color: #f7f6f2;
+}
+
+.carousel-tag--count {
+  border-color: transparent;
+  color: #222;
+  font-variant-numeric: tabular-nums;
+}
+
+.carousel-meta--narrated {
+  margin-top: 1.4rem;
+}
+
+/* Read out with the narration; the chips on the slide are hidden from
+   assistive tech so they are not announced for every slide. */
+.carousel-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.carousel-narration {
+  max-width: 40rem;
+  min-height: 4.5em;
+  margin: 0;
+  text-wrap: pretty;
+  font-family: var(--font-body);
+  font-size: 1.35rem;
+  line-height: 1.5;
+}
+
 .carousel-count {
   margin: 0;
   font-family: var(--font-body);
@@ -195,6 +265,14 @@
 /* Phones: swipe is the main control, so the arrows shrink and sit under
    the image beside the counter. */
 @media (max-width: 768px) {
+  .carousel-narration {
+    min-height: 6em;
+    font-size: 1.1rem;
+  }
+
+  .carousel-badge { top: 0.5rem; left: 0.5rem; gap: 0.35rem; }
+  .carousel-tag { padding: 0.2rem 0.6rem; font-size: 0.75rem; }
+
   .carousel-stage {
     grid-template-columns: minmax(0, 1fr);
   }

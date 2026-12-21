@@ -8,12 +8,21 @@ export interface CarouselImage extends LightboxImage {
   title?: string;
   /** Small image for the thumbnail strip. Falls back to `src`. */
   thumb?: string;
+  /** Narrated carousels: a short label in a chip, such as who made the
+      slide. `tagStrong` fills the chip; otherwise it is outlined. */
+  tag?: string;
+  tagStrong?: boolean;
+  /** Narrated carousels: the line read over the slide. */
+  narration?: string;
 }
 
 interface ImageCarouselProps {
   images: CarouselImage[];
   /** Accessible name for the whole carousel. */
   label: string;
+  /** Show each slide's tag chip and narration in place of the title, for a
+      walkthrough told slide by slide. */
+  narrated?: boolean;
 }
 
 const Chevron: React.FC<{ dir: 'left' | 'right' }> = ({ dir }) => (
@@ -32,7 +41,7 @@ const isNear = (i: number, current: number, count: number) => {
  * devices swipe through it natively; the arrows, thumbnails and arrow keys
  * scroll the same strip. Clicking a slide opens it in the lightbox.
  */
-const ImageCarousel: React.FC<ImageCarouselProps> = ({ images, label }) => {
+const ImageCarousel: React.FC<ImageCarouselProps> = ({ images, label, narrated }) => {
   const trackRef = useRef<HTMLDivElement>(null);
   const [index, setIndex] = useState(0);
   const [loaded, setLoaded] = useState<Set<number>>(() => new Set());
@@ -92,7 +101,11 @@ const ImageCarousel: React.FC<ImageCarouselProps> = ({ images, label }) => {
   const current = images[index];
 
   return (
-    <section className="carousel" aria-roledescription="carousel" aria-label={label}>
+    <section
+      className={`carousel${narrated ? ' carousel--narrated' : ''}`}
+      aria-roledescription="carousel"
+      aria-label={label}
+    >
       <div className="carousel-stage">
         <button
           type="button"
@@ -121,6 +134,19 @@ const ImageCarousel: React.FC<ImageCarouselProps> = ({ images, label }) => {
                 draggable={false}
                 {...lightbox.triggerProps(i, image.title ?? image.alt)}
               />
+              {/* Narrated: who made it and where it falls, on the slide. */}
+              {narrated && (
+                <div className="carousel-badge" aria-hidden="true">
+                  {image.tag && (
+                    <span className={`carousel-tag${image.tagStrong ? ' carousel-tag--strong' : ''}`}>
+                      {image.tag}
+                    </span>
+                  )}
+                  <span className="carousel-tag carousel-tag--count">
+                    {i + 1} / {images.length}
+                  </span>
+                </div>
+              )}
             </div>
           ))}
         </div>
@@ -135,12 +161,21 @@ const ImageCarousel: React.FC<ImageCarouselProps> = ({ images, label }) => {
         </button>
       </div>
 
-      <div className="carousel-meta" aria-live="polite">
-        <p className="carousel-title">{current?.title ?? current?.alt}</p>
-        <p className="carousel-count">
-          {index + 1} / {images.length}
-        </p>
-      </div>
+      {narrated ? (
+        <div className="carousel-meta carousel-meta--narrated" aria-live="polite">
+          <p className="carousel-sr">
+            {[current?.tag, `${index + 1} of ${images.length}`].filter(Boolean).join(', ')}
+          </p>
+          <p className="carousel-narration">{current?.narration ?? current?.title ?? current?.alt}</p>
+        </div>
+      ) : (
+        <div className="carousel-meta" aria-live="polite">
+          <p className="carousel-title">{current?.title ?? current?.alt}</p>
+          <p className="carousel-count">
+            {index + 1} / {images.length}
+          </p>
+        </div>
+      )}
 
       <div className="carousel-thumbs">
         {images.map((image, i) => (

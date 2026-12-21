@@ -1,0 +1,267 @@
+/* Mooni case study: the pieces the shared CaseStudy layout lacks. Colors
+   are sampled from the initial branding sheet. The page uses the site's own
+   faces; the brand's Itim and Quicksand appear only in the type specimens. */
+
+.mn-casestudy {
+  --mn-midnight: #310E5B;
+  --mn-muted: #5E5470;
+}
+
+/* ---------- Figures ---------- */
+
+/* White multiplies away into the cream page. */
+.mn-casestudy .mn-multiply img {
+  mix-blend-mode: multiply;
+  border: none;
+}
+
+.mn-casestudy .mn-boards {
+  align-items: start;
+}
+
+.mn-casestudy .mn-show {
+  margin-top: 3vw;
+}
+
+.mn-casestudy .mn-room {
+  align-items: start;
+}
+
+.mn-casestudy .mn-center {
+  text-align: center;
+}
+
+/* ---------- Wordmarks ----------
+   The redesigns three across, each centred in a cell of the same height so
+   the different shapes read as one sequence. The uppercase try and the final
+   then stand alone, between the paragraphs that explain them. */
+
+.mn-casestudy .mn-marks {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2.5vw 3vw;
+}
+
+.mn-casestudy .mn-mark {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 10vw;
+  margin: 0;
+  padding: 1.2vw;
+  box-sizing: border-box;
+}
+
+.mn-casestudy .mn-mark img {
+  max-width: 100%;
+  max-height: 100%;
+  min-height: 0;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border: none;
+  border-radius: 0;
+}
+
+.mn-casestudy .mn-mark-solo {
+  display: flex;
+  justify-content: center;
+}
+
+.mn-casestudy .mn-mark-solo .mn-mark {
+  width: 34vw;
+  height: 14vw;
+}
+
+/* Each mark's number sits under it, inside the cell. */
+.mn-casestudy .mn-mark img {
+  max-height: calc(100% - 1.8rem);
+}
+
+.mn-casestudy .mn-mark figcaption {
+  margin-top: 0.6rem;
+}
+
+/* ---------- Numbered lists ----------
+   The same numbered circles as the Marshalls study, in the term's colour. */
+
+.mn-numbered {
+  display: grid;
+  gap: 1.8vw;
+  margin: 2vw 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mn-numbered li {
+  display: grid;
+  grid-template-columns: 2.6rem minmax(0, 1fr);
+  column-gap: 1.2rem;
+  align-items: start;
+}
+
+.mn-numbered-num {
+  display: grid;
+  place-items: center;
+  width: 2.6rem;
+  height: 2.6rem;
+  border: 1.5px solid var(--mn-midnight);
+  border-radius: 50%;
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--mn-midnight);
+}
+
+.mn-casestudy .cs-col .mn-numbered-term {
+  margin: 0.3rem 0;
+  font-family: var(--font-display);
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--mn-midnight);
+}
+
+.mn-casestudy .cs-col .mn-numbered-text {
+  margin: 0;
+  line-height: 1.7;
+}
+
+/* ---------- Color and type ---------- */
+
+.mn-casestudy .mn-spec {
+  margin-top: 6vw;
+}
+
+.mn-casestudy .mn-spec .cs-subhead {
+  margin: 0 0 2vw;
+}
+
+.mn-palette {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 1.5vw;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--font-body);
+  color: var(--mn-midnight);
+}
+
+.mn-swatch {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.mn-swatch-chip {
+  display: block;
+  aspect-ratio: 2 / 1;
+  border-radius: 10px;
+  margin-bottom: 0.5rem;
+  border: 1px solid rgba(49, 14, 91, 0.12);
+}
+
+.mn-swatch-name {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+.mn-swatch-hex {
+  font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--mn-muted);
+}
+
+.mn-swatch-role {
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+
+.mn-type {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4vw;
+  font-family: var(--font-body);
+  color: var(--mn-midnight);
+}
+
+.mn-type-face {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.mn-type-name {
+  font-weight: 700;
+  font-size: 1rem;
+}
+
+.mn-type-role {
+  font-size: 0.9rem;
+  color: var(--mn-muted);
+}
+
+.mn-type-sample {
+  margin-top: 0.8rem;
+  line-height: 1.2;
+}
+
+.mn-type-face--itim .mn-type-sample {
+  font-family: "Itim", var(--font-display);
+  font-size: 2.4rem;
+}
+
+.mn-type-face--quicksand .mn-type-sample {
+  font-family: "Quicksand", var(--font-body);
+  font-size: 1.15rem;
+  line-height: 1.5;
+}
+
+/* ---------- Tablet ---------- */
+
+@media (max-width: 1152px) {
+  .mn-palette {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 3vw;
+  }
+
+  .mn-casestudy .mn-mark { height: 13vw; }
+  .mn-casestudy .mn-mark-solo .mn-mark { width: 48vw; height: 18vw; }
+}
+
+/* ---------- Mobile ---------- */
+
+@media (max-width: 768px) {
+  .mn-casestudy .mn-boards,
+  .mn-casestudy .mn-photos {
+    grid-template-columns: 1fr 1fr;
+    gap: 4vw;
+  }
+
+  .mn-casestudy .mn-marks {
+    grid-template-columns: 1fr 1fr;
+    gap: 4vw;
+  }
+
+  .mn-casestudy .mn-mark {
+    height: 22vw;
+    padding: 2.5vw;
+  }
+
+  .mn-casestudy .mn-mark-solo .mn-mark { width: 72vw; height: 30vw; }
+
+  .mn-numbered { gap: 6vw; margin-top: 6vw; }
+
+  .mn-palette {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 6vw 4vw;
+  }
+
+  .mn-type {
+    grid-template-columns: 1fr;
+    gap: 8vw;
+  }
+}

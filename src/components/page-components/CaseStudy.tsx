@@ -44,8 +44,8 @@ interface CaseStudyProps {
   theme: CaseStudyTheme;
   sections: TickSection[];
   title: ReactNode;
-  /** The short descriptor above the title. */
-  subtitle: ReactNode;
+  /** The short descriptor above the title. Optional. */
+  subtitle?: ReactNode;
   /** Pulled up over the bottom of the title. Use HeroImage for a picture. */
   heroMedia?: ReactNode;
   meta: MetaItem[];
@@ -128,7 +128,7 @@ export default function CaseStudy({
         <header className="cs-hero">
           <div className="cs-hero-head">
             <h1 className="cs-hero-title">{title}</h1>
-            <p className="cs-hero-sub">{subtitle}</p>
+            {subtitle && <p className="cs-hero-sub">{subtitle}</p>}
           </div>
 
           {heroMedia && <div className="cs-hero-media">{heroMedia}</div>}
