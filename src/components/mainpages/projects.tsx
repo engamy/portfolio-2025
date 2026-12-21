@@ -65,6 +65,113 @@ const ProjectRow: React.FC<{ project: LandingProject }> = ({ project }) => {
   );
 };
 
+/* The phone filter: a pill that opens a list of the categories. Built as a
+   listbox so it can match the site; the browser's own select list can't be
+   styled. Arrow keys move, Enter or Space picks, Esc closes. */
+const FilterMenu: React.FC<{ active: FilterId; onChoose: (id: FilterId) => void }> = ({
+  active,
+  onChoose,
+}) => {
+  const [open, setOpen] = useState(false);
+  const [focus, setFocus] = useState(0);
+  const rootRef = useRef<HTMLDivElement>(null);
+  const buttonRef = useRef<HTMLButtonElement>(null);
+  const listRef = useRef<HTMLUListElement>(null);
+  const activeIndex = Math.max(0, FILTERS.findIndex(f => f.id === active));
+  const label = FILTERS[activeIndex].label;
+
+  const show = () => {
+    setFocus(activeIndex);
+    setOpen(true);
+  };
+  const close = (refocus = true) => {
+    setOpen(false);
+    if (refocus) buttonRef.current?.focus();
+  };
+  const pick = (i: number) => {
+    onChoose(FILTERS[i].id);
+    close();
+  };
+
+  useEffect(() => {
+    if (!open) return;
+    listRef.current?.focus();
+    const away = (e: PointerEvent) => {
+      if (!rootRef.current?.contains(e.target as Node)) setOpen(false);
+    };
+    document.addEventListener('pointerdown', away);
+    return () => document.removeEventListener('pointerdown', away);
+  }, [open]);
+
+  const onListKey = (e: React.KeyboardEvent) => {
+    const last = FILTERS.length - 1;
+    const keys: Record<string, () => void> = {
+      ArrowDown: () => setFocus(i => Math.min(last, i + 1)),
+      ArrowUp: () => setFocus(i => Math.max(0, i - 1)),
+      Home: () => setFocus(0),
+      End: () => setFocus(last),
+      Enter: () => pick(focus),
+      ' ': () => pick(focus),
+      Escape: () => close(),
+      Tab: () => close(false),
+    };
+    const run = keys[e.key];
+    if (!run) return;
+    if (e.key !== 'Tab') e.preventDefault();
+    run();
+  };
+
+  return (
+    <div className={`pj-menu${open ? ' is-open' : ''}`} ref={rootRef}>
+      <button
+        ref={buttonRef}
+        type="button"
+        className="pj-menu-button"
+        aria-haspopup="listbox"
+        aria-expanded={open}
+        aria-label={`Filter by category: ${label}`}
+        onClick={() => (open ? close() : show())}
+        onKeyDown={e => {
+          if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+            e.preventDefault();
+            show();
+          }
+        }}
+      >
+        <span className="pj-menu-value">{label}</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M6 9l6 6 6-6" />
+        </svg>
+      </button>
+      {open && (
+        <ul
+          ref={listRef}
+          className="pj-menu-list"
+          role="listbox"
+          tabIndex={-1}
+          aria-label="Filter by category"
+          aria-activedescendant={`pj-opt-${FILTERS[focus].id}`}
+          onKeyDown={onListKey}
+        >
+          {FILTERS.map((filter, i) => (
+            <li
+              key={filter.id}
+              id={`pj-opt-${filter.id}`}
+              role="option"
+              aria-selected={filter.id === active}
+              className={i === focus ? 'is-focus' : undefined}
+              onPointerEnter={() => setFocus(i)}
+              onClick={() => pick(i)}
+            >
+              {filter.label}
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  );
+};
+
 const smooth = (): ScrollBehavior =>
   window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
 
@@ -77,36 +184,24 @@ export default function Projects() {
   const visible = ORDERED.filter(p => matchesFilter(p, active));
   const activeLabel = FILTERS.find(f => f.id === active)?.label ?? '';
   const barRef = useRef<HTMLDivElement>(null);
-  const chipsRef = useRef<HTMLDivElement>(null);
+  // Zero-height marker where the bar sits before it pins. The bar's own
+  // position follows it once pinned, so it can't say where it started.
+  const markerRef = useRef<HTMLDivElement>(null);
 
-  // On phones the chip row scrolls sideways. Track which ends have more
-  // chips past them, for the fade on that side.
-  const [edges, setEdges] = useState({ left: false, right: false });
-  useEffect(() => {
-    const row = chipsRef.current;
-    if (!row) return;
-    const update = () => {
-      const max = row.scrollWidth - row.clientWidth;
-      setEdges({ left: row.scrollLeft > 2, right: row.scrollLeft < max - 2 });
-    };
-    update();
-    row.addEventListener('scroll', update, { passive: true });
-    window.addEventListener('resize', update);
-    return () => {
-      row.removeEventListener('scroll', update);
-      window.removeEventListener('resize', update);
-    };
-  }, []);
+  // Where the bar pins: the nav's height below the safe area.
+  const pinTop = () => {
+    const bar = barRef.current;
+    return bar ? parseFloat(getComputedStyle(bar).top) || 0 : 0;
+  };
 
-  // Whether the filter bar is pinned under the nav, which switches it to the
-  // nav's glass background.
+  // Whether the bar is pinned under the nav. While it is, it draws the glass
+  // for both and the nav drops its own (html.nav-merged).
   const [stuck, setStuck] = useState(false);
   useEffect(() => {
     const check = () => {
-      const bar = barRef.current;
-      if (!bar) return;
-      const top = parseFloat(getComputedStyle(bar).top) || 0;
-      setStuck(window.scrollY > 0 && bar.getBoundingClientRect().top <= top + 0.5);
+      const marker = markerRef.current;
+      if (!marker) return;
+      setStuck(marker.getBoundingClientRect().top < pinTop());
     };
     check();
     window.addEventListener('scroll', check, { passive: true });
@@ -116,20 +211,21 @@ export default function Projects() {
       window.removeEventListener('resize', check);
     };
   }, []);
+  useEffect(() => {
+    const root = document.documentElement;
+    root.classList.toggle('nav-merged', stuck);
+    return () => root.classList.remove('nav-merged');
+  }, [stuck]);
 
-  // Picking a filter from the stuck bar, far down the list, brings the new
-  // list's first row back into view instead of leaving the reader mid-page.
-  const choose = (id: FilterId, chip: HTMLElement) => {
+  // Picking a filter while the bar is pinned, far down the list, brings the
+  // new list's first row back into view instead of leaving the reader
+  // mid-page.
+  const choose = (id: FilterId) => {
     setActive(id);
-    // Bring a chip that was half off the edge of the row fully into view.
-    chip.scrollIntoView({ behavior: smooth(), block: 'nearest', inline: 'nearest' });
-    const bar = barRef.current;
-    if (!bar) return;
-    const barTop = bar.getBoundingClientRect().top + window.scrollY;
-    const navH = parseFloat(getComputedStyle(bar).top) || 0;
-    if (window.scrollY > barTop - navH) {
-      window.scrollTo({ top: barTop - navH, behavior: smooth() });
-    }
+    const marker = markerRef.current;
+    if (!marker || !stuck) return;
+    const start = marker.getBoundingClientRect().top + window.scrollY - pinTop();
+    window.scrollTo({ top: start, behavior: smooth() });
   };
 
   return (
@@ -138,22 +234,22 @@ export default function Projects() {
         <h1>Projects</h1>
       </header>
 
+      <div ref={markerRef} aria-hidden="true" />
       <div className={`pj-bar${stuck ? ' is-stuck' : ''}`} ref={barRef}>
         <div className="pj-wrap">
           <div className="pj-bar-inner">
-            <div
-              ref={chipsRef}
-              className={`pj-chips${edges.left ? ' can-left' : ''}${edges.right ? ' can-right' : ''}`}
-              role="group"
-              aria-label="Filter by category"
-            >
+            {/* Phones: one dropdown. */}
+            <FilterMenu active={active} onChoose={choose} />
+
+            {/* Wider screens: the chips. */}
+            <div className="pj-chips" role="group" aria-label="Filter by category">
               {FILTERS.map(filter => (
                 <button
                   key={filter.id}
                   type="button"
                   className="chip"
                   aria-pressed={filter.id === active}
-                  onClick={e => choose(filter.id, e.currentTarget)}
+                  onClick={() => choose(filter.id)}
                 >
                   {filter.label}
                 </button>

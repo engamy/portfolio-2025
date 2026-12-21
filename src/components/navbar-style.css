@@ -4,6 +4,15 @@
    page as a solid chip in the text colour. */
 
 /* Top bar */
+
+/* The Projects filter bar, while pinned, draws one glass panel behind
+   itself and the header (see .pj-bar.is-stuck in projects.css). The header
+   drops its own glass then, so the two read as one bar with no seam. */
+html.nav-merged .site {
+  background: transparent;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
 .site {
   position: sticky;
   top: env(safe-area-inset-top, 0px);
@@ -96,14 +105,12 @@
   padding: 0.5rem var(--pad) 1.6rem;
   background: var(--nav-bg-solid);
   color: var(--nav-fg);
-  border-bottom: 1px solid color-mix(in srgb, var(--nav-fg) 20%, transparent);
 }
 
 .menu-list { list-style: none; margin: 0.6rem 0 0; padding: 0; }
 .menu-list a {
   display: block;
   padding: 0.7rem 0;
-  border-bottom: 1px solid rgba(136, 136, 136, 0.4);
   font-size: 1.3rem;
   font-weight: 600;
   text-decoration: none;
@@ -112,7 +119,6 @@
   margin: 0 -0.75rem;
   padding: 0.7rem 0.75rem;
   border-radius: 8px;
-  border-bottom-color: transparent;
   background: var(--nav-fg);
   color: var(--nav-chip-fg);
 }

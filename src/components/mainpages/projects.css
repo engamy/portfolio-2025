@@ -45,13 +45,38 @@
   transition: background-color 0.25s;
 }
 
-/* Once stuck under the nav, the bar takes the nav's frosted glass so the two
-   read as one panel. */
-.pj-bar.is-stuck {
+/* Pinned under the nav, the bar draws one glass panel that reaches up
+   behind the nav too, and the nav drops its own (html.nav-merged in
+   navbar-style.css). Two separate blurs left a seam between them. */
+.pj-bar.is-stuck { background: transparent; }
+
+.pj-bar.is-stuck::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  top: calc(-1 * (env(safe-area-inset-top, 0px) + var(--nav-h)));
   background: var(--nav-bg);
   -webkit-backdrop-filter: blur(16px) saturate(160%);
   backdrop-filter: blur(16px) saturate(160%);
+  pointer-events: none;
 }
+
+/* Read by screen readers only. */
+.pj-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* The phone filter menu, hidden on wider screens. The button is a
+   secondary pill (index.css); the list opens below it in the page colors. */
+.pj-menu { display: none; }
 
 .pj-bar-inner {
   display: flex;
@@ -169,46 +194,107 @@
   border-radius: var(--radius);
 }
 
-/* Narrow screens: the filters work like the chip rows in most mobile apps.
-   One line that swipes sideways and runs to the screen edges, so the next
-   chip is visibly cut off, with a fade on whichever side has more to see
-   (.can-left / .can-right, set in projects.tsx). The bar stays one line
-   tall, so it can stay pinned under the nav. The count drops under the
-   chips, and each project's image sits above its text. */
+/* Narrow screens: a dropdown in place of the chips, beside the count, so
+   the bar stays one short line. Each project's image sits above its text. */
 @media (max-width: 760px) {
+  .pj-chips { display: none; }
+
   .pj-bar-inner {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 0.5rem;
-    padding-top: 0.7rem;
-    padding-bottom: 0.7rem;
+    gap: 1rem;
+    padding-top: 0.6rem;
+    padding-bottom: 0.6rem;
   }
 
-  .pj-chips {
-    /* Out to the screen edges, with the page margin as scroll padding. */
-    margin: -4px calc(-1 * var(--pad));
-    padding: 4px var(--pad);
-    scroll-padding-inline: var(--pad);
-    scroll-snap-type: x proximity;
+  .pj-menu {
+    position: relative;
+    display: block;
+    min-width: 0;
   }
 
-  .pj-chips .chip {
-    padding: 0.35rem 0.85rem;
-    font-size: 0.85rem;
-    scroll-snap-align: start;
+  .pj-menu-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    max-width: 100%;
+    margin: 0;
+    padding: 0.45rem 0.9rem 0.45rem 1rem;
+    border: 1.5px solid var(--fg);
+    border-radius: var(--pill-radius);
+    background: transparent;
+    color: var(--fg);
+    font: inherit;
+    font-size: 1rem;
+    font-weight: var(--pill-weight);
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
   }
 
-  .pj-chips.can-left.can-right {
-    -webkit-mask-image: linear-gradient(to right, transparent, #000 2.5rem, #000 calc(100% - 2.5rem), transparent);
-    mask-image: linear-gradient(to right, transparent, #000 2.5rem, #000 calc(100% - 2.5rem), transparent);
+  .pj-menu.is-open .pj-menu-button {
+    background: var(--fg);
+    color: var(--bg);
   }
-  .pj-chips.can-right:not(.can-left) {
-    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 2.5rem), transparent);
-    mask-image: linear-gradient(to right, #000 calc(100% - 2.5rem), transparent);
+
+  .pj-menu-button:focus-visible {
+    outline: 2px solid var(--fg);
+    outline-offset: 2px;
   }
-  .pj-chips.can-left:not(.can-right) {
-    -webkit-mask-image: linear-gradient(to right, transparent, #000 2.5rem);
-    mask-image: linear-gradient(to right, transparent, #000 2.5rem);
+
+  .pj-menu-value {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .pj-menu-button svg {
+    flex: none;
+    width: 1rem;
+    height: 1rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: transform 0.2s ease;
+  }
+
+  .pj-menu.is-open .pj-menu-button svg { transform: rotate(180deg); }
+
+  .pj-menu-list {
+    position: absolute;
+    z-index: 2;
+    top: calc(100% + 0.5rem);
+    left: 0;
+    min-width: max(100%, 15rem);
+    margin: 0;
+    padding: 0.4rem;
+    list-style: none;
+    background: var(--bg);
+    border: 1.5px solid var(--fg);
+    border-radius: var(--radius);
+    animation: pj-menu-in 0.16s ease-out;
+  }
+
+  .pj-menu-list:focus { outline: none; }
+
+  .pj-menu-list li {
+    padding: 0.6rem 0.8rem;
+    border-radius: calc(var(--radius) - 4px);
+    font-size: 1rem;
+    cursor: pointer;
+  }
+
+  .pj-menu-list li.is-focus {
+    background: color-mix(in srgb, var(--fg) 8%, transparent);
+  }
+
+  .pj-menu-list li[aria-selected='true'] {
+    background: var(--fg);
+    color: var(--bg);
+  }
+
+  @keyframes pj-menu-in {
+    from { opacity: 0; transform: translateY(-4px); }
   }
 
   .pj-count { font-size: 0.85rem; }
@@ -220,7 +306,11 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .pj-list { animation: none; }
+  .pj-list,
+  .pj-menu-list { animation: none; }
+
+  .pj-menu-button,
+  .pj-menu-button svg { transition: none; }
 
   .pj-media .thumb,
   .pj-media .ph {
