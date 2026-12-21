@@ -160,17 +160,6 @@ const NumberedTerms: React.FC<{ terms: Term[] }> = ({ terms }) => (
   </ol>
 );
 
-const Terms: React.FC<{ terms: Term[] }> = ({ terms }) => (
-  <dl className="mx-terms">
-    {terms.map(t => (
-      <div key={t.term}>
-        <dt>{t.term}</dt>
-        <dd>{t.text}</dd>
-      </div>
-    ))}
-  </dl>
-);
-
 export default function DesignMarshallsCasestudy() {
   usePageMode({ initial: true });
   const { darkMode, setDarkMode } = useDarkMode();
@@ -367,7 +356,7 @@ export default function DesignMarshallsCasestudy() {
           <div className="mx-col">
             <h3 className="mx-subhead">Constraints</h3>
             <p>Inside the brief, three system rules shaped every comp.</p>
-            <Terms terms={constraintTerms} />
+            <NumberedTerms terms={constraintTerms} />
           </div>
         </section>
 

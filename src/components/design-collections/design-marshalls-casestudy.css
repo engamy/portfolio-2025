@@ -295,36 +295,6 @@
   color: var(--mx-muted);
 }
 
-/* Term and description pairs: the term on the left, set in the display
-   face, the description beside it. */
-.mx-terms {
-  margin: 1.8vw 0 0;
-  display: grid;
-  gap: 1.2vw;
-}
-
-.mx-terms > div {
-  display: grid;
-  grid-template-columns: minmax(0, 0.9fr) minmax(0, 2fr);
-  gap: 2vw;
-}
-
-.mx-terms dt {
-  font-family: var(--font-display);
-  font-size: var(--text-body);
-  font-weight: 600;
-  line-height: 1.5;
-  color: var(--mx-navy);
-}
-
-.mx-terms dd {
-  margin: 0;
-  font-family: var(--font-body);
-  font-size: var(--text-body);
-  line-height: 1.7;
-  color: var(--mx-text);
-}
-
 /* The two company marks under the overview. */
 .mx-brands {
   display: flex;
@@ -630,13 +600,7 @@
 
   .mx-col .mx-note { margin-top: 4vw; }
 
-  .mx-terms { gap: 5vw; margin-top: 5vw; }
   .mx-numbered { gap: 6vw; margin-top: 6vw; }
-
-  .mx-terms > div {
-    grid-template-columns: 1fr;
-    gap: 1vw;
-  }
 
   .mx-brands { gap: 10vw; margin-top: 8vw; }
   .mx-brands img { width: 28vw; }

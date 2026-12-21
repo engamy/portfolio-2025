@@ -131,8 +131,8 @@ export const PROJECTS: LandingProject[] = [
   {
     slug: 'sinsear',
     title: 'Sinsear',
-    ctx: 'Brand identity and launch campaign for a party drink',
-    focus: 'Brand identity and launch campaign for a party drink',
+    ctx: 'Brand identity and touchpoints for a party drink',
+    focus: 'Brand identity and touchpoints for a party drink',
     tags: ['ds'],
     img: 'Sinsear wordmark and fanged mouth logo on yellow',
     to: '/sinsear',
