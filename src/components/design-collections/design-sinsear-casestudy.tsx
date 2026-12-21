@@ -116,6 +116,10 @@ const MULTIPLY = new Set([
   'sketch-mood-drink-v2.jpg',
   'sketch-mouth-on-fire-v2.jpg',
   'logo-sketch-v2.jpg',
+  'logo-explore-1.jpg',
+  'logo-explore-2.jpg',
+  'logo-explore-3.jpg',
+  'logo-explore-4.jpg',
   'moodboard-amy.jpg',
   'name-tests.png'
 ]);
@@ -246,6 +250,21 @@ export default function DesignSinsearCasestudy() {
             className="ss-moodboard"
           />
         </Split>
+
+        <Col>
+          <p>
+            Before my partner and I compared our ideas, I sketched the mouth several ways: wrapped
+            in a crown of teeth, as a grinning devil with a curling tongue, with flames rising out
+            of it, and with flames billowing up on both sides. Once we laid all of our sketches side
+            by side, we settled on the fanged mouth with flames curling off the lips.
+          </p>
+        </Col>
+        <Frame className="ss-explore">
+          <Fig file="logo-explore-1.jpg" alt="Ink sketch of a mouth full of teeth inside a spiky, cross-hatched burst" />
+          <Fig file="logo-explore-2.jpg" alt="Ink sketch of a grinning devil face with horns, pointed teeth and a long curling tongue" />
+          <Fig file="logo-explore-3.jpg" alt="Ink sketch of wide-open lips with fangs and flames rising out of the mouth" />
+          <Fig file="logo-explore-4.jpg" alt="Ink sketch of fanged lips with hatched flames billowing up on both sides" />
+        </Frame>
       </Section>
 
       <Section id="identity">

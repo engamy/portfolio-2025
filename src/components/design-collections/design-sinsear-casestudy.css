@@ -58,6 +58,16 @@
   margin: 0 auto;
 }
 
+/* Early logo sketches: supporting work, so smaller than the final mark, four
+   in a row, bottoms aligned. */
+.ss-casestudy .ss-explore {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 2vw;
+  align-items: end;
+  width: 58vw;
+}
+
 .ss-logo-pair {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -205,6 +215,7 @@
 
 @media (max-width: 1152px) {
   .ss-casestudy .ss-sketches { width: 64vw; }
+  .ss-casestudy .ss-explore { width: 80vw; }
   .ss-casestudy .ss-moodboard { width: 60%; }
 
   .ss-palette {
@@ -231,6 +242,12 @@
   }
 
   .ss-casestudy .ss-moodboard { width: 100%; }
+
+  .ss-casestudy .ss-explore {
+    grid-template-columns: 1fr 1fr;
+    gap: 4vw;
+    width: var(--cs-frame);
+  }
 
   .ss-palette {
     grid-template-columns: repeat(2, 1fr);
