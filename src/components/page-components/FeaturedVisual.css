@@ -156,6 +156,12 @@
 .fv-ms-page > img {
   border-radius: 8px;
   border: 1px solid var(--pill-border);
+  /* Exploration A (full-screen evergreen imagery) is taller than the layer
+     was laid out for, so it is cut to the old proportions from the top,
+     keeping the hero and the first products in view. */
+  aspect-ratio: 1396 / 1424;
+  object-fit: cover;
+  object-position: top;
 }
 
 .fv-ms-email {

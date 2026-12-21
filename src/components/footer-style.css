@@ -84,7 +84,23 @@
   height: auto;
 }
 
-@media (max-width: 700px) {
+/* Below this width the two halves no longer fit side by side, so the right
+   half wraps under the text. Stack them deliberately instead: the icons and
+   the mark share one full-width row, icons left and mark right, both
+   centred on the row, so nothing is left hanging at a ragged edge. */
+@media (max-width: 900px) {
+  .foot-inner {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 2rem;
+  }
+
+  .foot-right {
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: nowrap;
+  }
+
   .foot-contact, .foot-contact .social {
     text-align: left;
     justify-content: flex-start;

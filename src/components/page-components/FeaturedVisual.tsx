@@ -71,7 +71,7 @@ const SightlineVisual: React.FC = () => {
     <div className="fv fv-sl">
       <Layer className="fv-sl-map" depth={0.5}>{phone('hero-map.jpg')}</Layer>
       <Layer className="fv-sl-feed" depth={0.75}>{phone('hero-feed.jpg')}</Layer>
-      <Layer className="fv-sl-report" depth={1.2}>{phone('hero-report.jpg')}</Layer>
+      <Layer className="fv-sl-report" depth={1.2}>{phone('hero-report-v2.jpg')}</Layer>
       <Layer className="fv-sl-logo" depth={1.8}>
         <img src={getAssetPath(`${SL}/sightline-logo.png`)} alt="" loading="lazy" />
       </Layer>
@@ -88,7 +88,7 @@ const MarshallsVisual: React.FC = () => (
       <img src={getAssetPath(`${MSH}/01_RETAIL/springGO/3-w600.jpg`)} alt="" loading="lazy" />
     </Layer>
     <Layer className="fv-ms-page" depth={0.85}>
-      <img src={getAssetPath(`${MS}/landing-bespoke-still.jpg`)} alt="" loading="lazy" />
+      <img src={getAssetPath(`${MS}/landing-largeimg-still.jpg`)} alt="" loading="lazy" />
     </Layer>
     <Layer className="fv-ms-email" depth={1.25}>
       <img
