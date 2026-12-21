@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import './navbar-style.css';
 import SectionLink from './page-components/SectionLink';
@@ -104,8 +104,23 @@ const Navbar: React.FC<NavbarProps> = ({ imageDark }) => {
     </>
   );
 
+  // Publish the header's real height as --nav-h, for anything that sticks
+  // below it (the Projects filter bar). Measured, because the row's height
+  // depends on which controls show at each width.
+  const headerRef = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const header = headerRef.current;
+    if (!header) return;
+    const root = document.documentElement;
+    const publish = () => root.style.setProperty('--nav-h', `${header.offsetHeight}px`);
+    publish();
+    const observer = new ResizeObserver(publish);
+    observer.observe(header);
+    return () => observer.disconnect();
+  }, []);
+
   return (
-    <header className="site">
+    <header className="site" ref={headerRef}>
       <div className="site-inner">
         <Link className="brand" to="/" onClick={closeMenu}>
           Amy Eng

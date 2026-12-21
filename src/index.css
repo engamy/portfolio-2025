@@ -42,10 +42,10 @@
   --nav-fg: var(--ink);
   --nav-chip-fg: var(--cream);
   transition: --nav-bg 0.25s, --nav-bg-solid 0.25s, --nav-fg 0.25s, --nav-chip-fg 0.25s;
-  /* Height of the sticky site header (.site in navbar-style.css): the
-     2.5rem minimum of its row, padding included, plus the 1px bottom border.
-     Anything else sticky sits below this. */
-  --nav-h: calc(2.5rem + 1px);
+  /* Height of the sticky site header (.site in navbar-style.css). Navbar.tsx
+     measures the header and overwrites this; the value here only covers the
+     first paint. Anything else sticky sits below it. */
+  --nav-h: 2.5rem;
 
   /* DM Sans for all display type (headings, nav, buttons, tags, labels);
      Urbanist for running body copy only. */
@@ -64,12 +64,6 @@
 }
 
 /* The scale steps up on small screens, where 1vw is only a few pixels. */
-/* At 760px and below the header shows the 2.6rem menu button instead of
-   the links, which makes its row 3rem tall. */
-@media (max-width: 760px) {
-  :root { --nav-h: calc(3rem + 1px); }
-}
-
 @media (max-width: 768px) {
   :root {
     --text-body: 3.8vw;

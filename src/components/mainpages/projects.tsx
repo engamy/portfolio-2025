@@ -77,6 +77,26 @@ export default function Projects() {
   const visible = ORDERED.filter(p => matchesFilter(p, active));
   const activeLabel = FILTERS.find(f => f.id === active)?.label ?? '';
   const barRef = useRef<HTMLDivElement>(null);
+  const chipsRef = useRef<HTMLDivElement>(null);
+
+  // On phones the chip row scrolls sideways. Track which ends have more
+  // chips past them, for the fade on that side.
+  const [edges, setEdges] = useState({ left: false, right: false });
+  useEffect(() => {
+    const row = chipsRef.current;
+    if (!row) return;
+    const update = () => {
+      const max = row.scrollWidth - row.clientWidth;
+      setEdges({ left: row.scrollLeft > 2, right: row.scrollLeft < max - 2 });
+    };
+    update();
+    row.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    return () => {
+      row.removeEventListener('scroll', update);
+      window.removeEventListener('resize', update);
+    };
+  }, []);
 
   // Whether the filter bar is pinned under the nav, which switches it to the
   // nav's glass background.
@@ -99,8 +119,10 @@ export default function Projects() {
 
   // Picking a filter from the stuck bar, far down the list, brings the new
   // list's first row back into view instead of leaving the reader mid-page.
-  const choose = (id: FilterId) => {
+  const choose = (id: FilterId, chip: HTMLElement) => {
     setActive(id);
+    // Bring a chip that was half off the edge of the row fully into view.
+    chip.scrollIntoView({ behavior: smooth(), block: 'nearest', inline: 'nearest' });
     const bar = barRef.current;
     if (!bar) return;
     const barTop = bar.getBoundingClientRect().top + window.scrollY;
@@ -119,14 +141,19 @@ export default function Projects() {
       <div className={`pj-bar${stuck ? ' is-stuck' : ''}`} ref={barRef}>
         <div className="pj-wrap">
           <div className="pj-bar-inner">
-            <div className="pj-chips" role="group" aria-label="Filter by category">
+            <div
+              ref={chipsRef}
+              className={`pj-chips${edges.left ? ' can-left' : ''}${edges.right ? ' can-right' : ''}`}
+              role="group"
+              aria-label="Filter by category"
+            >
               {FILTERS.map(filter => (
                 <button
                   key={filter.id}
                   type="button"
                   className="chip"
                   aria-pressed={filter.id === active}
-                  onClick={() => choose(filter.id)}
+                  onClick={e => choose(filter.id, e.currentTarget)}
                 >
                   {filter.label}
                 </button>
