@@ -1,6 +1,6 @@
 import React, { useEffect } from 'react';
 import './design-sinsear-casestudy.css';
-import CaseStudy, { Col, Figure, Frame, HeroImage, Pull, Section, Split } from '../page-components/CaseStudy';
+import CaseStudy, { Col, Figure, Frame, HeroImage, Section, Split } from '../page-components/CaseStudy';
 import ImageCarousel, { CarouselImage } from '../page-components/ImageCarousel';
 import { getAssetPath } from '../../utils/assetUtils';
 
@@ -191,7 +191,6 @@ export default function DesignSinsearCasestudy() {
             bottle shaped like hot sauce, in alcoholic and zero proof versions.
           </p>
         </Col>
-        <Pull>Liar, liar, mouth on fire.</Pull>
       </Section>
 
       <Section id="concept">

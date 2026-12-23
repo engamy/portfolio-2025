@@ -190,7 +190,7 @@ export default function About() {
               </div>
               <div className="experience-time-place">
                 <p>Boston, MA</p>
-                <p>December 2026 - Present</p>
+                <p>September 2026 - Present</p>
               </div>
             </div>
 

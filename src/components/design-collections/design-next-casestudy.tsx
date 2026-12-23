@@ -169,6 +169,14 @@ export default function DesignNextCasestudy() {
           <div className="vx-col">
             <h2>Context &amp; Problem Framing</h2>
             <p>
+              Via Separations is an MIT spinout in Watertown, Massachusetts, that
+              builds industrial filters, with about 50 people and one software
+              engineer. In an earlier engagement, NExT built Harbor for Via after
+              ruling out off-the-shelf options: inventory systems tracked stock
+              but not what each item was made from, and a manufacturing execution
+              system on top would have cost too much.
+            </p>
+            <p>
               Working at the intersection of <strong>design, code, and systems
               consulting</strong>, my primary responsibility was translating Via
               Separations’ <strong>complex enterprise supply chain workflows</strong>{' '}
@@ -410,6 +418,18 @@ export default function DesignNextCasestudy() {
               If I kept working on Harbor, I'd work the same way we did this time:
               keep asking Via how they actually operate, and build from what they tell
               us.
+            </p>
+            <p>
+              Via now runs Harbor in-house. NExT Consulting wrote its own{' '}
+              <a
+                href="https://aiil.sites.northeastern.edu/via-separations/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                case study of both Harbor engagements
+                <span className="visually-hidden"> (opens in a new tab)</span>
+              </a>
+              , with interviews from Via’s team.
             </p>
           </div>
 
