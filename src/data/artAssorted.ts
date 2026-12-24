@@ -63,7 +63,13 @@ const ASSORTED_FILES: ArtImageFile[] = [
   { id: 31, file: 'makimaBang.jpg', caption: 'Makima Bang - Digital character illustration with dramatic lighting and intense expression', alt: 'Makima Bang character illustration', width: 700, height: 500 },
   { id: 32, file: 'scubadivers2.jpg', caption: 'Scuba Divers 2 - Traditional painting exploring underwater themes and marine life', alt: 'Scuba divers 2 painting', width: 700, height: 500 },
   { id: 33, file: 'akiangel2.jpg', caption: 'Aki Angel 2 - Digital character illustration with ethereal themes and angelic symbolism', alt: 'Aki Angel 2 character illustration', width: 800, height: 600 },
-  { id: 34, file: 'akiangel1.jpg', caption: 'Aki Angel 1 - Digital character illustration with celestial themes and divine beauty', alt: 'Aki Angel 1 character illustration', width: 800, height: 600 }
+  { id: 34, file: 'akiangel1.jpg', caption: 'Aki Angel 1 - Digital character illustration with celestial themes and divine beauty', alt: 'Aki Angel 1 character illustration', width: 800, height: 600 },
+  { id: 35, file: 'hikaru.jpg', caption: 'Hikaru (2026) - Ink fan art of The Summer Hikaru Died', alt: 'Ink drawing of a boy hiding his face against another boy whose face splits into tendrils, with speech bubbles reading "Don\'t tell anyone" and "Please"', width: 2400, height: 1493 },
+  { id: 36, file: 'kids-gaming.jpg', caption: 'Kids Gaming (2026) - Ink drawing of two boys at an arcade cabinet', alt: 'Ink drawing of two boys on plastic stools playing an arcade machine in a tiled room', width: 1510, height: 2400 },
+  { id: 37, file: 'me-grad.jpg', caption: 'Grad (2026) - Ink self-portrait in a graduation gown with boba', alt: 'Ink self-portrait kneeling in a cap and gown, sipping bubble tea in front of shelves of jars', width: 1522, height: 2400 },
+  { id: 38, file: 'sailor-moon.jpg', caption: 'Sailor Moon (2026) - Ink fan art of Usagi and Luna', alt: 'Ink drawing of Sailor Moon seen from behind, sitting on a curb beside a black cat silhouette', width: 1631, height: 2400 },
+  { id: 39, file: 'woman-grid.jpg', caption: 'Climber (2026) - Ink figure study from below', alt: 'Ink drawing of a woman in a scarf and checked pants sitting on a metal bar, seen from below', width: 1533, height: 2400 },
+  { id: 40, file: 'woman-stairs.jpg', caption: 'Stairs (2026) - Ink figure study of a woman lying on steps', alt: 'Ink drawing of a woman with dark curly hair lying upside down on a staircase', width: 1483, height: 2400 }
 ];
 
 const MAKEIT_FILES: ArtImageFile[] = [

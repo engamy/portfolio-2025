@@ -300,14 +300,10 @@ video.thumb {
   text-wrap: balance;
 }
 
-/* The details card, directly under the title. */
+/* The details, directly under the title and on the same left edge. */
 .feat-card {
   width: min(100%, 26rem);
   margin: 1.4rem 0 0;
-  padding: clamp(1.25rem, 2vw, 1.75rem);
-  border: 1px solid var(--pill-border);
-  border-radius: var(--radius);
-  background-color: var(--cream);
   text-align: left;
 }
 
